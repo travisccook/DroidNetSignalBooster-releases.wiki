@@ -1,0 +1,43 @@
+# DroidNet Signal Booster
+
+Welcome to the DroidNet Signal Booster documentation.
+
+## Guides
+
+- [[Getting Started]] - First-time setup
+- [[Installation]] - Flashing images to SD cards
+- [[Network Modes]] - AP mode vs Client mode
+- [[Updating]] - Keeping your device current
+- [[Troubleshooting]] - Common issues and solutions
+
+## Web Interface
+
+- [[Dashboard Tab]] - System status and overview
+- [[Devices Tab]] - USB device management
+- [[Serial Tab]] - Serial monitor and communication
+- [[WCB Tab]] - Wireless Communication Board features
+- [[Config Tab]] - Device and network settings
+
+## Quick Reference
+
+### Default Credentials
+
+| Setting | Value |
+|---------|-------|
+| WiFi Network | `DroidNet-XXXX` |
+| WiFi Password | `droidnet` |
+| AP Mode URL | `http://192.168.4.1` |
+| Client Mode URL | `http://droidnet.local` |
+
+### Supported Hardware
+
+- Raspberry Pi Zero W
+- Raspberry Pi Zero 2 W
+- Raspberry Pi 3 Model B/B+
+- Raspberry Pi 4 Model B
+
+## Getting Help
+
+- Check [[Troubleshooting]] for common issues
+- View device logs: Header → Logs
+- Report issues: [GitHub Issues](https://github.com/travisccook/DroidNetSignalBooster-releases/issues)
