@@ -27,8 +27,8 @@ The device remembers your baud rate preference for each connected device based o
 - Output appears in real-time as data arrives
 - Timestamps show when each line was received
 - Auto-scroll keeps newest data visible (always on)
-- Sent commands are prefixed with `→`
-- Received data is prefixed with `←`
+- Sent commands are prefixed with `→ >`
+- Received data has no prefix
 
 ## Sending Commands
 
@@ -46,9 +46,7 @@ The device remembers your baud rate preference for each connected device based o
 
 ## Connection Status
 
-The connection status badge shows:
-- **Connected** (green) - Active serial connection
-- **Disconnected** (gray) - No active connection
+The connection status is indicated by the Connect/Disconnect button state.
 
 ## Tips
 

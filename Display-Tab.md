@@ -74,8 +74,8 @@ Click **Refresh** to update the library list.
 
 The library shows all uploaded images. For each image you can:
 
-- **Display** - Show on HDMI output
-- **Clear** - Remove from display
+- **Show** - Display on HDMI output
+- **Hide** - Remove from display
 - **Delete** - Remove from library
 
 Click **Refresh** to update the library list.

@@ -10,10 +10,7 @@ Each connected device shows:
 |-------|-------------|
 | **Name** | Custom name or auto-detected name (click edit icon to rename) |
 | **Port** | USB port path (e.g., `/dev/ttyUSB0`) |
-| **USB Port** | Physical USB port location for consistent identification |
-| **Type** | Detected board type |
 | **Serial** | Device serial number (if available) |
-| **Status** | Available or locked (by VirtualHere) |
 
 ## Device Naming
 

@@ -18,8 +18,8 @@ The status card shows:
 
 | Field | Description |
 |-------|-------------|
-| **Command Port** | UDP port listening for commands (default: 2000) |
-| **Discovery Port** | UDP port for device discovery (default: 2001) |
+| **Command Port** | UDP port listening for commands (default: 8080) |
+| **Discovery Port** | UDP port for device discovery (default: 8081) |
 | **Device Name** | This device's name on the network |
 | **IP Address** | Current IP address |
 | **Commands Received** | Total commands received this session |
@@ -80,7 +80,7 @@ Connect DroidNet to home automation or custom systems:
 
 - Verify Comlink is enabled in [[Config-Tab]]
 - Check that the sending device is on the same network
-- Verify firewall isn't blocking UDP ports 2000/2001
+- Verify firewall isn't blocking UDP ports 8080/8081
 - Ensure the correct ports are configured in your sending application
 
 ### Commands Not Forwarded

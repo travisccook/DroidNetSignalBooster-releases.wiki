@@ -104,15 +104,11 @@ Record and playback servo movements:
 
 Write and run Maestro scripts for complex behaviors:
 
-### Running Scripts
+### Script Editor
 
-1. Write your script in the editor
-2. Click **Run** to start execution
-3. Click **Stop** to halt execution
+The script editor allows you to write Maestro scripts. Scripts can be typed into the editor for future use.
 
-### Uploading Scripts
-
-Click **Upload** to save the script to the Maestro's internal memory. Uploaded scripts can run without a computer connection.
+> **Note:** The Run and Upload buttons are planned features and not yet implemented. Currently, scripts can only be viewed and edited in the interface.
 
 ### Script Status
 

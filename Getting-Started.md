@@ -13,10 +13,10 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 
 1. Go to [Releases](https://github.com/travisccook/DroidNetSignalBooster-releases/releases)
 2. Download the image for your Pi model:
-   - `droidnet-vX.X-pi-zero-w.img.gz` for Pi Zero W
-   - `droidnet-vX.X-pi-zero-2.img.gz` for Pi Zero 2 W
-   - `droidnet-vX.X-pi-3.img.gz` for Pi 3
-   - `droidnet-vX.X-pi-4.img.gz` for Pi 4
+   - `droidnet-lite-zero-w-vX.X.img` for Pi Zero W
+   - `droidnet-lite-zero2-w-vX.X.img` for Pi Zero 2 W
+   - `droidnet-lite-pi3-vX.X.img` for Pi 3
+   - `droidnet-lite-pi4-vX.X.img` for Pi 4
 
 ## Step 2: Flash the Image
 
@@ -34,7 +34,7 @@ See [[Installation]] for detailed flashing instructions using Raspberry Pi Image
 1. On your computer or phone, look for WiFi network: **DroidNet-XXXX**
    - The **XXXX** is the last 4 characters of your Pi's MAC address (unique to each device)
    - Example: `DroidNet-A1B2`
-2. Connect using password: **droidnet**
+2. Connect using password: **droidnet123**
 3. Open a web browser and go to: `http://192.168.4.1`
 
 You should now see the DroidNet Signal Booster web interface.
@@ -84,7 +84,7 @@ Enable these in Config → Feature Management:
 | Item | Value |
 |------|-------|
 | Default WiFi Name | DroidNet-XXXX (XXXX = last 4 MAC chars) |
-| Default WiFi Password | droidnet |
+| Default WiFi Password | droidnet123 |
 | AP Mode URL | http://192.168.4.1 |
 | Client Mode URL | http://droidnet.local |
 | Supported Pi Models | Zero W, Zero 2 W, Pi 3, Pi 4 |

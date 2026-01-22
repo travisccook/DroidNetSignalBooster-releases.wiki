@@ -12,11 +12,23 @@ Welcome to the DroidNet Signal Booster documentation.
 
 ## Web Interface
 
-- [[Dashboard Tab]] - System status and overview
-- [[Devices Tab]] - USB device management
-- [[Serial Tab]] - Serial monitor and communication
-- [[WCB Tab]] - Wireless Communication Board features
-- [[Config Tab]] - Device and network settings
+### Core Features
+
+- [[Dashboard-Tab]] - System status and overview
+- [[USB-Devices-Tab]] - USB device management
+- [[Firmware-Tab]] - Flash firmware to Arduino/ESP32
+- [[Serial-Tab]] - Serial monitor and communication
+- [[Config-Tab]] - Device and network settings
+
+### Optional Features
+
+Enable these in Config → Feature Management:
+
+- [[WCB-Tab]] - Wireless Communication Board control
+- [[Comlink-Tab]] - UDP remote command system
+- [[Display-Tab]] - HDMI video/image display
+- [[Maestro-Tab]] - Servo controller interface
+- [[Victron-Tab]] - Battery monitoring
 
 ## Quick Reference
 
@@ -25,7 +37,7 @@ Welcome to the DroidNet Signal Booster documentation.
 | Setting | Value |
 |---------|-------|
 | WiFi Network | `DroidNet-XXXX` |
-| WiFi Password | `droidnet` |
+| WiFi Password | `droidnet123` |
 | AP Mode URL | `http://192.168.4.1` |
 | Client Mode URL | `http://droidnet.local` |
 

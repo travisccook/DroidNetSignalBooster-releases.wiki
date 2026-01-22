@@ -25,7 +25,7 @@ See [[Network-Modes]] for details.
 Configure Access Point mode:
 
 - **SSID** - Network name (default: DroidNet-XXXX where XXXX is the last 4 characters of MAC address)
-- **Password** - Network password (default: droidnet)
+- **Password** - Network password (default: droidnet123)
 
 Changes require a restart to take effect.
 
@@ -68,7 +68,6 @@ Enable or disable optional features. When disabled, the corresponding tab is hid
 - **WCB Management** - Wireless Communication Board tools
 - **Comlink Remote Control** - UDP remote command system
 - **Maestro Servo Controller** - Pololu Maestro servo control
-- **Display Management** - HDMI video/image display
 
 ## WCB Always-On Monitoring
 
