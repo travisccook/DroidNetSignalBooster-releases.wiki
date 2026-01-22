@@ -9,7 +9,7 @@ DroidNet Signal Booster operates in two network modes.
 | Setting | Value |
 |---------|-------|
 | SSID | `DroidNet-XXXX` (XXXX = last 4 of MAC) |
-| Password | `droidnet` |
+| Password | `droidnet123` |
 | IP Address | `192.168.4.1` |
 | Web Interface | `http://192.168.4.1` |
 

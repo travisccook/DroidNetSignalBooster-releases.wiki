@@ -66,6 +66,7 @@ Toggle VirtualHere sharing on/off using the switch in the VirtualHere card.
 ### Sharing Devices
 
 When VirtualHere is enabled:
+
 - Devices can be used by VirtualHere clients on your network
 - A "VH Shared" badge appears on shared devices
 - Locked devices show "locked" status and cannot be used locally

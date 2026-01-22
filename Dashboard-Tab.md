@@ -39,6 +39,7 @@ Current network configuration with latency monitoring:
 | **Latency** | Gateway ping time in milliseconds |
 
 Latency is color-coded:
+
 - Green: < 50ms (excellent)
 - Yellow: > 100ms (poor)
 
@@ -59,6 +60,7 @@ Shows the health of all DroidNet services (9 total):
 | **RF Unblock** | WiFi/Bluetooth hardware enablement |
 
 Status indicators:
+
 - **Green** = running
 - **Red** = stopped or error
 

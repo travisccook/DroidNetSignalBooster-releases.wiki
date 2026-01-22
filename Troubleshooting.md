@@ -9,6 +9,7 @@ Common issues and solutions.
 **Symptoms**: `DroidNet-XXXX` doesn't appear in WiFi list
 
 **Solutions**:
+
 1. Wait 2-3 minutes after powering on
 2. Check that the power LED is on
 3. Try moving closer to the device
@@ -19,7 +20,8 @@ Common issues and solutions.
 **Symptoms**: Connection fails or times out
 
 **Solutions**:
-1. Verify password is `droidnet` (lowercase)
+
+1. Verify password is `droidnet123`
 2. Forget the network and reconnect
 3. Try a different device (phone, laptop)
 4. Check if another device is connected (limit may apply)
@@ -29,6 +31,7 @@ Common issues and solutions.
 **Symptoms**: Browser shows error or timeout
 
 **Solutions**:
+
 1. Verify you're connected to the right network
 2. Try `http://192.168.4.1` (AP mode) or `http://droidnet.local` (client)
 3. Clear browser cache
@@ -40,6 +43,7 @@ Common issues and solutions.
 **Symptoms**: Can't reach device after switching to client mode
 
 **Solutions**:
+
 1. Check router's DHCP list for the device IP
 2. Try `http://droidnet.local`
 3. Use emergency AP mode recovery (see [[Network Modes]])
@@ -50,6 +54,7 @@ Common issues and solutions.
 ### No serial output
 
 **Solutions**:
+
 1. Verify correct port is selected
 2. Check baud rate matches your device
 3. Ensure device is powered and running
@@ -58,6 +63,7 @@ Common issues and solutions.
 ### Garbled serial output
 
 **Solutions**:
+
 1. Check baud rate setting
 2. Verify serial settings (8N1 is default)
 3. Try a lower baud rate
@@ -65,6 +71,7 @@ Common issues and solutions.
 ### Can't send commands
 
 **Solutions**:
+
 1. Check that you're connected to the serial port
 2. Verify the device is ready to receive
 3. Try pressing Enter after the command
@@ -74,6 +81,7 @@ Common issues and solutions.
 ### Update check fails
 
 **Solutions**:
+
 1. Verify internet connection (client mode)
 2. Check DNS resolution
 3. Try again later (GitHub may be down)
@@ -81,6 +89,7 @@ Common issues and solutions.
 ### Download fails
 
 **Solutions**:
+
 1. Check available disk space (`df -h`)
 2. Verify internet connection
 3. Try manual download and upload
@@ -88,6 +97,7 @@ Common issues and solutions.
 ### Installation fails
 
 **Solutions**:
+
 1. Check update log for specific error
 2. Verify package wasn't corrupted
 3. Ensure sufficient disk space
@@ -98,6 +108,7 @@ Common issues and solutions.
 ### Device runs hot
 
 **Solutions**:
+
 1. Ensure adequate ventilation
 2. Consider a heatsink
 3. Check for runaway processes
@@ -105,6 +116,7 @@ Common issues and solutions.
 ### USB devices not detected
 
 **Solutions**:
+
 1. Try a different USB port
 2. Use a powered USB hub
 3. Check USB cable

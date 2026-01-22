@@ -27,6 +27,7 @@ Pololu Maestro servo controllers allow precise control of multiple servos. This 
 3. Click **Connect** (or it may auto-connect)
 
 The device info bar shows:
+
 - **Model** - Detected Maestro model
 - **Firmware** - Controller firmware version
 - **Serial** - Device serial number
@@ -102,9 +103,7 @@ Record and playback servo movements:
 
 ## Script Editor
 
-Write and run Maestro scripts for complex behaviors:
-
-### Script Editor
+Write and run Maestro scripts for complex behaviors.
 
 The script editor allows you to write Maestro scripts. Scripts can be typed into the editor for future use.
 
@@ -113,6 +112,7 @@ The script editor allows you to write Maestro scripts. Scripts can be typed into
 ### Script Status
 
 The status indicator shows:
+
 - Script running/stopped state
 - Error messages if script fails
 

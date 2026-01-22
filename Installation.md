@@ -28,7 +28,7 @@ diskutil unmountDisk /dev/diskN  # macOS
 sudo umount /dev/sdX*            # Linux
 
 # Flash the image
-gunzip -c droidnet-vX.X-pi-zero-w.img.gz | sudo dd of=/dev/diskN bs=4M status=progress
+gunzip -c droidnet-lite-zero-w-vX.X.img.gz | sudo dd of=/dev/diskN bs=4M status=progress
 
 # Eject safely
 diskutil eject /dev/diskN  # macOS
@@ -53,7 +53,7 @@ The first boot takes longer than normal as the system:
 ## Troubleshooting
 
 - **No WiFi network appears**: Wait 3 minutes, check power LED
-- **Can't connect to WiFi**: Try password `droidnet` (lowercase)
+- **Can't connect to WiFi**: Try password `droidnet123`
 - **Web page won't load**: Clear browser cache, try incognito mode
 
 See [[Troubleshooting]] for more help.
