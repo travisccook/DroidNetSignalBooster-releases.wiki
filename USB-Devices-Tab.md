@@ -11,9 +11,8 @@ Each connected device shows:
 | **Name** | Custom name or auto-detected name (click ✏️ to rename) |
 | **Vendor** | USB vendor name (e.g., "Silicon Labs") |
 | **Product** | USB product name (e.g., "CP2102") |
-| **Port** | USB port path (e.g., `/dev/ttyUSB0`) |
-| **USB Port** | Physical USB port location |
-| **Serial** | Device serial number (if available) |
+| **Port** | USB bus path (e.g., `/dev/bus/usb/001/002`) |
+| **Serial** or **USB Port** | Device serial number if available, otherwise physical USB port location |
 
 ## Device Naming
 
