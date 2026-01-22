@@ -50,7 +50,7 @@ Choose how to identify the board:
 5. Click **Flash Firmware**
 6. Wait for the process to complete
 
-The progress bar shows flashing status with specific stages (Connecting, Erasing, Writing, Verifying), and detailed output appears in the console below.
+The progress bar shows flashing status, and detailed output appears in the console below.
 
 ## Detect Board Only
 

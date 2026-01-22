@@ -26,9 +26,12 @@ Enable these in Config → Feature Management:
 
 - [[WCB-Tab]] - Wireless Communication Board control
 - [[Comlink-Tab]] - UDP remote command system
-- [[Display-Tab]] - HDMI video/image display
 - [[Maestro-Tab]] - Servo controller interface
-- [[Victron-Tab]] - Battery monitoring
+
+Available on supported hardware:
+
+- [[Display-Tab]] - HDMI video/image display (Pi Zero 2W, Pi 3, Pi 4)
+- [[Victron-Tab]] - Battery monitoring via Bluetooth
 
 ## Quick Reference
 

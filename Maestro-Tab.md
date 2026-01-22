@@ -23,8 +23,8 @@ Pololu Maestro servo controllers allow precise control of multiple servos. This 
 ## Connecting a Maestro
 
 1. Connect the Maestro via USB
-2. Select it from the device dropdown
-3. Click **Connect** (or it may auto-connect)
+2. Select it from the device dropdown (auto-connects on selection)
+3. Use **Disconnect** button when done
 
 The device info bar shows:
 
@@ -50,7 +50,7 @@ Each servo channel shows:
 | **Value** | Numeric position value |
 | **Speed** | Movement speed limit |
 | **Accel** | Acceleration limit |
-| **Actions** | Home, Center, Disable buttons for this channel |
+| **Actions** | Center (C), Enable/Disable toggle, Hide channel |
 
 ### Moving Servos
 

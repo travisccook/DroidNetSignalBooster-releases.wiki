@@ -8,7 +8,7 @@ Each connected device shows:
 
 | Field | Description |
 |-------|-------------|
-| **Name** | Custom name or auto-detected name (click to edit inline) |
+| **Name** | Custom name or auto-detected name (click ✏️ to rename) |
 | **Vendor** | USB vendor name (e.g., "Silicon Labs") |
 | **Product** | USB product name (e.g., "CP2102") |
 | **Port** | USB port path (e.g., `/dev/ttyUSB0`) |
@@ -19,8 +19,8 @@ Each connected device shows:
 
 You can assign custom names to devices for easier identification:
 
-1. Click the device name in the list (inline editing)
-2. Enter a descriptive name
+1. Click the edit icon (✏️) next to the device name
+2. Enter a descriptive name in the dialog
 3. Names are saved based on:
    - **Serial number** (most reliable - persists across ports)
    - **USB port path** (if no serial number)
@@ -57,7 +57,8 @@ DroidNet automatically detects:
 
 If you connect a USB hub, it appears in a separate "USB Hubs" section showing:
 
-- Hub manufacturer and product name
+- Hub name
+- Port path
 
 ## VirtualHere USB Sharing
 
