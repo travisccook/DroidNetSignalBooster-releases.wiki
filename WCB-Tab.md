@@ -46,7 +46,7 @@ The Stored Commands table lets you manage key-value pairs that can be sent to th
 ### Managing Commands
 
 - **Add** - Create a new key-value command pair
-- **Edit** - Modify an existing command (click the edit icon)
+- **Edit** - Modify an existing command (click the row for inline editing)
 - **Delete** - Remove a command from the list
 - **Update All** - Send all commands to the device sequentially
 - **Clear All** - Remove all stored commands (export first to save a backup)

@@ -48,6 +48,7 @@ The status section shows:
 The library shows all uploaded videos. For each video you can:
 
 - **Play** - Start playback on HDMI output
+- **Pause** - Pause current playback
 - **Stop** - Stop current playback
 - **Delete** - Remove from library
 

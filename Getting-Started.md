@@ -13,10 +13,11 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 
 1. Go to [Releases](https://github.com/travisccook/DroidNetSignalBooster-releases/releases)
 2. Download the image for your Pi model:
-   - `droidnet-lite-zero-w-vX.X.img` for Pi Zero W
-   - `droidnet-lite-zero2-w-vX.X.img` for Pi Zero 2 W
-   - `droidnet-lite-pi3-vX.X.img` for Pi 3
-   - `droidnet-lite-pi4-vX.X.img` for Pi 4
+   - `droidnet-lite-zero-w-vYYYYMMDD.img` for Pi Zero W
+   - `droidnet-lite-zero2-w-vYYYYMMDD.img` for Pi Zero 2 W
+   - `droidnet-lite-pi3-vYYYYMMDD.img` for Pi 3
+   - `droidnet-lite-pi4-vYYYYMMDD.img` for Pi 4
+   - (YYYYMMDD is the release date, e.g., `v20250115`)
 
 ## Step 2: Flash the Image
 

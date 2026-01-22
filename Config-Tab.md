@@ -11,7 +11,6 @@ Shows your current network configuration:
 - Connection mode (AP or Client)
 - Connected network name (SSID)
 - IP address
-- Signal strength (in client mode)
 
 ### Switch Modes
 

@@ -50,7 +50,7 @@ Choose how to identify the board:
 5. Click **Flash Firmware**
 6. Wait for the process to complete
 
-The progress bar shows flashing status, and detailed output appears in the console below.
+The progress bar shows flashing status with specific stages (Connecting, Erasing, Writing, Verifying), and detailed output appears in the console below.
 
 ## Detect Board Only
 
@@ -75,6 +75,7 @@ If the analysis detects potential issues, a warning is shown. You must check the
 - Unusual flash addresses
 - Missing partition information
 - Binary type mismatches
+- Merged binaries (single file containing bootloader + app) may show different warnings than separate binaries
 
 ## ESP32 Advanced Options
 
@@ -114,7 +115,7 @@ Use **Copy** to copy the log for troubleshooting, and **Clear** to reset the con
 
 ### Flash Fails
 
-- Disconnect from [[Serial-Tab]] before flashing
+- The serial connection auto-disconnects when flashing starts
 - Check that the correct board type is selected
 - For ESP32, ensure the board is in bootloader mode (hold BOOT button while pressing RESET)
 - Check the console output for specific error messages

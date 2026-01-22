@@ -25,10 +25,10 @@ The device remembers your baud rate preference for each connected device based o
 ## Serial Output
 
 - Output appears in real-time as data arrives
-- Timestamps show when each line was received
+- Timestamps show when each line was received (format: `HH:MM:SS.mmm`)
 - Auto-scroll keeps newest data visible (always on)
-- Sent commands are prefixed with `→ >`
-- Received data has no prefix
+- Sent commands are prefixed with `→`
+- Received data is prefixed with `←`
 
 ## Sending Commands
 

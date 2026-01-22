@@ -50,6 +50,7 @@ Each servo channel shows:
 | **Value** | Numeric position value |
 | **Speed** | Movement speed limit |
 | **Accel** | Acceleration limit |
+| **Actions** | Home, Center, Disable buttons for this channel |
 
 ### Moving Servos
 
@@ -86,15 +87,16 @@ Record and playback servo movements:
 ### Playback
 
 - **Play** - Start playing the sequence
-- **Stop** - Stop playback
+- **Stop** - Stop playback (implemented)
 - **Loop Playback** - Toggle continuous loop mode
 
 ### Editing Frames
 
 1. Click a frame to select it
-2. **Edit Delay** - Change time before this frame
+2. **Update Delay** - Change time before this frame
 3. **Use Current Positions** - Update frame with current servo positions
 4. **Delete** - Remove the frame
+5. **Done** - Finish editing the frame
 
 ### Managing Sequences
 
@@ -107,7 +109,7 @@ Write and run Maestro scripts for complex behaviors.
 
 The script editor allows you to write Maestro scripts. Scripts can be typed into the editor for future use.
 
-> **Note:** The Run and Upload buttons are planned features and not yet implemented. Currently, scripts can only be viewed and edited in the interface.
+> **Note:** The Run Script and Upload to Device buttons are planned features and not yet implemented. Currently, scripts can only be viewed and edited in the interface.
 
 ### Script Status
 

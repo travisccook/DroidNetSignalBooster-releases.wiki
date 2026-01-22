@@ -41,7 +41,8 @@ Current network configuration with latency monitoring:
 Latency is color-coded:
 
 - Green: < 50ms (excellent)
-- Yellow: > 100ms (poor)
+- No color: 50-99ms (normal)
+- Yellow: >= 100ms (poor)
 
 ## Service Status
 
