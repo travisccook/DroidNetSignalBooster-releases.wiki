@@ -20,34 +20,71 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 
 ## Step 2: Flash the Image
 
-See [[Installation]] for detailed flashing instructions.
+See [[Installation]] for detailed flashing instructions using Raspberry Pi Imager, balenaEtcher, or command line.
 
 ## Step 3: First Boot
 
 1. Insert the SD card into your Pi
 2. Connect power
-3. Wait for the device to boot (1-2 minutes)
-4. The Pi will create a WiFi access point
+3. Wait for the device to boot (1-2 minutes for first boot)
+4. The Pi will create a WiFi access point automatically
 
 ## Step 4: Connect to the Device
 
-1. Look for WiFi network: `DroidNet-XXXX`
-2. Connect using password: `droidnet`
-3. Open browser to: `http://192.168.4.1`
+1. On your computer or phone, look for WiFi network: **DroidNet-XXXX**
+   - The **XXXX** is the last 4 characters of your Pi's MAC address (unique to each device)
+   - Example: `DroidNet-A1B2`
+2. Connect using password: **droidnet**
+3. Open a web browser and go to: `http://192.168.4.1`
+
+You should now see the DroidNet Signal Booster web interface.
 
 ## Step 5: Configure WiFi (Optional)
 
-To connect your device to your home/shop WiFi:
+To connect your device to your home or shop WiFi network:
 
-1. Go to **Config** tab
+1. Go to the **Config** tab
 2. Click **Scan Networks**
-3. Select your network and enter password
-4. Click **Switch to Client Mode**
+3. Select your network from the list
+4. Enter your WiFi password
+5. Click **Connect**
+6. Click **Switch to Client Mode**
 
-Your device will now be accessible at `http://droidnet.local`
+Your device will disconnect from AP mode and connect to your WiFi. It will then be accessible at `http://droidnet.local` (or by its IP address from your router).
 
-## Next Steps
+## What's Next?
 
-- [[Web Interface]] - Learn the UI
-- [[Network Modes]] - Understand AP vs Client mode
-- [[Serial Monitor]] - Connect to your Arduino/ESP32
+Now that you're connected, explore the features:
+
+### Core Features
+
+- [[USB-Devices-Tab]] - View connected Arduino/ESP32 devices
+- [[Firmware-Tab]] - Flash firmware to your boards
+- [[Serial-Tab]] - Monitor and send serial commands
+- [[Config-Tab]] - Configure network and system settings
+
+### Optional Features
+
+Enable these in Config → Feature Management:
+
+- [[WCB-Tab]] - Wireless Communication Board control
+- [[Comlink-Tab]] - UDP remote command system
+- [[Display-Tab]] - HDMI video/image display
+- [[Maestro-Tab]] - Servo controller interface
+- [[Victron-Tab]] - Battery monitoring
+
+### Learn More
+
+- [[Network-Modes]] - Understand AP vs Client mode
+- [[Updating]] - Keep your device up to date
+- [[Troubleshooting]] - Common issues and solutions
+
+## Quick Reference
+
+| Item | Value |
+|------|-------|
+| Default WiFi Name | DroidNet-XXXX (XXXX = last 4 MAC chars) |
+| Default WiFi Password | droidnet |
+| AP Mode URL | http://192.168.4.1 |
+| Client Mode URL | http://droidnet.local |
+| Supported Pi Models | Zero W, Zero 2 W, Pi 3, Pi 4 |

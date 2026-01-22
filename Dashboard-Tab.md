@@ -1,54 +1,93 @@
 # Dashboard Tab
 
-The Dashboard provides an at-a-glance overview of your DroidNet Signal Booster.
+The Dashboard provides an at-a-glance overview of your DroidNet Signal Booster with real-time system monitoring.
 
-## System Status
+## System Health
 
-Real-time system health metrics:
+Real-time system health metrics displayed in expandable cards:
 
 | Metric | Description |
 |--------|-------------|
-| **CPU Usage** | Current processor utilization |
-| **Memory** | RAM usage (used / total) |
-| **Temperature** | CPU temperature |
+| **CPU Usage** | Current processor utilization (click to see top processes) |
+| **Memory** | RAM usage (click to see top memory-consuming processes) |
+| **Temperature** | CPU temperature with color-coded warnings |
 | **Disk** | Storage usage |
-| **Uptime** | Time since last boot |
+
+Each metric shows a mini chart on hover displaying 5-minute history. Click the chart to expand it full-screen.
+
+### Health Status
+
+The overall health status badge indicates:
+
+- **Healthy** (green) - All systems normal
+- **Warning** (yellow) - Temperature above 70°C
+- **Critical** (red) - Temperature above 80°C, memory above 90%, or disk above 90%
+
+## Uptime
+
+Shows time since last device boot in a human-readable format.
 
 ## Network Status
 
-Current network configuration:
+Current network configuration with latency monitoring:
 
-- **Mode**: AP (Access Point) or Client
-- **IP Address**: Device's current IP
-- **Signal Strength**: WiFi signal quality (client mode)
-- **Connected Clients**: Devices connected (AP mode)
+| Field | Description |
+|-------|-------------|
+| **SSID** | Connected network name |
+| **IP Address** | Device's current IP |
+| **Signal Strength** | WiFi signal quality in dBm (client mode) |
+| **Latency** | Gateway ping time in milliseconds |
 
-## Connected Devices
-
-USB devices currently connected to your Pi:
-
-- Arduino boards
-- ESP32/ESP8266 modules
-- Other USB serial devices
-
-Click a device to go to the [[Serial Tab]] for that device.
+Latency is color-coded:
+- Green: < 50ms (excellent)
+- Yellow: 50-100ms (good)
+- Red: > 100ms (poor)
 
 ## Service Status
 
-Shows the health of DroidNet services:
+Shows the health of all DroidNet services (9 total):
 
-- **Web Server**: The web interface
-- **Network Controller**: Mode switching
-- **Comlink**: UDP command service
+| Service | Description |
+|---------|-------------|
+| **Web Server** | The web interface (droidnet-web) |
+| **VirtualHere** | USB device sharing service |
+| **Comlink** | UDP command service |
+| **Network Controller** | Network mode management |
+| **Access Point** | AP mode service (hostapd) |
+| **DNS/DHCP** | DHCP server for AP mode (dnsmasq) |
+| **Monitor** | System monitoring service |
+| **mDNS (Avahi)** | Local network discovery |
+| **RF Unblock** | WiFi/Bluetooth hardware enablement |
 
-Green = running, Red = stopped/error
+Status indicators:
+- **Green** = running
+- **Red** = stopped or error
 
-## Quick Actions
+## USB Devices
 
-- **Refresh**: Update all status information
-- **View Logs**: Open system logs in new tab
-- **Reboot**: Restart the device (in Config tab)
+Connected USB devices with status:
+
+- Device name and port
+- Detected board type
+- VirtualHere sharing status (shows "VH Shared" badge if shared)
+- Device count badge
+
+Click a device to go to the [[Serial-Tab]] for that device.
 
 ## Auto-Refresh
 
-The dashboard automatically refreshes every 60 seconds. Manual refresh is always available.
+The dashboard automatically refreshes based on your Pi model for optimal performance:
+
+| Pi Model | Refresh Rate |
+|----------|--------------|
+| Pi Zero W | Every 15 seconds |
+| Pi Zero 2 W | Every 10 seconds |
+| Pi 3 / Pi 4 | Every 5 seconds |
+
+Manual refresh is always available via the refresh button.
+
+## Related Pages
+
+- [[USB-Devices-Tab]] - Detailed device management
+- [[Config-Tab]] - System configuration
+- [[Troubleshooting]] - Common issues

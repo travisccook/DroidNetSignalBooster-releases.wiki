@@ -10,10 +10,18 @@
 **Web Interface**
 
 - [[Dashboard Tab]]
-- [[Devices Tab]]
+- [[USB Devices Tab]]
+- [[Firmware Tab]]
 - [[Serial Tab]]
-- [[WCB Tab]]
 - [[Config Tab]]
+
+**Optional Features**
+
+- [[Victron Tab]]
+- [[WCB Tab]]
+- [[Comlink Tab]]
+- [[Display Tab]]
+- [[Maestro Tab]]
 
 **Links**
 

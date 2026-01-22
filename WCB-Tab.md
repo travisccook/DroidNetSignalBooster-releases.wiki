@@ -1,15 +1,18 @@
 # WCB Tab
 
-The WCB (Wireless Communication Board) tab provides tools for managing WCB devices.
+The WCB (Wireless Communication Board) tab provides tools for managing WCB devices used in droid building projects.
+
+> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
 ## Overview
 
 The WCB tab allows you to:
 
 - Send commands to WCB devices
-- Use preset command buttons
-- Backup and restore configurations
-- Monitor real-time output
+- Use preset command buttons for common operations
+- Manage stored key-value command pairs
+- Export and import command configurations
+- Monitor real-time output with always-on background listening
 
 ## Selecting a Device
 
@@ -29,43 +32,77 @@ The WCB tab allows you to:
 
 Click preset buttons for common operations:
 
-- **?DON** / **?DOFF** - Enable/disable debug output
-- **?BACKUP** - Full configuration backup
-- **?CDIAG** - Diagnostic information
+| Button | Command | Description |
+|--------|---------|-------------|
+| **CONFIG** | `?CONFIG` | View current configuration |
+| **DON** | `?DON` | Enable debug output |
+| **DOFF** | `?DOFF` | Disable debug output |
+| **DIAG** | `?CDIAG` | Diagnostic information |
 
-## Backup & Restore
+## Stored Commands
 
-### Creating a Backup
+The Stored Commands table lets you manage key-value pairs that can be sent to the device:
 
-1. Click **Backup** or send `?BACKUP`
-2. Wait for the full response (~30 seconds)
-3. Backup is saved automatically
+### Managing Commands
 
-### Viewing Backups
+- **Add** - Create a new key-value command pair
+- **Edit** - Modify an existing command (click the edit icon)
+- **Delete** - Remove a command from the list
+- **Update All** - Send all commands to the device sequentially
+- **Clear All** - Remove all stored commands (export first to save a backup)
 
-1. Click **Backup History**
-2. Select a backup to view
-3. Compare backups to see changes
+### Filtering
 
-### Restoring
+Use the filter fields to search commands by:
+- **Key** - Filter by command key name
+- **Value** - Filter by command value
 
-1. Select a backup from history
-2. Click **Restore**
-3. Choose restore mode:
-   - **Configured Only** - Just your settings
-   - **Full** - Complete restore
-4. Commands are sent to the device
+### Delimiter Parsing
+
+Toggle delimiter parsing to convert `^` characters to newlines when displaying multi-line values.
+
+### Update Delay
+
+Use the slider (100-1000ms) to control the delay between commands when sending multiple updates. Slower delays may be needed for devices that process commands slowly.
+
+## Export & Import
+
+### Exporting Commands
+
+1. Click **Export**
+2. Commands are saved as a JSON file
+3. Use this for backup or sharing configurations
+
+### Importing Commands
+
+1. Click **Import**
+2. Select a previously exported JSON file
+3. Commands are loaded into the table
 
 ## Output Window
 
 - Real-time display of device responses
-- Color-coded for readability
-- Auto-scroll with pause option
-- Copy output for sharing
+- Color-coded comments (lines starting with `***`)
+- Auto-scroll toggle to control automatic scrolling
+- **Copy** - Copy output to clipboard
+- **Clear** - Clear the output window
+
+## Always-On Monitoring
+
+WCB devices can be configured for continuous background monitoring, even when you're on other tabs. This keeps the connection active and collects data continuously.
+
+Configure always-on monitoring in [[Config-Tab]] → WCB Always-On Monitoring.
 
 ## Tips
 
 - Wait for commands to complete before sending another
-- Large responses (like ?BACKUP) take time
-- Use debug mode (?DON) for troubleshooting
-- Regular backups protect your configuration
+- Large responses take time to process
+- Use debug mode (`?DON`) for troubleshooting
+- Export your commands regularly as a backup
+- The update delay slider helps prevent command collisions
+
+## Related Pages
+
+- [[Config-Tab]] - Enable WCB feature and configure always-on monitoring
+- [[USB-Devices-Tab]] - View connected devices
+- [[Serial-Tab]] - General serial communication
