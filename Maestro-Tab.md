@@ -181,6 +181,9 @@ Import and export files compatible with Pololu Maestro Control Center:
 
 ## Script Editor
 
+<!-- screenshot:maestro-script-editor - Script Editor with example code, Run/Stop buttons, Save/Delete/Clear controls -->
+![Script Editor with Maestro script code and execution controls](images/maestro-script-editor.png)
+
 Write and edit Maestro scripts for complex behaviors.
 
 ### Script Status
