@@ -8,9 +8,11 @@ The Maestro tab provides control for Pololu Maestro servo controllers, commonly 
 
 Pololu Maestro servo controllers allow precise control of multiple servos. This tab provides:
 
-- Real-time servo position control
+- Real-time servo position control via WebSocket
 - Sequence recording and playback
-- Script editing and execution
+- Sequence library with save/load functionality
+- Script compilation and device synchronization
+- MCC file import/export (Pololu Maestro Control Center compatibility)
 - Channel configuration
 
 ## Supported Controllers
@@ -31,10 +33,11 @@ The device info bar shows:
 - **Model** - Detected Maestro model
 - **Firmware** - Controller firmware version
 - **Serial** - Device serial number
+- **Sync Status** - Shows if library is synced to device
 
 ### Serial Mode Alert
 
-If the Maestro is in "UART" serial mode instead of "USB Dual Port" mode, an alert appears. You may need to configure the Maestro using the Pololu Maestro Control Center software to enable USB control.
+If the Maestro is in "UART" serial mode instead of "USB Dual Port" mode, an alert appears with a **Fix Now** button that attempts to configure the correct mode automatically.
 
 ## Servo Control
 
@@ -45,19 +48,35 @@ Each servo channel shows:
 | Column | Description |
 |--------|-------------|
 | **CH** | Channel number |
-| **Name** | Custom name (click to edit) |
-| **Position** | Slider for servo position |
-| **Value** | Numeric position value |
+| **Name** | Custom name (double-click to edit) |
+| **Position** | Slider for servo position (real-time WebSocket control) |
+| **Value** | Read-only numeric position display |
 | **Speed** | Movement speed limit |
 | **Accel** | Acceleration limit |
-| **Actions** | Center (C), Enable/Disable toggle, Hide channel |
+| **Actions** | Center (C), Enable/Disable toggle, Expand config, Hide channel |
 
 ### Moving Servos
 
-- **Slider** - Drag to move servo smoothly
-- **Value** - Enter exact position (typically 500-2500 microseconds)
+- **Slider** - Drag to move servo smoothly (50Hz rate-limited updates)
 - **Speed** - Set maximum movement speed (0 = unlimited)
 - **Accel** - Set acceleration (0 = unlimited)
+
+### Channel Configuration (Expanded View)
+
+Click the expand icon on a channel to access advanced settings:
+
+| Setting | Description |
+|---------|-------------|
+| **Mode** | Servo, Input, or Output mode |
+| **Min/Max** | Position limits in microseconds |
+| **Home Mode** | Behavior on startup (Off, Ignore, Goto) |
+| **Home** | Home position value |
+| **Neutral** | Center/neutral position |
+| **Range** | Motion range setting |
+| **Speed Limit** | Maximum speed setting |
+| **Accel Limit** | Maximum acceleration setting |
+
+Click **Apply All Changes** to save configuration changes to the device.
 
 ### Channel Filtering
 
@@ -67,11 +86,14 @@ Filter which channels are shown:
 - **Active** - Show only channels with servos connected
 - **Named** - Show only channels you've named
 
+Hidden channel preferences are saved per device serial number.
+
 ### Quick Actions
 
 - **Go Home** - Move all servos to home positions
 - **Center All** - Move all servos to center position
 - **Disable All** - Turn off all servo outputs
+- **Reset to Factory** - Reset all channel configurations to defaults
 
 ## Sequence Recorder
 
@@ -80,14 +102,14 @@ Record and playback servo movements:
 ### Recording
 
 1. Position your servos as desired
-2. Click **Record Frame** to capture the position
+2. Click **Record Frame** to capture all channel positions
 3. Repeat for each position in your sequence
 4. Adjust timing with **Default Delay** between frames
 
 ### Playback
 
 - **Play** - Start playing the sequence
-- **Stop** - Stop playback (implemented)
+- **Stop** - Stop playback
 - **Loop Playback** - Toggle continuous loop mode
 
 ### Editing Frames
@@ -96,27 +118,76 @@ Record and playback servo movements:
 2. **Update Delay** - Change time before this frame
 3. **Use Current Positions** - Update frame with current servo positions
 4. **Delete** - Remove the frame
-5. **Done** - Finish editing the frame
+5. **Done** - Finish editing
 
 ### Managing Sequences
 
 - **Clear All** - Remove all recorded frames
-- **Export Script** - Generate Maestro script code
+- **Export Script** - Download as Maestro script file (.txt)
+- **View All as Script** - Preview generated script code
+
+## Sequence Library
+
+Save and organize your recorded sequences:
+
+### Saving Sequences
+
+1. Record a sequence using the recorder
+2. Click **Save to Library**
+3. Enter a descriptive name
+4. Sequence is saved and can be loaded later
+
+If a sequence with the same name exists, you'll be prompted to **Update** the existing one or **Save as Copy**.
+
+### Loading Sequences
+
+1. Click a sequence name in the Library panel
+2. Click **Load** to replace the current recorder contents
+3. Or use **Delete** to remove it from the library
+
+### Sync to Device
+
+The **Sync to Device** button compiles all library sequences into Maestro bytecode and uploads them to the device's internal memory. After syncing:
+
+- A **Subroutine Map** shows the index number for each sequence
+- Use **Test** to run individual subroutines on the device
+- Sequences can be triggered by external scripts using their subroutine number
+
+## MCC Import/Export
+
+Import and export files compatible with Pololu Maestro Control Center:
+
+### Import MCC File
+
+1. Click **Import MCC**
+2. Select a `.mcc` or `.mcf` file from your computer
+3. Review import warnings (if any)
+4. Sequences and scripts are added to your library
+
+### Export MCC File
+
+1. Click **Export MCC**
+2. A `.mcc` file is downloaded containing all sequences and settings
+3. This file can be opened in Pololu's Maestro Control Center software
 
 ## Script Editor
 
-Write and run Maestro scripts for complex behaviors.
-
-The script editor allows you to write Maestro scripts. Scripts can be typed into the editor for future use.
-
-> **Note:** The Run Script and Upload to Device buttons are planned features and not yet implemented. Currently, scripts can only be viewed and edited in the interface.
+Write and edit Maestro scripts for complex behaviors.
 
 ### Script Status
 
 The status indicator shows:
 
-- Script running/stopped state
-- Error messages if script fails
+- **Script running** - Green indicator when a script is executing
+- **Stopped** - No script running
+- **Error** - Script execution error with message
+
+### Script Controls
+
+- **Run** - Execute the script on the device (via library sync)
+- **Stop** - Halt running script
+
+> **Note:** Scripts are compiled and executed through the library sync system. Write your script in the editor, save it to the library, then sync to the device.
 
 See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for script language documentation.
 
@@ -154,7 +225,7 @@ See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for scri
 - Check servo power supply
 - Verify channel is not disabled
 - Check servo connections to Maestro
-- Try manually entering position values
+- Check Serial Mode (use Fix Now if needed)
 
 ### Jerky Movement
 
@@ -167,6 +238,12 @@ See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for scri
 - Check script syntax
 - Review error messages in status area
 - Consult Pololu documentation for script language
+
+### Sync Issues
+
+- If "Out of Sync" shows, click **Sync to Device** to update
+- Ensure Maestro is connected before syncing
+- Check that library contains valid sequences
 
 ## Related Pages
 
