@@ -159,6 +159,9 @@ The **Sync to Device** button compiles all library sequences into Maestro byteco
 - Use **Test** to run individual subroutines on the device
 - Sequences can be triggered by external scripts using their subroutine number
 
+<!-- screenshot:maestro-library-sequences - Sequence Library showing multiple saved sequences with Run/Edit buttons and sync status -->
+![Sequence Library with saved sequences showing frame counts and durations](images/maestro-library-sequences.png)
+
 ## MCC Import/Export
 
 Import and export files compatible with Pololu Maestro Control Center:
