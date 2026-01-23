@@ -4,20 +4,30 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 
 ## Prerequisites
 
-- Raspberry Pi (Zero W, Zero 2 W, Pi 3, or Pi 4)
+- Raspberry Pi (Zero 2 W, Pi 3, or Pi 4 recommended)
 - MicroSD card (8GB minimum, 16GB+ recommended)
 - Power supply for your Pi
 - Computer with SD card reader
+
+### Hardware Recommendations
+
+| Pi Model | Support Level |
+|----------|---------------|
+| **Pi Zero 2 W** | ✅ Recommended - Best size/performance balance |
+| **Pi 3** | ✅ Recommended - Full performance |
+| **Pi 4** | ✅ Recommended - Maximum performance |
+| Pi Zero W | ⚠️ Limited support |
+
+> **⚠️ Pi Zero W Notice**: While images are provided for the original Pi Zero W, we do not recommend it for new installations due to its single-core processor and limited RAM. Users may experience slower interface response, longer flash times, and some restricted features. The **Pi Zero 2 W** offers significantly better performance in the same form factor.
 
 ## Step 1: Download the Image
 
 1. Go to [Releases](https://github.com/travisccook/DroidNetSignalBooster-releases/releases)
 2. Download the image for your Pi model:
-   - `droidnet-lite-zero-w-vYYYYMMDD.img` for Pi Zero W
-   - `droidnet-lite-zero2-w-vYYYYMMDD.img` for Pi Zero 2 W
-   - `droidnet-lite-pi3-vYYYYMMDD.img` for Pi 3
-   - `droidnet-lite-pi4-vYYYYMMDD.img` for Pi 4
-   - (YYYYMMDD is the release date, e.g., `v20250115`)
+   - `droidnet-lite-zero2-w-vX.X.img` for Pi Zero 2 W (recommended)
+   - `droidnet-lite-pi3-vX.X.img` for Pi 3
+   - `droidnet-lite-pi4-vX.X.img` for Pi 4
+   - `droidnet-lite-zero-w-vX.X.img` for Pi Zero W (limited support)
 
 ## Step 2: Flash the Image
 
@@ -88,4 +98,4 @@ Enable these in Config → Feature Management:
 | Default WiFi Password | droidnet123 |
 | AP Mode URL | http://192.168.4.1 |
 | Client Mode URL | http://droidnet.local |
-| Supported Pi Models | Zero W, Zero 2 W, Pi 3, Pi 4 |
+| Supported Pi Models | Zero 2 W, Pi 3, Pi 4 (Zero W limited) |

@@ -1,5 +1,7 @@
 # Installation
 
+> **⚠️ Pi Zero W Users**: While images are available for the original Pi Zero W, we recommend the **Pi Zero 2 W** for significantly better performance. The Pi Zero W has limited support due to its single-core processor. See [[Getting Started]] for hardware recommendations.
+
 ## Flashing the Image
 
 ### Using Raspberry Pi Imager (Recommended)
