@@ -4,6 +4,9 @@ The WCB (Wireless Communication Board) tab provides tools for managing WCB devic
 
 > **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
+<!-- screenshot:wcb-overview - WCB tab showing device selector, live output, command input, and stored commands -->
+![WCB tab with device connection, live output window, and stored commands interface](images/wcb-overview.png)
+
 ## Overview
 
 The WCB tab allows you to:

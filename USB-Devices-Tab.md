@@ -2,6 +2,9 @@
 
 The USB Devices tab shows all USB devices connected to your DroidNet Signal Booster and provides VirtualHere sharing controls.
 
+<!-- screenshot:usb-devices - USB Devices tab showing connected devices with vendor, product, and port info -->
+![USB Devices tab showing connected Arduino and ESP32 devices with availability status](images/usb-devices.png)
+
 ## Device List
 
 Each connected device shows:

@@ -2,6 +2,9 @@
 
 The Victron tab provides real-time battery monitoring using Victron Smart Shunt devices via Bluetooth Low Energy (BLE).
 
+<!-- screenshot:victron-overview - Victron tab showing configuration or telemetry display -->
+![Victron battery monitoring interface](images/victron-overview.png)
+
 ## Overview
 
 The Victron Smart Shunt is a battery monitor that measures:

@@ -2,6 +2,9 @@
 
 The Config tab contains all device, network, and system settings.
 
+<!-- screenshot:config-overview - Config tab showing network configuration, AP settings, and WiFi networks -->
+![Config tab showing network configuration and access point settings](images/config-overview.png)
+
 ## Network Configuration
 
 ### Current Status
@@ -61,6 +64,9 @@ Set how long the device waits to connect to a saved WiFi network before falling 
 - Helps identify multiple devices on the same network
 
 ## Feature Management
+
+<!-- screenshot:config-feature-management - Feature toggles for WCB, Comlink, Maestro, Display, Victron -->
+![Feature management toggles for enabling optional tabs](images/config-feature-management.png)
 
 Enable or disable optional features. When disabled, the corresponding tab is hidden from the interface:
 

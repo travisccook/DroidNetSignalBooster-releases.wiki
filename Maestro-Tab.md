@@ -4,6 +4,9 @@ The Maestro tab provides control for Pololu Maestro servo controllers, commonly 
 
 > **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
+<!-- screenshot:maestro-overview - Maestro tab showing device selector and connection status -->
+![Maestro servo controller interface with device selection](images/maestro-overview.png)
+
 ## Overview
 
 Pololu Maestro servo controllers allow precise control of multiple servos. This tab provides:

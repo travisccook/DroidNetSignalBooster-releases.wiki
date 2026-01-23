@@ -2,6 +2,9 @@
 
 The Dashboard provides an at-a-glance overview of your DroidNet Signal Booster with real-time system monitoring.
 
+<!-- screenshot:dashboard-overview - Full dashboard showing health metrics, network status, and services -->
+![Dashboard overview showing system health, network status, uptime, and service indicators](images/dashboard-overview.png)
+
 ## System Health
 
 Real-time system health metrics displayed in expandable cards:

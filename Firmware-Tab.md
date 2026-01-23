@@ -2,6 +2,9 @@
 
 The Firmware tab allows you to upload and flash firmware to Arduino and ESP32 microcontroller boards.
 
+<!-- screenshot:firmware-overview - Firmware tab showing device dropdown, file selector, board type, and flash button -->
+![Firmware flashing interface with device selection and board type options](images/firmware-overview.png)
+
 ## Overview
 
 Use this tab to:

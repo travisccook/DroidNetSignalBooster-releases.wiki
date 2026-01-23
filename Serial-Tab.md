@@ -2,6 +2,9 @@
 
 The Serial tab provides a full-featured serial monitor for communicating with connected devices.
 
+<!-- screenshot:serial-monitor - Serial tab showing device selection, baud rate, and output window -->
+![Serial monitor interface with device selection and output window](images/serial-monitor.png)
+
 ## Connecting
 
 1. Select a device from the dropdown (or connect from [[USB-Devices-Tab]])
