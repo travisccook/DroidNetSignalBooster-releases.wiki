@@ -4,8 +4,8 @@ The Maestro tab provides control for Pololu Maestro servo controllers, commonly 
 
 > **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
-<!-- screenshot:maestro-overview - Maestro tab showing device selector and connection status -->
-![Maestro servo controller interface with device selection](images/maestro-overview.png)
+<!-- screenshot:maestro-overview - Connected Maestro showing all servo channels with position sliders, speed/accel controls -->
+![Maestro servo controller with 6 channels, position sliders, and control buttons](images/maestro-overview.png)
 
 ## Overview
 
@@ -130,6 +130,9 @@ Record and playback servo movements:
 - **View All as Script** - Preview generated script code
 
 ## Sequence Library
+
+<!-- screenshot:maestro-sequence-library - Script editor with example code and Sequence Library panel with Sync to Device button -->
+![Script editor and Sequence Library with sync controls](images/maestro-sequence-library.png)
 
 Save and organize your recorded sequences:
 

@@ -4,8 +4,8 @@ The WCB (Wireless Communication Board) tab provides tools for managing WCB devic
 
 > **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
-<!-- screenshot:wcb-overview - WCB tab showing device selector, live output, command input, and stored commands -->
-![WCB tab with device connection, live output window, and stored commands interface](images/wcb-overview.png)
+<!-- screenshot:wcb-overview - Connected WCB showing preset buttons, always-on status, live output with data, command input -->
+![WCB tab with connected device, preset command buttons, and live output showing WCB data](images/wcb-overview.png)
 
 ## Overview
 
@@ -43,6 +43,9 @@ Click preset buttons for common operations:
 | **DIAG** | `?CDIAG` | Diagnostic information |
 
 ## Stored Commands
+
+<!-- screenshot:wcb-stored-commands - Stored Commands table with filters, Update Delay slider, Export/Import, and Configuration Backups history -->
+![Stored Commands interface with backup history and restore options](images/wcb-stored-commands.png)
 
 The Stored Commands table lets you manage key-value pairs that can be sent to the device:
 
