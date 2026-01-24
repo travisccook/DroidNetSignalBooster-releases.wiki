@@ -10,6 +10,7 @@
 **Web Interface**
 
 - [[Dashboard Tab]]
+- [[Droid Tab]]
 - [[USB Devices Tab]]
 - [[Firmware Tab]]
 - [[Serial Tab]]

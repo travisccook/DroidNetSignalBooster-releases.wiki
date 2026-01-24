@@ -74,9 +74,19 @@ The device remembers WiFi networks you've connected to:
 
 In client mode, the device advertises itself via mDNS:
 
-- **Hostname**: `droidnet.local`
+- **Device hostname**: `[your-hostname].local` (e.g., `c2-body.local`)
+- **Universal alias**: `droidnet.local` (always works, regardless of custom hostname)
 - Works on macOS, iOS, Linux (with Avahi)
 - Windows may need [Bonjour Print Services](https://support.apple.com/kb/DL999)
+
+### Universal `droidnet.local` Access
+
+Every Signal Booster in client mode is reachable at `droidnet.local`, in addition to any custom hostname you've configured:
+
+- Provides a consistent, predictable address for accessing your device
+- No need to remember custom hostnames
+- If you have multiple devices, one will "claim" the alias
+- Use the [[Droid-Tab]] to discover and switch between all devices on your network
 
 ## Troubleshooting
 

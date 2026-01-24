@@ -72,6 +72,40 @@ Toggle delimiter parsing to convert `^` characters to newlines when displaying m
 
 Use the slider (100-1000ms) to control the delay between commands when sending multiple updates. Slower delays may be needed for devices that process commands slowly.
 
+## Configuration Backups
+
+> **Requires WCB firmware v5.6 or later**
+
+The Configuration Backups section provides full device backup and restore capabilities:
+
+### Creating a Backup
+
+1. Click **Backup** in the Configuration Backups section
+2. The WCB sends its complete configuration (may take 10-30 seconds)
+3. Backup appears in the history list with timestamp
+
+### Backup Contents
+
+WCB v5.6+ backups include:
+
+- Broadcast I/O mappings
+- Serial monitor configurations
+- PWM settings and calibration
+- All key-value pairs
+
+### Restoring a Backup
+
+1. Select a backup from the history list
+2. Click **Restore**
+3. Commands are sent to the device sequentially
+4. Wait for completion before sending additional commands
+
+### Backup History
+
+- Backups are stored locally in your browser
+- Each backup shows: timestamp, device, version
+- Auto-refresh updates the list when new backup data is received
+
 ## Export & Import
 
 ### Exporting Commands

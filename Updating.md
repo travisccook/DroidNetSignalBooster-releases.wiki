@@ -41,6 +41,21 @@ Configure automatic updates in **Config** → **System Update** → **Update Set
 - **Automatically check for updates**: Enable/disable auto-check
 - **Check Interval**: How often to check (6h, 12h, daily, weekly)
 
+## Force Reinstall
+
+If you need to re-apply the current version (for troubleshooting or ensuring a clean installation):
+
+1. Go to **Config** → **System Update**
+2. Enable **Force reinstall** option
+3. Click **Update Now**
+4. The update will be re-downloaded and applied even if you're already on the latest version
+
+This is useful when:
+
+- You suspect file corruption
+- A previous update didn't complete cleanly
+- You want to ensure all files are at their expected state
+
 ## Version Information
 
 - Current version shown in the System Update card header

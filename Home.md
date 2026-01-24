@@ -15,6 +15,7 @@ Welcome to the DroidNet Signal Booster documentation.
 ### Core Features
 
 - [[Dashboard-Tab]] - System status and overview
+- [[Droid-Tab]] - Multi-device management (Beta)
 - [[USB-Devices-Tab]] - USB device management
 - [[Firmware-Tab]] - Flash firmware to Arduino/ESP32
 - [[Serial-Tab]] - Serial monitor and communication
