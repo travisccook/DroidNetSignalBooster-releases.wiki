@@ -70,6 +70,67 @@ The device remembers WiFi networks you've connected to:
 - Set priority order for automatic connection
 - Remove networks you no longer need
 
+## Multi-Device Network Strategy
+
+When your droid has multiple Signal Boosters, you can configure them to work seamlessly both at home and in the field.
+
+### The Concept
+
+1. **At home**: All devices connect to your home WiFi for easy access and internet connectivity
+2. **Away from home**: One device becomes the access point, and all other devices connect to it automatically
+
+This happens without any manual intervention—the devices detect which networks are available and connect appropriately.
+
+### Setup Steps
+
+#### 1. Designate a Primary Device
+
+Choose one Signal Booster to act as the access point when you're away from home. This is typically the main device in your droid (e.g., `c2-body`).
+
+#### 2. Configure the Primary Device
+
+On your primary device:
+
+1. Connect to your home WiFi and set it as **priority 1**
+2. Leave AP mode as the fallback (this happens automatically when no saved networks are found)
+
+The primary device will:
+
+- Connect to home WiFi when available
+- Fall back to AP mode when home WiFi isn't detected
+
+#### 3. Configure Secondary Devices
+
+On each secondary device (e.g., `c2-dome`):
+
+1. Connect to your home WiFi and set it as **priority 1**
+2. Connect to your primary device's AP network (`DroidNet-XXXX`) and set it as **priority 2**
+
+Secondary devices will:
+
+- Connect to home WiFi when available
+- Automatically connect to the primary device's AP when home WiFi isn't found
+
+### Example Configuration
+
+| Device | Priority 1 | Priority 2 |
+|--------|-----------|------------|
+| c2-body (primary) | Home WiFi | — |
+| c2-dome (secondary) | Home WiFi | DroidNet-BODY |
+
+### Behavior Summary
+
+| Location | Primary Device | Secondary Devices |
+|----------|---------------|-------------------|
+| Home | Connects to home WiFi | Connects to home WiFi |
+| Field | Creates AP network | Connects to primary's AP |
+
+### Tips
+
+- **Connection timeout**: If you frequently move between home and field, consider adjusting the connection timeout in **Config** → **Network Behavior**. A shorter timeout means faster fallback to AP mode when away from home.
+- **Consistent AP name**: Consider giving your primary device a custom AP name (in **Config** → **Access Point Settings**) so it's easy to identify when configuring secondary devices.
+- **Test before events**: After initial setup, power cycle your droid away from home WiFi to verify the automatic failover works correctly.
+
 ## mDNS / Bonjour
 
 In client mode, the device advertises itself via mDNS:
