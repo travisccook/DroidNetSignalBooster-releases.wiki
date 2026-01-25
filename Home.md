@@ -2,6 +2,8 @@
 
 Welcome to the DroidNet Signal Booster documentation.
 
+> **Join the Community!** Connect with other builders on the [Bluegrass Droidworks Discord](https://discord.gg/SV9N6MX7xR) to share feedback, get help, collaborate on features, and help shape the future of DroidNet.
+
 ## Guides
 
 - [[Getting Started]] - First-time setup
@@ -54,6 +56,7 @@ Available on supported hardware:
 
 ## Getting Help
 
+- **[Join the Discord](https://discord.gg/SV9N6MX7xR)** - Get help from the community
 - Check [[Troubleshooting]] for common issues
 - View device logs: Header → Logs
 - Report issues: [GitHub Issues](https://github.com/travisccook/DroidNetSignalBooster-releases/issues)

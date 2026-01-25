@@ -126,7 +126,10 @@ Common issues and solutions.
 
 If you can't resolve your issue:
 
-1. Check the [GitHub Issues](https://github.com/travisccook/DroidNetSignalBooster-releases/issues)
-2. Collect logs: **Header** → **Logs**
-3. Note your version: **Config** → **System Update**
-4. Create a new issue with details
+1. **[Ask on Discord](https://discord.gg/SV9N6MX7xR)** - The Bluegrass Droidworks community is happy to help troubleshoot
+2. Check the [GitHub Issues](https://github.com/travisccook/DroidNetSignalBooster-releases/issues) for known problems
+3. Collect logs: **Header** → **Logs**
+4. Note your version: **Config** → **System Update**
+5. Create a new issue with details
+
+> **Tip**: The Discord is often the fastest way to get help. Many builders have solved similar problems and can offer quick solutions.

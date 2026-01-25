@@ -99,3 +99,15 @@ Enable these in Config → Feature Management:
 | AP Mode URL | http://192.168.4.1 |
 | Client Mode URL | http://droidnet.local |
 | Supported Pi Models | Zero 2 W, Pi 3, Pi 4 (Zero W limited) |
+
+## Join the Community
+
+Have questions? Want to share your build? Looking to collaborate on new features?
+
+**[Join the Bluegrass Droidworks Discord](https://discord.gg/SV9N6MX7xR)**
+
+The Discord is the best place to:
+- Get help from experienced builders
+- Share feedback and feature ideas
+- Show off your droid builds
+- Collaborate on DroidNet development
