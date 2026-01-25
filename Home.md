@@ -3,6 +3,8 @@
 Welcome to the DroidNet Signal Booster documentation.
 
 > **Join the Community!** Connect with other builders on the [Bluegrass Droidworks Discord](https://discord.gg/SV9N6MX7xR) to share feedback, get help, collaborate on features, and help shape the future of DroidNet.
+>
+> **Note:** This wiki is maintained with the help of AI coding agents. While we strive for accuracy, please take everything with a grain of salt and verify critical information. Found an error? Let us know on [Discord](https://discord.gg/SV9N6MX7xR)!
 
 ## Guides
 
