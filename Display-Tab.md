@@ -132,7 +132,7 @@ Add visual elements to projects:
 
 ## Performance Notes
 
-- **Pi Zero W/2W**: Limited video performance, best for images and simple videos
+- **Pi Zero 2W**: Limited video performance, best for images and simple videos
 - **Pi 3/4**: Good video performance, supports HD content
 - Video playback uses hardware acceleration when available
 - Large files take longer to upload over WiFi

@@ -51,7 +51,6 @@ Available on supported hardware:
 
 ### Supported Hardware
 
-- Raspberry Pi Zero W
 - Raspberry Pi Zero 2 W
 - Raspberry Pi 3 Model B/B+
 - Raspberry Pi 4 Model B

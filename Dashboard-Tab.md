@@ -85,7 +85,6 @@ The dashboard automatically refreshes based on your Pi model for optimal perform
 
 | Pi Model | Refresh Rate |
 |----------|--------------|
-| Pi Zero W | Every 15 seconds |
 | Pi Zero 2 W | Every 10 seconds |
 | Pi 3 / Pi 4 | Every 5 seconds |
 

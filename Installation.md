@@ -1,6 +1,7 @@
 # Installation
 
-> **⚠️ Pi Zero W Users**: While images are available for the original Pi Zero W, we recommend the **Pi Zero 2 W** for significantly better performance. The Pi Zero W has limited support due to its single-core processor. See [[Getting Started]] for hardware recommendations.
+> **Note:** The original Pi Zero W is no longer supported. We recommend the **Pi Zero 2 W**
+> (same form factor, much better performance). See [[Getting Started]] for details.
 
 ## Flashing the Image
 
@@ -30,7 +31,7 @@ diskutil unmountDisk /dev/diskN  # macOS
 sudo umount /dev/sdX*            # Linux
 
 # Flash the image
-gunzip -c droidnet-lite-zero-w-vX.X.img.gz | sudo dd of=/dev/diskN bs=4M status=progress
+gunzip -c droidnet-lite-zero2-w-vX.X.img.gz | sudo dd of=/dev/diskN bs=4M status=progress
 
 # Eject safely
 diskutil eject /dev/diskN  # macOS

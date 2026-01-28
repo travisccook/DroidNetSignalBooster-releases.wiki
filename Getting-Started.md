@@ -16,9 +16,9 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 | **Pi Zero 2 W** | ✅ Recommended - Best size/performance balance |
 | **Pi 3** | ✅ Recommended - Full performance |
 | **Pi 4** | ✅ Recommended - Maximum performance |
-| Pi Zero W | ⚠️ Limited support |
 
-> **⚠️ Pi Zero W Notice**: While images are provided for the original Pi Zero W, we do not recommend it for new installations due to its single-core processor and limited RAM. Users may experience slower interface response, longer flash times, and some restricted features. The **Pi Zero 2 W** offers significantly better performance in the same form factor.
+> **Note:** The original Pi Zero W is no longer supported. If you have one, we recommend
+> switching to the **Pi Zero 2 W**, which has the same form factor with much better performance.
 
 ## Step 1: Download the Image
 
@@ -27,7 +27,6 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
    - `droidnet-lite-zero2-w-vX.X.img` for Pi Zero 2 W (recommended)
    - `droidnet-lite-pi3-vX.X.img` for Pi 3
    - `droidnet-lite-pi4-vX.X.img` for Pi 4
-   - `droidnet-lite-zero-w-vX.X.img` for Pi Zero W (limited support)
 
 ## Step 2: Flash the Image
 
@@ -98,7 +97,7 @@ Enable these in Config → Feature Management:
 | Default WiFi Password | droidnet123 |
 | AP Mode URL | http://192.168.4.1 |
 | Client Mode URL | http://droidnet.local |
-| Supported Pi Models | Zero 2 W, Pi 3, Pi 4 (Zero W limited) |
+| Supported Pi Models | Zero 2 W, Pi 3, Pi 4 |
 
 ## Join the Community
 
