@@ -5,6 +5,7 @@ The Maestro tab provides control for Pololu Maestro servo controllers, commonly 
 > **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
 <!-- screenshot:maestro-overview - Connected Maestro showing all servo channels with position sliders, speed/accel controls -->
+
 ![Maestro servo controller with 6 channels, position sliders, and control buttons](images/maestro-overview.png)
 
 ## Overview
@@ -15,6 +16,8 @@ Pololu Maestro servo controllers allow precise control of multiple servos. This 
 - Sequence recording and playback
 - Sequence library with save/load functionality
 - Script compilation and device synchronization
+- Sync budget tracking to monitor EEPROM usage before uploading
+- Optimized bytecode encoding for smaller sequence scripts
 - MCC file import/export (Pololu Maestro Control Center compatibility)
 - Channel configuration
 
@@ -48,15 +51,15 @@ If the Maestro is in "UART" serial mode instead of "USB Dual Port" mode, an aler
 
 Each servo channel shows:
 
-| Column | Description |
-|--------|-------------|
-| **CH** | Channel number |
-| **Name** | Custom name (double-click to edit) |
-| **Position** | Slider for servo position (real-time WebSocket control) |
-| **Value** | Read-only numeric position display |
-| **Speed** | Movement speed limit |
-| **Accel** | Acceleration limit |
-| **Actions** | Center (C), Enable/Disable toggle, Expand config, Hide channel |
+| Column       | Description                                                    |
+| ------------ | -------------------------------------------------------------- |
+| **CH**       | Channel number                                                 |
+| **Name**     | Custom name (double-click to edit)                             |
+| **Position** | Slider for servo position (real-time WebSocket control)        |
+| **Value**    | Read-only numeric position display                             |
+| **Speed**    | Movement speed limit                                           |
+| **Accel**    | Acceleration limit                                             |
+| **Actions**  | Center (C), Enable/Disable toggle, Expand config, Hide channel |
 
 ### Moving Servos
 
@@ -68,16 +71,16 @@ Each servo channel shows:
 
 Click the expand icon on a channel to access advanced settings:
 
-| Setting | Description |
-|---------|-------------|
-| **Mode** | Servo, Input, or Output mode |
-| **Min/Max** | Position limits in microseconds |
-| **Home Mode** | Behavior on startup (Off, Ignore, Goto) |
-| **Home** | Home position value |
-| **Neutral** | Center/neutral position |
-| **Range** | Motion range setting |
-| **Speed Limit** | Maximum speed setting |
-| **Accel Limit** | Maximum acceleration setting |
+| Setting         | Description                             |
+| --------------- | --------------------------------------- |
+| **Mode**        | Servo, Input, or Output mode            |
+| **Min/Max**     | Position limits in microseconds         |
+| **Home Mode**   | Behavior on startup (Off, Ignore, Goto) |
+| **Home**        | Home position value                     |
+| **Neutral**     | Center/neutral position                 |
+| **Range**       | Motion range setting                    |
+| **Speed Limit** | Maximum speed setting                   |
+| **Accel Limit** | Maximum acceleration setting            |
 
 Click **Apply All Changes** to save configuration changes to the device.
 
@@ -132,6 +135,7 @@ Record and playback servo movements:
 ## Sequence Library
 
 <!-- screenshot:maestro-sequence-library - Script editor with example code and Sequence Library panel with Sync to Device button -->
+
 ![Script editor and Sequence Library with sync controls](images/maestro-sequence-library.png)
 
 Save and organize your recorded sequences:
@@ -159,8 +163,25 @@ The **Sync to Device** button compiles all library sequences into Maestro byteco
 - Use **Test** to run individual subroutines on the device
 - Sequences can be triggered by external scripts using their subroutine number
 
-<!-- screenshot:maestro-library-sequences - Sequence Library showing multiple saved sequences with Run/Edit buttons and sync status -->
-![Sequence Library with saved sequences showing frame counts and durations](images/maestro-library-sequences.png)
+### Sync Budget
+
+<!-- screenshot:maestro-sync-budget - Sync budget bar showing used vs remaining EEPROM space with per-sequence size breakdown -->
+
+The Maestro has 8 KB of EEPROM for storing compiled scripts. The sync budget display shows how much of that space your synced sequences will use before you upload:
+
+- **Per-sequence sizes** - Estimated bytecode size for each sequence in the library
+- **Total / remaining** - Combined size of all synced sequences and how much space is left
+- **Progress bar** - Visual indicator of EEPROM usage
+
+This helps you decide which sequences to include and whether you need to trim or optimize before syncing.
+
+### OPT Badge
+
+Sequences that use the optimized bytecode encoder display an **OPT** badge in the library list. The optimized encoder uses pattern decoders to produce smaller bytecode, letting you fit more sequences within the 8 KB EEPROM budget. Standard sequences without optimization have no badge.
+
+<!-- screenshot:maestro-library-sequences - Sequence Library showing multiple saved sequences with OPT badges, Run/Edit buttons, and sync status -->
+
+![Sequence Library with saved sequences showing frame counts, OPT badges, and durations](images/maestro-library-sequences.png)
 
 ## MCC Import/Export
 
@@ -181,10 +202,23 @@ Import and export files compatible with Pololu Maestro Control Center:
 
 ## Script Editor
 
-<!-- screenshot:maestro-script-editor - Script Editor with example code, Run/Stop buttons, Save/Delete/Clear controls -->
+<!-- screenshot:maestro-script-editor - Script Editor with Run/Stop buttons, progress feedback, and compiled bytecode size display -->
+
 ![Script Editor with Maestro script code and execution controls](images/maestro-script-editor.png)
 
-Write and edit Maestro scripts for complex behaviors.
+Write and edit Maestro scripts for complex behaviors. The **Run** button compiles, uploads, and runs your script directly from the editor.
+
+### Running a Script
+
+1. Write or edit your script in the editor
+2. Click **Run**
+3. The script is compiled first to check for errors (pre-flight check)
+4. A confirmation dialog shows the compiled bytecode size and warns that uploading will overwrite the device EEPROM
+5. If you have synced library sequences on the device, the dialog notes that those will be replaced
+6. Confirm to compile, upload, and start the script on the device
+7. Progress feedback shows in the button ("Compiling...") and a toast notification confirms success
+
+If compilation fails, error messages appear below the editor highlighting the problem.
 
 ### Script Status
 
@@ -196,10 +230,10 @@ The status indicator shows:
 
 ### Script Controls
 
-- **Run** - Execute the script on the device (via library sync)
-- **Stop** - Halt running script
+- **Run** - Compile, upload, and run the script on the device
+- **Stop** - Halt the running script
 
-> **Note:** Scripts are compiled and executed through the library sync system. Write your script in the editor, save it to the library, then sync to the device.
+> **Note:** Running a script from the editor overwrites whatever is currently stored in the device EEPROM. If you previously synced library sequences, you will need to re-sync them afterward.
 
 See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for script language documentation.
 
@@ -247,9 +281,15 @@ See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for scri
 
 ### Script Errors
 
-- Check script syntax
-- Review error messages in status area
+- Check script syntax — compilation errors are shown below the editor when you click **Run**
+- Review error messages in the status area and toast notifications
 - Consult Pololu documentation for script language
+
+### EEPROM Full
+
+- Check the sync budget display to see how much space your sequences use
+- Remove or shorten sequences to free space
+- Sequences with the **OPT** badge already use optimized encoding for smaller size
 
 ### Sync Issues
 
