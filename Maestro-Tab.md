@@ -206,7 +206,14 @@ Import and export files compatible with Pololu Maestro Control Center:
 
 ![Script Editor with Maestro script code and execution controls](images/maestro-script-editor.png)
 
-Write and edit Maestro scripts for complex behaviors. The **Run** button compiles, uploads, and runs your script directly from the editor.
+Write and edit Maestro scripts for complex behaviors with a full-featured code editor.
+
+### Editor Features
+
+- **Syntax highlighting** — Keywords, commands, numbers, comments, and labels are color-coded using the Dracula theme
+- **Line numbers** — Visible in the left gutter for easy reference
+- **Autocomplete** — Start typing a command (2+ characters) to see suggestions, or press **Ctrl+Space** to trigger manually. Autocomplete includes all Maestro keywords plus any subroutines and labels defined in your script.
+- **Live error checking** — As you type, the editor compiles your script in the background and shows errors inline with red underlines and error messages beneath the offending line, before you ever hit Run
 
 ### Running a Script
 
@@ -218,7 +225,7 @@ Write and edit Maestro scripts for complex behaviors. The **Run** button compile
 6. Confirm to compile, upload, and start the script on the device
 7. Progress feedback shows in the button ("Compiling...") and a toast notification confirms success
 
-If compilation fails, error messages appear below the editor highlighting the problem.
+If compilation fails, error messages appear inline in the editor and in the status area below.
 
 ### Script Status
 
@@ -281,8 +288,8 @@ See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for scri
 
 ### Script Errors
 
-- Check script syntax — compilation errors are shown below the editor when you click **Run**
-- Review error messages in the status area and toast notifications
+- Check the inline error annotations in the editor — errors appear as you type with red underlines and messages
+- If errors only appear after clicking **Run**, check the status area and toast notifications
 - Consult Pololu documentation for script language
 
 ### EEPROM Full
