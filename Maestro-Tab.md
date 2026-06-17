@@ -1,263 +1,389 @@
 # Maestro Tab
 
-The Maestro tab provides control for Pololu Maestro servo controllers, commonly used in animatronics and robotics projects.
+The Maestro tab provides direct control for Pololu Maestro servo controllers, commonly used in animatronics and droid builds. It also hosts the unified **Animation Editor** for building keyframe animations, and links to **Cantina Studio** for music-synced dome animation.
 
-> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
+> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Settings.
 
-<!-- screenshot:maestro-overview - Connected Maestro showing all servo channels with position sliders, speed/accel controls -->
-![Maestro servo controller with 6 channels, position sliders, and control buttons](images/maestro-overview.png)
+<!-- screenshot:maestro-overview - Connected Mini Maestro showing the Servo Control table (CH0-CH5), position sliders, speed/accel, and the device info bar -->
+![Maestro servo controller showing channels CH0-CH5 with position sliders and control buttons](images/maestro-overview.png)
 
 ## Overview
 
-Pololu Maestro servo controllers allow precise control of multiple servos. This tab provides:
+The Maestro tab is split into a few cards:
 
-- Real-time servo position control via WebSocket
-- Sequence recording and playback
-- Sequence library with save/load functionality
-- Script compilation and device synchronization
-- MCC file import/export (Pololu Maestro Control Center compatibility)
-- Channel configuration
+- **Maestro Device** — select and connect a controller, and launch Cantina Studio
+- **Servo Control** — live per-channel position, speed, and acceleration control
+- **Animation Editor** — record or generate keyframe animations on a shared timeline
+- **Script Editor** — write or review the generated Maestro script
+- **Sequence Library** — save, reorder, and sync animations to the controller
+
+> **Note:** The Maestro tab is for simple keyframe animation (frames plus delays).
+> For music-synced, beat-aligned dome animation, use [[Cantina-Studio]] instead — open
+> it with the **Studio** button in the Maestro Device card header. The two are
+> separate tools; this page does not cover Cantina Studio.
 
 ## Supported Controllers
 
-- Micro Maestro 6-Channel
-- Mini Maestro 12-Channel
-- Mini Maestro 18-Channel
-- Mini Maestro 24-Channel
+- Micro Maestro 6
+- Mini Maestro 12
+- Mini Maestro 18
+- Mini Maestro 24
 
 ## Connecting a Maestro
 
-1. Connect the Maestro via USB
-2. Select it from the device dropdown (auto-connects on selection)
-3. Use **Disconnect** button when done
+1. Connect the Maestro via USB.
+2. Select it from the **Device** dropdown — it auto-connects on selection.
+3. Use the **Disconnect** button when you are done.
 
 The device info bar shows:
 
-- **Model** - Detected Maestro model
-- **Firmware** - Controller firmware version
-- **Serial** - Device serial number
-- **Sync Status** - Shows if library is synced to device
+- **Model** — detected Maestro model
+- **Firmware** — controller firmware version
+- **Serial** — device serial number
+- **Sync Status** — whether the library has been synced to the device
 
 ### Serial Mode Alert
 
-If the Maestro is in "UART" serial mode instead of "USB Dual Port" mode, an alert appears with a **Fix Now** button that attempts to configure the correct mode automatically.
+A Maestro must be in **USB Dual Port** serial mode for this tab to control it. If the
+device is in another mode (for example UART), a warning banner appears with a **Fix Now**
+button that reconfigures the serial mode for you. After the change you may see a
+**Power Cycle Required** banner — unplug the Maestro, wait 5 seconds, plug it back in,
+then click **Done - Reconnect**.
+
+### Config Export / Import
+
+When connected, an actions row lets you back up and restore the controller setup:
+
+- **Export** — download the device settings and sequence library to a file
+- **Import** — load settings from a previously exported file (`.json`, `.txt`, or `.xml`)
+- **Reset to Defaults** — reset all channel settings to factory defaults
+
+> **Note:** Earlier versions had separate **Import MCC** / **Export MCC** buttons.
+> Those buttons have been replaced by the single **Export** / **Import** pair above.
 
 ## Servo Control
 
 ### Channel List
 
-Each servo channel shows:
+Channels are numbered starting at **CH0** to match the Maestro's physical channel
+numbers. Each row shows:
 
 | Column | Description |
 |--------|-------------|
-| **CH** | Channel number |
+| **CH** | Channel number (0-based: CH0, CH1, ...) |
 | **Name** | Custom name (double-click to edit) |
-| **Position** | Slider for servo position (real-time WebSocket control) |
-| **Value** | Read-only numeric position display |
+| **Position** | Slider for the servo position (real-time control) |
+| **Value** | Read-only numeric position |
 | **Speed** | Movement speed limit |
 | **Accel** | Acceleration limit |
-| **Actions** | Center (C), Enable/Disable toggle, Expand config, Hide channel |
+| **Actions** | Center, Enable/Disable, expand settings, hide channel |
 
 ### Moving Servos
 
-- **Slider** - Drag to move servo smoothly (50Hz rate-limited updates)
-- **Speed** - Set maximum movement speed (0 = unlimited)
-- **Accel** - Set acceleration (0 = unlimited)
+- **Slider** — drag to move the servo smoothly (rate-limited for smooth motion)
+- **Speed** — maximum movement speed (0 = unlimited)
+- **Accel** — acceleration limit (0 = unlimited)
+
+Channels set to **Output** mode show a HIGH/LOW toggle instead of a position slider.
 
 ### Channel Configuration (Expanded View)
 
-Click the expand icon on a channel to access advanced settings:
+Use **Expand All** / **Collapse All**, or the expand icon on a single channel, to access
+advanced settings:
 
 | Setting | Description |
 |---------|-------------|
-| **Mode** | Servo, Input, or Output mode |
-| **Min/Max** | Position limits in microseconds |
+| **Mode** | Servo, Servo Multiplied, Input, or Output |
+| **Min / Max** | Position limits in microseconds |
 | **Home Mode** | Behavior on startup (Off, Ignore, Goto) |
 | **Home** | Home position value |
 | **Neutral** | Center/neutral position |
-| **Range** | Motion range setting |
-| **Speed Limit** | Maximum speed setting |
-| **Accel Limit** | Maximum acceleration setting |
+| **Range** | Motion range for 8-bit commands |
+| **Speed Limit** | Maximum speed |
+| **Accel Limit** | Maximum acceleration |
 
-Click **Apply All Changes** to save configuration changes to the device.
+Pending changes are batched. Click **Apply All Changes** to write them to the device.
 
 ### Channel Filtering
 
-Filter which channels are shown:
+The **Show:** dropdown filters the table:
 
-- **All** - Show all channels
-- **Active** - Show only channels with servos connected
-- **Named** - Show only channels you've named
+- **All Channels** — show every channel
+- **Active Only** — show only channels with a servo connected
+- **Named Only** — show only channels you have named
 
-Hidden channel preferences are saved per device serial number.
+Hidden-channel preferences are remembered per device serial number.
 
 ### Quick Actions
 
-- **Go Home** - Move all servos to home positions
-- **Center All** - Move all servos to center position
-- **Disable All** - Turn off all servo outputs
-- **Reset to Factory** - Reset all channel configurations to defaults
+- **Go Home** — move all servos to their home positions
+- **Center All** — move all servos to center
+- **Disable All** — turn off all servo outputs
 
-## Sequence Recorder
+## Animation Editor
 
-Record and playback servo movements:
+The Animation Editor builds keyframe animations on a single shared timeline. A mode
+toggle in the card header switches between two surfaces:
 
-### Recording
+- **Record** — capture and hand-edit keyframes
+- **✨ Generate** — create motion from a pattern, preview it, then commit
 
-1. Position your servos as desired
-2. Click **Record Frame** to capture all channel positions
-3. Repeat for each position in your sequence
-4. Adjust timing with **Default Delay** between frames
+Both surfaces share the same graphical timeline below, so generated motion drops straight
+into the sequence you are editing.
 
-### Playback
+### Graphical Timeline
 
-- **Play** - Start playing the sequence
-- **Stop** - Stop playback
-- **Loop Playback** - Toggle continuous loop mode
+The timeline draws one **sparkline lane per channel** above a numbered marker row. Both
+share a single horizontal axis that represents **cumulative delay**, so the spacing
+between markers reflects the actual timing of your animation (a longer gap = a longer
+delay). Servo channels plot their target position; Output channels plot a 0/1 square wave
+held across each gap; Input channels are skipped.
 
-### Editing Frames
+You can edit directly on the timeline:
 
-1. Click a frame to select it
-2. **Update Delay** - Change time before this frame
-3. **Use Current Positions** - Update frame with current servo positions
-4. **Delete** - Remove the frame
-5. **Done** - Finish editing
+- **Drag a point (vertex)** up or down to change a servo's position in that frame
+- **Drag a frame marker** left or right to change the delay before it (its `ms` label updates)
+- **Use the reorder arrows** on the selected marker to swap a frame earlier or later
+- **Drag the playhead** to scrub through the sequence
+- **Click an Output segment** to toggle it HIGH or LOW
 
-### Managing Sequences
+Below the timeline, a collapsible **Frame list & details** section lists every frame in
+text form.
 
-- **Clear All** - Remove all recorded frames
-- **Export Script** - Download as Maestro script file (.txt)
-- **View All as Script** - Preview generated script code
+<!-- screenshot:maestro-animation-editor-record - Animation Editor in Record mode with the toolbar, sequence meta row, sparkline timeline, frame markers with gap-ms labels, and a selected frame's editor panel open -->
+![Animation Editor in Record mode showing the sparkline timeline, frame markers, and frame editor](images/maestro-animation-editor-record.png)
+
+### Record Mode
+
+The Record toolbar captures the live servo pose into the timeline:
+
+- **● Record Frame** — capture the current pose as a new keyframe at the end
+- **+ At playhead** — capture the current pose and insert it at the playhead
+- **▶ Play / ■ Stop** — play the whole sequence on the servos, or stop it
+- **↺ Undo / ↻ Redo** — step backward or forward through your edits
+- **● Live** — when on, dragging points on the timeline moves the real servos as you edit
+
+Below the toolbar, the sequence meta row holds the **Sequence name**, the **Default delay**
+(milliseconds applied to each newly recorded frame), a **Loop** checkbox, the edit-status
+indicator, and the save buttons.
+
+#### Editing a Selected Frame
+
+Click a frame marker to open the frame editor:
+
+- **Delay before / after (ms)** — set the gap on either side of the frame (same as dragging the marker)
+- **Use current pose** — replace the frame's positions with the current servo pose
+- **⧉ Duplicate** — copy the frame right after itself
+- **⧉→ To end** — copy the frame to the end of the sequence
+- **Done** — close the frame editor
+
+Each frame can be deleted from the Frame list section.
+
+### Generate Mode
+
+Generate mode builds motion from a pattern and previews it as a dashed ghost on the
+timeline before you commit.
+
+1. **Choose servos** — the **Servos** row lists eligible channels. Use **Select all** or
+   **Clear**, or toggle individual channels.
+2. **Pick a pattern** from the gallery (see below).
+3. **Set the timing controls** in the sidebar:
+   - **Length** — total duration in seconds
+   - **Speed** — how fast the motion steps (1 = slow, 5 = fast)
+   - **Movement range** — how much of each servo's travel the motion uses (30–100%)
+4. **Adjust pattern options** — each pattern exposes its own options (for example a
+   Direction, Hold Time, or Wave Size) with a short description.
+5. **Commit the preview** to the timeline:
+   - **Replace** — replace the whole timeline with the preview
+   - **Insert at playhead** — insert the preview frames at the playhead
+   - **Append** — add the preview frames to the end
+
+You can also type an **Animation name** and click **Save to library** to save the
+generated motion directly, without committing it to the working timeline first.
+
+<!-- screenshot:maestro-generate-gallery - Generate mode with several servos selected, the pattern gallery (Together category), timing sliders, pattern options, and the dashed PREVIEW ghost on the timeline -->
+![Generate mode showing the pattern gallery, timing sliders, pattern options, and a dashed preview ghost on the timeline](images/maestro-generate-gallery.png)
+
+> **Note:** A channel is eligible for Generate only if it is in **Servo** or **Servo Multiplied**
+> mode with a valid **Min/Max** range set in Servo Control. Channels in Input or Output mode,
+> or without a range, are not animated by Generate. If a selected channel can't be animated,
+> the editor tells you which channels need configuring.
+
+#### Pattern Gallery
+
+The gallery offers **18 patterns** grouped into four categories. Each tile shows an icon,
+a name, and a tooltip describing the motion.
+
+| Category | Patterns |
+|----------|----------|
+| **Sequential** | Buildup, Cascade, Chase, Crest Wave |
+| **Together** | Wave, Breathe, Burst, Swell, Heartbeat, Flutter |
+| **Offset** | Staggered Wave, Staggered Breathe, Alternating |
+| **Organic** | Bounce, Scatter, Twitch, Random Walk, Focus |
+
+A few examples of what the patterns do:
+
+- **Buildup** — channels open one at a time until all are open, then close
+- **Cascade** — like Buildup, but closes one at a time too
+- **Burst** — all pop open at once, hold, then all close
+- **Wave** — a smooth sine wave; all panels rise and fall together
+- **Breathe** — a gentle, continuous sine oscillation
+- **Heartbeat** — a pulse-pulse-rest "lub-DUB" rhythm
+- **Staggered Wave** — a rolling wave with a per-panel offset
+- **Bounce** — an elastic snap: open, overshoot, rebound, settle
+- **Scatter** — chaotic, with each panel on its own rhythm
+
+### Undo / Redo
+
+Every edit to the working sequence — recording, dragging, retiming, reordering,
+duplicating, deleting, and committing a generated preview — can be undone. Use the
+**Undo** / **Redo** buttons, or:
+
+| Shortcut | Action |
+|----------|--------|
+| **Cmd/Ctrl + Z** | Undo |
+| **Cmd/Ctrl + Shift + Z** or **Cmd/Ctrl + Y** | Redo |
+| **Cmd/Ctrl + D** | Duplicate the selected frame |
+
+> **Note:** Undo history is per-sequence. Loading a different sequence, or clicking
+> **New** to start fresh, resets the history (so starting a new sequence cannot be undone).
+
+### Saving Animations
+
+The sequence meta row shows whether you are working on a saved or unsaved animation:
+
+- **New sequence** — the timeline is not yet tied to a library entry
+- **Editing: <name>** — you are editing a sequence loaded from the library
+
+The save buttons behave as follows:
+
+- **+ New** — clear the timeline and start a fresh, unsaved sequence
+- **💾 Save** — smart save: updates the loaded sequence in place, or creates it if it is new
+- **Save as new** — always create a brand-new library entry (never overwrites the original)
 
 ## Sequence Library
 
-<!-- screenshot:maestro-sequence-library - Script editor with example code and Sequence Library panel with Sync to Device button -->
-![Script editor and Sequence Library with sync controls](images/maestro-sequence-library.png)
+<!-- screenshot:maestro-sequence-library - Sequence Library with several saved sequences, the inline reorder arrows and drag handle, the info banner, and the Sync to Device button -->
+![Sequence Library with saved sequences, inline reorder controls, and the Sync to Device button](images/maestro-sequence-library.png)
 
-Save and organize your recorded sequences:
+The library is the source of truth for your animations. Sequences are stored per device
+and synced to the controller when ready.
 
-### Saving Sequences
+### Reordering
 
-1. Record a sequence using the recorder
-2. Click **Save to Library**
-3. Enter a descriptive name
-4. Sequence is saved and can be loaded later
-
-If a sequence with the same name exists, you'll be prompted to **Update** the existing one or **Save as Copy**.
-
-### Loading Sequences
-
-1. Click a sequence name in the Library panel
-2. Click **Load** to replace the current recorder contents
-3. Or use **Delete** to remove it from the library
+Reorder sequences directly in the list by dragging the handle or using the ▲ / ▼ arrows.
+The order is saved automatically. **Order determines the subroutine index (0, 1, 2, ...)**
+used when the library is synced to the device.
 
 ### Sync to Device
 
-The **Sync to Device** button compiles all library sequences into Maestro bytecode and uploads them to the device's internal memory. After syncing:
+The **Sync to Device** button compiles the library into Maestro bytecode and uploads it to
+the controller's internal memory. After syncing, each synced sequence carries a status
+badge (✓ synced, MODIFIED, or NEW).
 
-- A **Subroutine Map** shows the index number for each sequence
-- Use **Test** to run individual subroutines on the device
-- Sequences can be triggered by external scripts using their subroutine number
+> **Note:** The device assigns subroutine numbers only to sequences that are flagged for
+> sync, counting them in order. The displayed index is the number to use when triggering a
+> sequence from an external script or trigger.
 
-<!-- screenshot:maestro-library-sequences - Sequence Library showing multiple saved sequences with Run/Edit buttons and sync status -->
-![Sequence Library with saved sequences showing frame counts and durations](images/maestro-library-sequences.png)
+### Other Library Actions
 
-## MCC Import/Export
+- **+ New Sequence** — create an empty sequence
+- **View All as Script** — preview the full compiled script for the whole library
 
-Import and export files compatible with Pololu Maestro Control Center:
+## Triggering Animations Over WCB (`;M`)
 
-### Import MCC File
+If your droid uses a WCB (Wireless Communication Board) to relay commands, you can trigger
+synced Maestro sequences remotely using a `;M` command of the form `;M<id><seq>` (for
+example `;M10` runs subroutine 0 on Maestro 1). The trigger is forwarded over the WCB's
+serial port to the Maestro.
 
-1. Click **Import MCC**
-2. Select a `.mcc` or `.mcf` file from your computer
-3. Review import warnings (if any)
-4. Sequences and scripts are added to your library
+> **Important:** The WCB serial port wired to the Maestro (its **S-port**) **must be set to
+> 57600 baud** to match the relay. If the baud rates differ, `;M` triggers fail silently —
+> the command is accepted but the Maestro never moves. Register the Maestro on the WCB with
+> a command such as `?MAESTRO,M1:W1S1:57600`.
 
-### Export MCC File
-
-1. Click **Export MCC**
-2. A `.mcc` file is downloaded containing all sequences and settings
-3. This file can be opened in Pololu's Maestro Control Center software
+See [[WCB-Tab]] for WCB setup and command details.
 
 ## Script Editor
 
-<!-- screenshot:maestro-script-editor - Script Editor with example code, Run/Stop buttons, Save/Delete/Clear controls -->
-![Script Editor with Maestro script code and execution controls](images/maestro-script-editor.png)
+<!-- screenshot:maestro-script-editor - Script Editor showing generated Maestro script text in a plain text area, with Run/Stop controls and Save/Delete/Clear buttons -->
+![Script Editor showing Maestro script code and execution controls](images/maestro-script-editor.png)
 
-Write and edit Maestro scripts for complex behaviors.
+The Script Editor is a plain text editor (no syntax highlighting) that shows the generated
+Maestro script for the sequence you are editing. You can review or hand-edit the script
+here.
 
-### Script Status
+### Controls
 
-The status indicator shows:
+- **Run** — run the current sequence on the device
+- **Stop** — stop a running script
+- **💾 Save** — save changes to the current sequence in the library
+- **🗑 Delete** — delete the current sequence from the library
+- **Clear** — clear the editor and stop editing
 
-- **Script running** - Green indicator when a script is executing
-- **Stopped** - No script running
-- **Error** - Script execution error with message
+The status indicator shows **Script running**, **Stopped**, or an **Error** with a message.
 
-### Script Controls
-
-- **Run** - Execute the script on the device (via library sync)
-- **Stop** - Halt running script
-
-> **Note:** Scripts are compiled and executed through the library sync system. Write your script in the editor, save it to the library, then sync to the device.
-
-See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for script language documentation.
+See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for the script
+language reference.
 
 ## Safety Considerations
 
 ### Servo Limits
 
-- Set appropriate speed and acceleration limits to prevent mechanical damage
-- Use the **Go Home** function to return to safe positions
-- **Disable All** cuts power to servos immediately
+- Set appropriate speed and acceleration limits to prevent mechanical damage.
+- Use **Go Home** to return to safe positions.
+- **Disable All** cuts power to servos immediately.
 
 ### Power Requirements
 
-- Servos require significant power - use appropriate power supplies
-- Don't power servos from the Maestro's USB connection
-- Check that your power supply can handle all servos moving simultaneously
+- Servos can draw significant current — use an adequate external power supply.
+- Do not power servos from the Maestro's USB connection.
+- Make sure your supply can handle all servos moving at once.
 
 ### Testing
 
-- Test movements slowly first (low speed setting)
-- Ensure mechanical linkages can handle full range of motion
-- Keep clear of moving parts during testing
+- Test movements at low speed first.
+- Make sure mechanical linkages can handle the full range of motion.
+- Keep clear of moving parts during testing.
 
 ## Troubleshooting
 
 ### Maestro Not Detected
 
-- Check USB connection
-- Try a different USB port
-- Verify Maestro has power (LED should be on)
-- Ensure USB drivers are working
+- Check the USB connection and try a different port.
+- Verify the Maestro has power (its LED should be on).
+- Refresh the device list with **Refresh**.
 
 ### Servos Not Moving
 
-- Check servo power supply
-- Verify channel is not disabled
-- Check servo connections to Maestro
-- Check Serial Mode (use Fix Now if needed)
+- Check the servo power supply.
+- Verify the channel is not disabled and is in Servo mode.
+- Check the serial mode — use **Fix Now** if the Serial Mode Alert appears.
 
 ### Jerky Movement
 
-- Increase acceleration value for smoother motion
-- Check for mechanical binding
-- Verify adequate power supply
+- Increase the acceleration value for smoother motion.
+- Check for mechanical binding.
+- Verify the power supply is adequate.
 
-### Script Errors
+### Generated Channels Can't Be Animated
 
-- Check script syntax
-- Review error messages in status area
-- Consult Pololu documentation for script language
+- A channel must be in **Servo** or **Servo Multiplied** mode with a valid **Min/Max** range
+  to appear as eligible in Generate. Set the range in **Servo Control** → expanded channel view.
+
+### `;M` Trigger Does Nothing
+
+- Confirm the sequence is synced to the device and you are using the correct subroutine index.
+- Confirm the WCB S-port is set to **57600 baud** (see the triggering note above).
 
 ### Sync Issues
 
-- If "Out of Sync" shows, click **Sync to Device** to update
-- Ensure Maestro is connected before syncing
-- Check that library contains valid sequences
+- If the sync badge shows MODIFIED or NEW, click **Sync to Device** to update the controller.
+- Ensure the Maestro is connected before syncing.
 
 ## Related Pages
 
-- [[Config-Tab]] - Enable Maestro feature
-- [[USB-Devices-Tab]] - View connected devices
+- [[Config-Tab]] — enable the Maestro feature
+- [[Cantina-Studio]] — music-synced dome panel animation
+- [[USB-Devices-Tab]] — view connected devices
+- [[WCB-Tab]] — relay `;M` triggers over a WCB
