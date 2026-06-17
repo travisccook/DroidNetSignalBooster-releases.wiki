@@ -4,6 +4,7 @@
 - [[Getting Started]]
 - [[Installation]]
 - [[Network Modes]]
+- [[Remote Access]]
 - [[Updating]]
 - [[Troubleshooting]]
 
@@ -20,9 +21,17 @@
 
 - [[Victron Tab]]
 - [[WCB Tab]]
+- [[WCB Wizard]]
 - [[Comlink Tab]]
 - [[Display Tab]]
 - [[Maestro Tab]]
+
+**Cantina Studio**
+
+- [[Overview|Cantina Studio]]
+- [[Generating Animations|Cantina-Studio-Generating-Animations]]
+- [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]]
+- [[Sessions & Library|Cantina-Studio-Sessions-and-Library]]
 
 **Community**
 
