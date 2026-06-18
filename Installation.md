@@ -14,9 +14,9 @@
 
 | Pi Model | Image filename |
 |----------|----------------|
-| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.0.img.zip` |
-| Pi 3 | `droidnet-lite-pi3-v2.0.0.img.zip` |
-| Pi 4 | `droidnet-lite-pi4-v2.0.0.img.zip` |
+| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.60.img.zip` |
+| Pi 3 | `droidnet-lite-pi3-v2.0.60.img.zip` |
+| Pi 4 | `droidnet-lite-pi4-v2.0.60.img.zip` |
 
 ## Step 1 — Download the Image
 
@@ -33,7 +33,7 @@ Verifying the download ensures the file was not corrupted in transit.
 
 ```bash
 # Replace the filename with the one you downloaded
-shasum -a 256 -c droidnet-lite-zero2-w-v2.0.0.img.zip.sha256
+shasum -a 256 -c droidnet-lite-zero2-w-v2.0.60.img.zip.sha256
 ```
 
 You should see `OK`. If it says `FAILED`, re-download the image before continuing.
@@ -73,7 +73,7 @@ diskutil unmountDisk /dev/diskN   # macOS
 sudo umount /dev/sdX*             # Linux
 
 # Unzip the image, then flash it
-unzip -p droidnet-lite-zero2-w-v2.0.0.img.zip | sudo dd of=/dev/diskN bs=4M status=progress
+unzip -p droidnet-lite-zero2-w-v2.0.60.img.zip | sudo dd of=/dev/diskN bs=4M status=progress
 
 # Eject safely
 diskutil eject /dev/diskN   # macOS

@@ -129,9 +129,9 @@ DroidNet 2.0 supports the following Raspberry Pi models:
 
 | Model | Image file |
 |-------|-----------|
-| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.0.img.zip` |
-| Pi 3 Model B/B+ | `droidnet-lite-pi3-v2.0.0.img.zip` |
-| Pi 4 Model B | `droidnet-lite-pi4-v2.0.0.img.zip` |
+| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.60.img.zip` |
+| Pi 3 Model B/B+ | `droidnet-lite-pi3-v2.0.60.img.zip` |
+| Pi 4 Model B | `droidnet-lite-pi4-v2.0.60.img.zip` |
 
 > **Note:** The original Pi Zero W is not supported in version 2.0. The last supported version for Pi Zero W was v1.4.0. If you have a Pi Zero W, stay on v1.x or upgrade to a Pi Zero 2 W.
 

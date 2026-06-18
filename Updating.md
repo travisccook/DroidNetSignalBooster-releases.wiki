@@ -17,10 +17,15 @@ in the System Update card.
 
 ### Upgrading from 1.x to 2.0
 
-If you are running a 1.x device, the System Update section will offer 2.0 through the same
-**Update Now** flow described below. The update checker automatically looks across major version
-channels and will present the 2.0 package when it is available for your device. Follow the standard
-installation steps — no manual SD card flashing is required to receive it.
+**No re-flashing required.** If you are running a 1.x device, the 2.0 update arrives
+through the same in-place web interface flow as any other update:
+
+1. Open the web interface and go to **Config → System Update**.
+2. Click **Check for Updates**.
+3. When the 2.0 update is shown, click **Update Now** and confirm.
+
+The device downloads the full 2.0 package, applies it in place, and reboots. Your SD card
+does not need to be removed or re-flashed. After the reboot you will be running DroidNet 2.0.
 
 ## Automatic Update Checks
 

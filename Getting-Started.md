@@ -32,16 +32,16 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 
 ## Step 1: Download the Image
 
-> **Tip:** Images are only published on the major `v2.0.0` release. Later releases (v2.0.1, v2.0.2, …) are update packages only — do not look for `.img.zip` files on those releases.
+> **Tip:** Images are only published on the major `v2.0.60` release. Later releases (v2.0.61, v2.0.62, …) are update packages only — do not look for `.img.zip` files on those releases.
 
-1. Go to the [v2.0.0 release](https://github.com/travisccook/DroidNetSignalBooster-releases/releases/tag/v2.0.0) on GitHub.
+1. Go to the [v2.0.60 release](https://github.com/travisccook/DroidNetSignalBooster-releases/releases/tag/v2.0.60) on GitHub.
 2. Download the `.img.zip` file for your Pi model:
 
    | Pi Model | File |
    |----------|------|
-   | Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.0.img.zip` |
-   | Pi 3 / 3B / 3B+ | `droidnet-lite-pi3-v2.0.0.img.zip` |
-   | Pi 4 | `droidnet-lite-pi4-v2.0.0.img.zip` |
+   | Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.60.img.zip` |
+   | Pi 3 / 3B / 3B+ | `droidnet-lite-pi3-v2.0.60.img.zip` |
+   | Pi 4 | `droidnet-lite-pi4-v2.0.60.img.zip` |
 
 ---
 
@@ -164,7 +164,7 @@ Enable in **Config → Feature Management**:
 | SSH access | `root` / `droidnet` |
 | Supported Pi Models | Pi Zero 2 W, Pi 3, Pi 4 |
 | Image format | `.img.zip` |
-| Image filenames | `droidnet-lite-zero2-w-v2.0.0.img.zip` / `-pi3-` / `-pi4-` |
+| Image filenames | `droidnet-lite-zero2-w-v2.0.60.img.zip` / `-pi3-` / `-pi4-` |
 
 > **Security reminder:** The default AP password (`droidnet123`) is the same on every new device. Change it in **Config → Access Point Settings** before deploying in a shared space.
 
