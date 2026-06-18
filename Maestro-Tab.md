@@ -306,12 +306,27 @@ See [[WCB-Tab]] for WCB setup and command details.
 
 ## Script Editor
 
-<!-- screenshot:maestro-script-editor - Script Editor showing generated Maestro script text in a plain text area, with Run/Stop controls and Save/Delete/Clear buttons -->
+<!-- screenshot:maestro-script-editor - Script Editor showing generated Maestro script with syntax highlighting, line numbers, and Run/Stop controls plus Save/Delete/Clear buttons -->
 ![Script Editor showing Maestro script code and execution controls](images/maestro-script-editor.png)
 
-The Script Editor is a plain text editor (no syntax highlighting) that shows the generated
-Maestro script for the sequence you are editing. You can review or hand-edit the script
-here.
+The Script Editor is a full code editor that shows the generated Maestro script for the
+sequence you are editing. You can review or hand-edit the script here, with editing aids
+that make longer scripts easier to read and write:
+
+- **Syntax highlighting** — keywords (`begin`, `repeat`, `if`, `sub`, `return`, …), built-in
+  commands (`servo`, `speed`, `acceleration`, `delay`, stack operations, …), numbers, labels,
+  operators, and comments are color-coded.
+- **Line numbers** — shown down the left gutter so error messages and the script reference line
+  up with what you see.
+- **Code folding** — block structures (`begin … repeat`, `sub … return`, `if … endif`) can be
+  collapsed and expanded from the fold markers in the gutter to focus on one section at a time.
+- **Live compile-error annotations** — while a Maestro is connected, the script is checked as you
+  type. Lines the compiler rejects are underlined in red with the error message shown inline
+  beneath the line, and the same errors are summarized in the panel below the editor. The
+  annotations clear automatically once the script compiles cleanly.
+- **Autocomplete** — start typing a keyword, built-in command, subroutine, or label (or press
+  **Ctrl+Space**) to get suggestions, including subroutine and label names defined in your own
+  script.
 
 ### Controls
 
