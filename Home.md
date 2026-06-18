@@ -45,13 +45,13 @@ These tabs are always visible:
 
 | Tab | Purpose |
 |-----|---------|
-| [[Dashboard-Tab\|Dashboard]] | System health, services, network status, and connected USB devices |
-| [[Droid-Tab\|Droid]] | Manage all Signal Boosters in your droid from one screen |
-| [[USB-Devices-Tab\|USB Devices]] | View and rename connected USB devices; VirtualHere USB sharing |
-| [[Firmware-Tab\|Firmware]] | Flash firmware to Arduino and ESP32 boards |
-| [[Serial-Tab\|Serial]] | Serial monitor and command interface |
-| [[Config-Tab\|Config]] | Network settings, remote access, device identity, and system updates |
-| [[WCB-Wizard\|WCB Wizard]] | Configure and flash Wireless Communication Boards |
+| [[Dashboard Tab]] | System health, services, network status, and connected USB devices |
+| [[Droid Tab]] | Manage all Signal Boosters in your droid from one screen |
+| [[USB Devices Tab]] | View and rename connected USB devices; VirtualHere USB sharing |
+| [[Firmware Tab]] | Flash firmware to Arduino and ESP32 boards |
+| [[Serial Tab]] | Serial monitor and command interface |
+| [[Config Tab]] | Network settings, remote access, device identity, and system updates |
+| [[WCB Wizard]] | Configure and flash Wireless Communication Boards |
 
 ### Optional Feature Tabs
 
@@ -59,10 +59,10 @@ Enable these in **Config → Feature Management**:
 
 | Tab | Toggle | Purpose |
 |-----|--------|---------|
-| [[WCB-Tab\|WCB]] | WCB Management | WCB device monitoring, stored commands, and backup/restore |
-| [[Comlink-Tab\|Comlink]] | Comlink Remote Control | UDP remote command system (mobile app integration) |
-| [[Maestro-Tab\|Maestro]] | Maestro Servo Controller | Pololu Maestro servo board control and animation editor |
-| [[Victron-Tab\|Victron]] | Victron Smart Shunt | Battery monitoring via Bluetooth |
+| [[WCB Tab]] | WCB Management | WCB device monitoring, stored commands, and backup/restore |
+| [[Comlink Tab]] | Comlink Remote Control | UDP remote command system (mobile app integration) |
+| [[Maestro Tab]] | Maestro Servo Controller | Pololu Maestro servo board control and animation editor |
+| [[Victron Tab]] | Victron Smart Shunt | Battery monitoring via Bluetooth |
 
 <!-- screenshot:config-feature-management - Feature Management card showing WCB, Comlink, Maestro, and Victron toggles with a mix of on/off -->
 ![Feature Management section showing the four optional feature toggles](images/config-feature-management.png)
@@ -71,7 +71,7 @@ Enable these in **Config → Feature Management**:
 
 | Tab | Condition |
 |-----|-----------|
-| [[Display-Tab\|Display]] | Appears automatically on Pi Zero 2 W, Pi 3, and Pi 4. No toggle required. |
+| [[Display Tab]] | Appears automatically on Pi Zero 2 W, Pi 3, and Pi 4. No toggle required. |
 | HCR | Appears when HCR Vocalizer hardware tools are installed on the device. |
 
 ---

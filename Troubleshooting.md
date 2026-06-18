@@ -182,7 +182,7 @@ Use **Forget** to fully remove the device from your tailnet or to re-register it
 
 **Solution:** Update to DroidNet 2.0 via **Config → System → Check for Updates**, or flash a fresh 2.0 image. See [[Updating]] and [[Installation]].
 
-See [[Remote-Access-Tailscale]] for the full Tailscale setup walkthrough.
+See [[Remote Access]] for the full Tailscale setup walkthrough.
 
 ---
 
@@ -327,7 +327,7 @@ If you cannot resolve your issue:
 ## Related Pages
 
 - [[Network-Modes]] — AP vs Client mode, automatic AP fallback, mDNS
-- [[Remote-Access-Tailscale]] — Tailscale setup and connection flow
+- [[Remote Access]] — Tailscale setup and connection flow
 - [[Config-Tab]] — All device settings including Feature Management and WCB Always-On
 - [[Serial-Tab]] — Serial Monitor and WCB listener interaction
 - [[Firmware-Tab]] — Firmware flashing and WCB Wizard

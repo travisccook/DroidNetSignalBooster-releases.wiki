@@ -98,7 +98,7 @@ support) directly from your Tailscale app — sharing is optional and revocable 
 > **Note:** Tailscale does not affect AP mode, the fallback AP at `192.168.4.1`, or
 > Client/AP mode switching. It runs alongside your existing network configuration.
 
-For a full walkthrough, see [[Remote-Access-Tailscale]].
+For a full walkthrough, see [[Remote Access]].
 
 ---
 
@@ -231,7 +231,7 @@ network after it restarts.
 ## Related Pages
 
 - [[Network-Modes]] — AP vs Client mode explained
-- [[Remote-Access-Tailscale]] — Secure remote access setup
+- [[Remote Access]] — Secure remote access setup
 - [[Updating]] — Software update process
 - [[USB-Devices-Tab]] — VirtualHere USB sharing settings
 - [[WCB-Tab]] — WCB device management and always-on configuration

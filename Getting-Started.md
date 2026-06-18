@@ -140,7 +140,7 @@ Enable in **Config → Feature Management**:
 <!-- screenshot:studio-overview - Cantina Studio editor showing waveform, beats, and animation timeline -->
 ![Cantina Studio editor with waveform visualization and animation timeline](images/studio-overview.png)
 
-- **Remote Access (Tailscale)** — Reach your device securely over the internet without port forwarding. Set it up in **Config → Remote Access (Tailscale)**. Requires Client Mode with a working internet connection. See [[Remote-Access-Tailscale]].
+- **Remote Access (Tailscale)** — Reach your device securely over the internet without port forwarding. Set it up in **Config → Remote Access (Tailscale)**. Requires Client Mode with a working internet connection. See [[Remote Access]].
 
 <!-- screenshot:config-remote-access-tailscale - Remote Access Tailscale card in disconnected state showing Connect button -->
 ![Remote Access Tailscale card showing disconnected state with Connect button](images/config-remote-access-tailscale.png)
@@ -188,4 +188,4 @@ The Discord is the best place to get help, share feedback, show off your droid b
 - [[Updating]] — Software updates
 - [[Troubleshooting]] — Common issues
 - [[Cantina-Studio]] — Music-synced dome animation editor
-- [[Remote-Access-Tailscale]] — Secure remote access setup
+- [[Remote Access]] — Secure remote access setup
