@@ -10,7 +10,7 @@ The Victron tab provides real-time battery monitoring for a Victron Smart Shunt 
 The Victron tab is hidden until you turn it on:
 
 1. Open the **Config** tab.
-2. Scroll to **Feature Management** → **Optional Features**.
+2. Scroll to **Feature Management**.
 3. Toggle **Victron Smart Shunt** on.
 
 The Victron tab appears in the navigation bar immediately. If you visit the tab while it is disabled, you will see a "Victron Monitoring Disabled" overlay with a **Go to Config** button.

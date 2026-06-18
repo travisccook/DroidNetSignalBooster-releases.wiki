@@ -16,12 +16,12 @@
 - [[Firmware Tab]]
 - [[Serial Tab]]
 - [[Config Tab]]
+- [[WCB Wizard]]
 
 **Optional Features**
 
 - [[Victron Tab]]
 - [[WCB Tab]]
-- [[WCB Wizard]]
 - [[Comlink Tab]]
 - [[Display Tab]]
 - [[Maestro Tab]]

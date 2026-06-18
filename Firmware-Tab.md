@@ -2,6 +2,8 @@
 
 The Firmware tab allows you to upload and flash firmware to Arduino and ESP32 microcontroller boards.
 
+> **Flashing a WCB?** Use the [[WCB-Wizard]] tab instead. The WCB Wizard handles hardware-version selection and the offline firmware store automatically. The Firmware tab is for Arduinos and generic ESP32 boards.
+
 <!-- screenshot:firmware-overview - Firmware tab showing device dropdown, file selector, board type, and flash button -->
 ![Firmware flashing interface with device selection and board type options](images/firmware-overview.png)
 
@@ -18,7 +20,7 @@ Use this tab to:
 
 ### Target Device
 
-Select the USB device to flash from the dropdown. The list shows all connected devices with their port paths and detected board types.
+Select the USB device to flash from the dropdown. The list shows all connected devices with their port paths and detected board types. When multiple identical boards are connected at the same time, each entry includes a port-based suffix (for example, `CH340 (port 1-1.3)`) to tell them apart — see [[USB-Devices-Tab]] for details.
 
 ### Firmware File
 
@@ -136,6 +138,7 @@ Use **Copy** to copy the log for troubleshooting, and **Clear** to reset the con
 
 ## Related Pages
 
+- [[WCB-Wizard]] - Guided WCB board configuration and flashing
 - [[USB-Devices-Tab]] - View connected devices
 - [[Serial-Tab]] - Test communication after flashing
 - [[Troubleshooting]] - General troubleshooting

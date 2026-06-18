@@ -2,7 +2,7 @@
 
 The Maestro tab provides direct control for Pololu Maestro servo controllers, commonly used in animatronics and droid builds. It also hosts the unified **Animation Editor** for building keyframe animations, and links to **Cantina Studio** for music-synced dome animation.
 
-> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Settings.
+> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
 <!-- screenshot:maestro-overview - Connected Mini Maestro showing the Servo Control table (CH0-CH5), position sliders, speed/accel, and the device info bar -->
 ![Maestro servo controller showing channels CH0-CH5 with position sliders and control buttons](images/maestro-overview.png)

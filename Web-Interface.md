@@ -47,7 +47,6 @@ hardware is detected.
 |-----|-------------|-------------|
 | **Dashboard** | Always | System health, services, network, USB devices |
 | **Droid** | Always | Manage all Signal Boosters in your droid |
-| **HCR** | When HCR feature is available on the device | HCR Vocalizer management |
 | **USB Devices** | Always | Detected USB hardware, device naming, VirtualHere |
 | **Firmware** | Always | Flash Arduino and ESP32 firmware |
 | **Serial** | Always | Serial monitor and command input |

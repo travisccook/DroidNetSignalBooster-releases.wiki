@@ -179,8 +179,8 @@ In **Config** → **Remote Access (Tailscale)** you have two options:
 
 | Button | What it does |
 |--------|-------------|
-| **Disconnect** | Drops off the tailnet but keeps the saved login. Reconnect without another QR scan. |
-| **Forget** | Signs the device out completely and removes it from your tailnet. |
+| **Disconnect** | Drops off the tailnet but keeps the signed-in identity on the device (`tailscale down`). After disconnecting, only the **Forget** button is shown — to reconnect you must click Forget then Connect, which requires approving the device again. |
+| **Forget** | Signs the device out completely and removes it from your tailnet (`tailscale logout`). You will need to approve it again to reconnect. |
 
 > **Note:** Tailscale runs as a plain node. It does not modify the device's routing or
 > DNS, and it cannot interfere with AP/Client mode switching or the AP fallback at
@@ -215,7 +215,8 @@ typically the main body controller (for example, `c2-body`).
 On your primary device:
 
 1. Connect to your home WiFi and give it a high priority (e.g. `100`).
-2. AP Mode is the automatic fallback — no extra configuration needed.
+2. Rename its AP SSID to a recognizable name (e.g. `DroidNet-BODY`) in **Config → Access Point Settings**, so secondary devices can save it by name as a Remembered Network.
+3. AP Mode is the automatic fallback — no extra configuration needed.
 
 #### 3. Configure Secondary Devices
 

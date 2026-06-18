@@ -72,7 +72,6 @@ Enable these in **Config → Feature Management**:
 | Tab | Condition |
 |-----|-----------|
 | [[Display Tab]] | Appears automatically on Pi Zero 2 W, Pi 3, and Pi 4. No toggle required. |
-| HCR | Appears when HCR Vocalizer hardware tools are installed on the device. |
 
 ---
 
@@ -101,7 +100,7 @@ See [[Remote-Access]] for a setup walkthrough.
 
 The **WCB Wizard** tab provides a guided interface for configuring and flashing Wireless Communication Boards. It includes hardware-version selection, an offline firmware store, app-only firmware update (preserves bootloader), and a Factory Reset option. Always select the correct hardware version before flashing.
 
-See [[WCB-Wizard]] for details including the brick-safety guidance.
+See [[WCB-Wizard]] for details.
 
 ### Multi-Device Header Selector
 

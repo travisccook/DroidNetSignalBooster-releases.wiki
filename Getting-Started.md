@@ -89,7 +89,7 @@ The device connects to your network and restarts in Client Mode. It will then be
 <!-- screenshot:config-wifi-flow - Wi-Fi Networks card showing Remembered and Available Networks sections -->
 ![Wi-Fi Networks card with Remembered Networks and Available Networks lists](images/config-wifi-flow.png)
 
-> **Note:** If the device cannot reach the remembered network within the connection timeout (default 60 seconds), it automatically falls back to AP mode at `192.168.4.1`. See [[Network-Modes]] for a full explanation of AP mode and Client mode.
+> **Note:** If the device cannot reach the remembered network within the connection timeout (default 60 s, configurable in **Config → Network Behavior**), it automatically falls back to AP mode at `192.168.4.1`. See [[Network-Modes]] for a full explanation of AP mode and Client mode.
 
 ---
 

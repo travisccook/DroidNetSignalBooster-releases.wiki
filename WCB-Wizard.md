@@ -26,9 +26,9 @@ If firmware is not yet installed on your device (for example, after a manual OS 
 
 > **WCB firmware not installed on this device.** Configuration and serial features still work, but **flashing is unavailable** until firmware is added. This is resolved automatically when you install a DroidNet update package from the [[Updating]] page.
 
-## Hardware Version — Brick Safety
+## Hardware Version
 
-> **Warning:** Always select the correct hardware version for your board before flashing. Selecting the wrong version can brick the board.
+> **Note:** Select the hardware version that matches your board before flashing.
 
 Every WCB has a version number silkscreened on the PCB, marked **VER:** (for example, `VER:2.4`). Use that number to pick the correct entry from the **Hardware Version** dropdown on the board's card.
 
@@ -48,7 +48,7 @@ The available hardware versions are:
 
 Versions 3.1 and 3.2 also expose a **LED Pin** selector (NeoPixel GPIO, default 38).
 
-**Classic ESP32 boards (versions 1.0 through 2.4):** the bootloader lives at address `0x1000`. If the ESP32-S3 firmware (which uses address `0x0`) were written to one of these boards, it would brick it. DroidNet's flasher refuses to proceed unless a recognised hardware version is selected, preventing this accident.
+DroidNet's flasher only proceeds once a recognised hardware version is selected, so matching the dropdown to your board's **VER:** number is all that is needed.
 
 ## Flash Operations
 
@@ -56,7 +56,7 @@ Two flash buttons are available once a board is connected via USB:
 
 | Operation | What it does | When to use |
 |-----------|-------------|-------------|
-| **⬆ Update FW** | Flashes the app partition only — bootloader and settings (NVS) are preserved | Normal firmware updates; safest option |
+| **⬆ Update FW** | Flashes the app partition only — bootloader and settings (NVS) are preserved | Recommended for normal firmware updates |
 | **🏭 Factory Reset** | Opens a modal with two choices (see below) | Clean slate / troubleshooting |
 
 > **Note:** Both operations require a **direct USB connection**. Boards reached over the wireless relay cannot be flashed remotely — you will see a toast notification if you attempt it.

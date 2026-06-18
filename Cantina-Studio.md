@@ -74,26 +74,18 @@ each name.
 <!-- screenshot:studio-pattern-catalog - Animation Pattern dropdown showing the icon, name, and description for all 18 patterns -->
 ![The Animation Pattern picker showing all 18 patterns with previews](images/studio-pattern-catalog.png)
 
+A sample of the available patterns:
+
 | Pattern | What it does |
 | --- | --- |
 | Buildup | One panel opens, then two, then three... until all are open, then close |
-| Cascade | Like Buildup, but closes one panel at a time too |
 | Burst | All panels pop open at once, hold, then all close at once |
-| Alternating | Half open, half closed — then they swap |
 | Chase | Panels chase around the dome (1–4 at a time) |
-| Flutter | Rapid small jitters (about 30% open) across all panels |
-| Heartbeat | Pulse-pulse-rest, pulse-pulse-rest (a "lub-dub" rhythm) |
-| Random Walk | Random positions each beat, all panels |
 | Breathe | Smooth sine wave — all panels rise and fall together |
-| Staggered Breathe | The same breathe, with staggered timing per panel |
 | Wave | Continuous oscillation — all panels smoothly up and down in sync |
-| Staggered Wave | A rolling wave — smooth oscillation with a per-panel offset |
-| Crest Wave | A smooth peak that chases around the dome |
-| Bounce | Elastic snap — open, overshoot, rebound, settle |
-| Swell | A slow build over several beats, then a snap closed |
 | Scatter | Chaotic — each panel runs on its own rhythm |
-| Twitch | Nervous jitters — quick, small movements |
-| Focus | A random spotlight — one panel pops, then another at random |
+
+See [[Cantina-Studio-Generating-Animations]] for the full 18-pattern catalog with descriptions.
 
 > **Note:** Channels are numbered starting at **CH0** (CH0, CH1, ... CH7), matching the
 > Maestro's physical channel numbers. Cantina Studio never renumbers them.

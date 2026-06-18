@@ -107,7 +107,7 @@ Comlink settings live in [[Config-Tab]] → Feature Management → **Comlink Set
 |---------|-------------|
 | **Output Target** | `USB Serial Device` or `GPIO Pin` |
 | **USB Serial Port** | Dropdown of connected USB devices; the selection is stored by stable device ID so it survives USB port renumbering |
-| **GPIO Pin** | GPIO pin number (shown only when Output Target is GPIO; default: GPIO 27 / Pin 13) |
+| **GPIO Pin** | GPIO pin number (shown only when Output Target is GPIO; default: GPIO 27 (physical pin 13)) |
 | **Default Baud Rate** | Serial speed for USB output (default: **115200**); set this to match the baud rate of your target device |
 | **Add CR termination** | Append a carriage return (`\r`) to each command before sending — required for WCB compatibility |
 

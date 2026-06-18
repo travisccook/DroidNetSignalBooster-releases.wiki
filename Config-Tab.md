@@ -92,8 +92,8 @@ support) directly from your Tailscale app — sharing is optional and revocable 
 
 | Button | Effect |
 |--------|--------|
-| **Disconnect** | Temporarily removes the device from the tailnet; saved login is kept. Reconnecting is instant. |
-| **Forget** | Signs the device out completely and removes it from your tailnet. You will need to approve it again to reconnect. |
+| **Disconnect** | Temporarily drops off the tailnet but keeps the signed-in identity on the device (`tailscale down`). After disconnecting, only the **Forget** button is shown — to reconnect you must click Forget then Connect, which requires approving the device again. |
+| **Forget** | Signs the device out completely and removes it from your tailnet (`tailscale logout`). You will need to approve it again to reconnect. |
 
 > **Note:** Tailscale does not affect AP mode, the fallback AP at `192.168.4.1`, or
 > Client/AP mode switching. It runs alongside your existing network configuration.
@@ -166,7 +166,7 @@ Visible when **Comlink Remote Control** is enabled.
 |---------|---------|-------|
 | Output Target | USB Serial Device, GPIO Pin | Where Comlink commands are forwarded |
 | USB Serial Port | Dropdown of connected USB devices | Shown when Output Target is USB Serial |
-| GPIO Pin | GPIO 27 (recommended), 22, 23, 24, 25, 5, 6 | Shown when Output Target is GPIO Pin |
+| GPIO Pin | GPIO 27 (physical pin 13, recommended), 22, 23, 24, 25, 5, 6 | Shown when Output Target is GPIO Pin |
 | Default Baud Rate | 9600 – 115200 (default 115200) | Must match the receiving device |
 | Add CR termination | Checkbox (default on) | Appends a carriage return for WCB compatibility |
 

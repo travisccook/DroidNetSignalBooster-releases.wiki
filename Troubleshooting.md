@@ -48,7 +48,7 @@ Common issues and solutions for DroidNet Signal Booster 2.0.
 
 1. Check your router's DHCP lease table for the device's IP address.
 2. Try `http://droidnet.local` (or `http://<your-device-name>.local`).
-3. If the device cannot join the saved network within the connection timeout (default 60 seconds), it falls back to AP mode automatically. Reconnect to `DroidNet-XXXX` and the interface will show a **Temporary AP Mode** banner with **Make AP Mode Permanent** and **Retry WiFi Connection** options.
+3. If the device cannot join the saved network within the connection timeout (default 60 s, configurable in **Config → Network Behavior**), it falls back to AP mode automatically. Reconnect to `DroidNet-XXXX` and the interface will show a **Temporary AP Mode** banner with **Make AP Mode Permanent** and **Retry WiFi Connection** options.
 4. Connect a monitor and keyboard to the Pi if available.
 
 ### Running multiple Signal Boosters — devices unreachable or flapping
@@ -128,22 +128,20 @@ See [[Network-Modes]] and [[Droid-Tab]] for more on multi-device setup.
 
 > **Tip:** Check **WCB → Always-On Monitoring** (via Config → Feature Management) to see which ports have active listeners before you flash.
 
-### WCB Wizard — chip mismatch brick guard
+### WCB Wizard — chip mismatch warning
 
-**Symptoms:** The WCB Wizard refuses to flash and shows a chip mismatch warning.
+**Symptoms:** The WCB Wizard does not flash and shows a chip mismatch warning.
 
-**Root cause:** The Hardware Version selected in the Wizard does not match the physical chip on the board. Flashing the wrong firmware can permanently damage the bootloader on classic `ESP32-PICO-V3-02` boards.
+**Root cause:** The Hardware Version selected in the Wizard does not match the physical chip on the board.
 
 **Solutions:**
 
-1. Select the **correct Hardware Version** before flashing. The versions are:
-   - **1.0** — LilyGo T7 V1.5
-   - **2.1 / 2.3 / 2.4** — Custom Board
+1. Select the **Hardware Version that matches your board** before flashing (the version is silkscreened on the PCB as `VER:`). See [[WCB-Wizard]] for the full version table. In summary:
+   - **1.0 / 2.1 / 2.3 / 2.4** — ESP32 (classic)
    - **3.1 / 3.2** — ESP32-S3
-2. When in doubt, use **Update FW** (app-only update) instead of **Flash / Factory Reset**. App-only update preserves the bootloader and is safe on all supported hardware versions.
-3. If you have a classic `ESP32-PICO-V3-02` board (Hardware Version 2.x), always use **Update FW** — a full flash or factory reset with the wrong bootloader will brick the board.
+2. For routine updates, use **Update FW** (app-only), which preserves the board's bootloader and settings.
 
-See [[WCB-Tab]] for full flashing guidance.
+See [[WCB-Wizard]] for the full hardware version table.
 
 ---
 
