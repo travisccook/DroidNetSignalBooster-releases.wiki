@@ -1,6 +1,6 @@
 # Maestro Tab
 
-The Maestro tab provides direct control for Pololu Maestro servo controllers, commonly used in animatronics and droid builds. It also hosts the unified **Animation Editor** for building keyframe animations, and links to **Cantina Studio** for music-synced dome animation.
+The Maestro tab provides direct control for Pololu Maestro servo controllers, commonly used in animatronics and droid builds. It also hosts the unified **Animation Editor** for building keyframe animations, and links to **Cantina Studio** for music-synced servo animation.
 
 > **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
 
@@ -18,7 +18,7 @@ The Maestro tab is split into a few cards:
 - **Sequence Library** — save, reorder, and sync animations to the controller
 
 > **Note:** The Maestro tab is for simple keyframe animation (frames plus delays).
-> For music-synced, beat-aligned dome animation, use [[Cantina-Studio]] instead — open
+> For music-synced, beat-aligned servo animation, use [[Cantina-Studio]] instead — open
 > it with the **Studio** button in the Maestro Device card header. The two are
 > separate tools; this page does not cover Cantina Studio.
 
@@ -399,6 +399,6 @@ language reference.
 ## Related Pages
 
 - [[Config-Tab]] — enable the Maestro feature
-- [[Cantina-Studio]] — music-synced dome panel animation
+- [[Cantina-Studio]] — music-synced servo animation
 - [[USB-Devices-Tab]] — view connected devices
 - [[WCB-Tab]] — relay `;M` triggers over a WCB

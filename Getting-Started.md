@@ -135,7 +135,7 @@ Enable in **Config → Feature Management**:
 
 ### New in 2.0
 
-- **Cantina Studio** — Music-synced dome panel animation editor. Launch it from the **Maestro** tab by clicking the **Studio** button, or go directly to `/studio` on the device. See [[Cantina-Studio]] for a full walkthrough.
+- **Cantina Studio** — Music-synced servo animation editor. Launch it from the **Maestro** tab by clicking the **Studio** button, or go directly to `/studio` on the device. See [[Cantina-Studio]] for a full walkthrough.
 
 <!-- screenshot:studio-overview - Cantina Studio editor showing waveform, beats, and animation timeline -->
 ![Cantina Studio editor with waveform visualization and animation timeline](images/studio-overview.png)
@@ -187,5 +187,5 @@ The Discord is the best place to get help, share feedback, show off your droid b
 - [[Config-Tab]] — All device and network settings
 - [[Updating]] — Software updates
 - [[Troubleshooting]] — Common issues
-- [[Cantina-Studio]] — Music-synced dome animation editor
+- [[Cantina-Studio]] — Music-synced servo animation editor
 - [[Remote Access]] — Secure remote access setup

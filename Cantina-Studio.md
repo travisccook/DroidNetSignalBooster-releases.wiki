@@ -1,8 +1,8 @@
 # Cantina Studio
 
-Cantina Studio is an offline, music-synced dome animation studio. Load a song, let
+Cantina Studio is an offline, music-synced servo animation studio. Load a song, let
 it detect the beat, and Cantina Studio automatically builds a panel animation that
-moves your dome in time with the music. You can then fine-tune the animation, save it
+moves your servos in time with the music. You can then fine-tune the animation, save it
 on the device, and sync it to your Maestro for standalone playback.
 
 Everything runs locally on your Signal Booster (or fully in your browser) — no internet
@@ -47,13 +47,13 @@ you want to work with. The status dot turns green when a device is connected.
 You do not have to choose a device to design an animation — Cantina Studio loads your
 panel layout and works offline. A device connection is only needed for:
 
-- **Live Preview** — watch the animation play on the real dome as the song plays.
+- **Live Preview** — watch the animation play on your connected servos as the song plays.
 - **Save to Library** and **Refresh Config** — read and write sequences and servo
   settings on the device.
 
 ## The workflow at a glance
 
-1. **Configure Panels** (one-time) — choose which dome panels to animate and which
+1. **Configure Panels** (one-time) — choose which panels to animate and which
    group each belongs to. See [[Cantina-Studio-Sessions-and-Library]].
 2. **Load Audio** — drop in an MP3, WAV, or OGG file.
 3. **Auto-Generate** — beats are detected and an animation is generated automatically
@@ -80,7 +80,7 @@ A sample of the available patterns:
 | --- | --- |
 | Buildup | One panel opens, then two, then three... until all are open, then close |
 | Burst | All panels pop open at once, hold, then all close at once |
-| Chase | Panels chase around the dome (1–4 at a time) |
+| Chase | Panels chase in sequence (1–4 at a time) |
 | Breathe | Smooth sine wave — all panels rise and fall together |
 | Wave | Continuous oscillation — all panels smoothly up and down in sync |
 | Scatter | Chaotic — each panel runs on its own rhythm |

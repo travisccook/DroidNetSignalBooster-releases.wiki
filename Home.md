@@ -79,7 +79,7 @@ Enable these in **Config → Feature Management**:
 
 ### Cantina Studio
 
-Cantina Studio is a music-synced animation editor for dome panel servos. Upload an audio track, detect beats automatically, and generate or record frame-by-frame animations tied to the music — then push them directly to a connected Pololu Maestro.
+Cantina Studio is a music-synced servo animation editor. Upload an audio track, detect beats automatically, and generate or record frame-by-frame animations tied to the music — then push them directly to a connected Pololu Maestro.
 
 Open Cantina Studio from the **Maestro** tab by clicking the **Studio** button, or navigate directly to `/studio` on your device.
 

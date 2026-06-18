@@ -114,7 +114,7 @@ The playback controls under the waveform let you hear the song and watch the ani
 
 Two buttons connect playback to a real device:
 
-- **🔊 Live Preview** — plays the animation on the connected dome in time with the music
+- **🔊 Live Preview** — plays the animation on the connected servos in time with the music
   so you can preview it on the real hardware. This requires a device connection and is
   disabled until one is selected.
 - **↻ Refresh Config** — pulls the latest servo configuration (min/max travel and panel

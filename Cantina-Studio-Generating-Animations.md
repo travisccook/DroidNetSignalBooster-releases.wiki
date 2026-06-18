@@ -1,6 +1,6 @@
 # Cantina Studio: Generating Animations
 
-This page covers how Cantina Studio turns a song into a dome animation: loading audio,
+This page covers how Cantina Studio turns a song into a servo animation: loading audio,
 detecting beats, choosing the engine, and shaping the result with patterns, moods,
 energy, and variety.
 
@@ -95,7 +95,7 @@ committing.
 | Cascade | Like Buildup, but closes one panel at a time too |
 | Burst | All panels pop open at once, hold, then all close at once |
 | Alternating | Half open, half closed — then they swap |
-| Chase | Panels chase around the dome (1–4 at a time) |
+| Chase | Panels chase in sequence (1–4 at a time) |
 | Flutter | Rapid small jitters (about 30% open) across all panels |
 | Heartbeat | Pulse-pulse-rest, pulse-pulse-rest (a "lub-dub" rhythm) |
 | Random Walk | Random positions each beat, all panels |
@@ -103,7 +103,7 @@ committing.
 | Staggered Breathe | The same breathe, with staggered timing per panel |
 | Wave | Continuous oscillation — all panels smoothly up and down in sync |
 | Staggered Wave | A rolling wave — smooth oscillation with a per-panel offset |
-| Crest Wave | A smooth peak that chases around the dome |
+| Crest Wave | A smooth peak that travels across the panels |
 | Bounce | Elastic snap — open, overshoot, rebound, settle |
 | Swell | A slow build over several beats, then a snap closed |
 | Scatter | Chaotic — each panel runs on its own rhythm |

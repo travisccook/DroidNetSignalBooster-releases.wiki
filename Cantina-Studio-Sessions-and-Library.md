@@ -9,7 +9,7 @@ For the editing tools themselves, see [[Cantina-Studio-Timeline-and-Editing]].
 ## Panel configuration and groups
 
 The **Panel Configuration** section (at the top of Cantina Studio) is a one-time setup
-that decides which dome panels get animated and how they move together. Each panel maps
+that decides which panels get animated and how they move together. Each panel maps
 to a Maestro channel, numbered starting at **CH0**.
 
 <!-- screenshot:studio-panel-config - The Panel Configuration section showing panels grouped with color indicators -->
