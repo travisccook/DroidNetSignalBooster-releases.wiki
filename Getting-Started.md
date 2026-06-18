@@ -26,7 +26,7 @@ This guide walks you through setting up DroidNet Signal Booster for the first ti
 | **Pi 3 / 3B / 3B+** | Recommended — full performance |
 | **Pi 4** | Recommended — maximum performance |
 
-> **Note:** The original Pi Zero W is not supported in DroidNet 2.0. The last Pi Zero W image was v1.4.0. If you are still running a Pi Zero W, stay on v1.x or upgrade your hardware to a Pi Zero 2 W.
+> **Note:** The original Pi Zero W is **not supported** — DroidNet does not run on it, and support has been removed entirely. Use a **Pi Zero 2 W** instead (same form factor, fully supported).
 
 ---
 

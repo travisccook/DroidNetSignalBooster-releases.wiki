@@ -136,7 +136,7 @@ The dashboard polls automatically at a rate adapted to your Pi model:
 
 The model is detected automatically on the first data load. A manual refresh button is always available to trigger an immediate update.
 
-> **Note:** Pi Zero W is not supported in DroidNet 2.0. The last image for Pi Zero W was v1.4.0.
+> **Note:** Pi Zero W is **not supported** — DroidNet does not run on the original Pi Zero W (support removed entirely). Use a Pi Zero 2 W.
 
 ## Related Pages
 

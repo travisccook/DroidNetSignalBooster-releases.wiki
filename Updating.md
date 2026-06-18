@@ -18,14 +18,19 @@ in the System Update card.
 ### Upgrading from 1.x to 2.0
 
 **No re-flashing required.** If you are running a 1.x device, the 2.0 update arrives
-through the same in-place web interface flow as any other update:
+through the same in-place web interface flow as any other update. Your device must be in
+**Client Mode with internet access** (the update downloads from GitHub):
 
-1. Open the web interface and go to **Config → System Update**.
+1. Open the web interface at `http://droidnet.local` and go to **Config → System Update**.
 2. Click **Check for Updates**.
 3. When the 2.0 update is shown, click **Update Now** and confirm.
 
 The device downloads the full 2.0 package, applies it in place, and reboots. Your SD card
 does not need to be removed or re-flashed. After the reboot you will be running DroidNet 2.0.
+
+> **No internet on the device?** You can still update offline: download the
+> `droidnet-update-2.0.60.zip` package from the release and upload it via
+> **Config → System Update → Manual Update** (this works in AP mode too).
 
 ## Automatic Update Checks
 

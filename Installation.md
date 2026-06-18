@@ -6,9 +6,9 @@
 > release** on the
 > [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases).
 
-> **Pi Zero W is not supported in version 2.0.** The last image built for the original Pi
-> Zero W was v1.4.0. If you are on a Pi Zero W, stay on v1.4 or upgrade to a Pi Zero 2 W.
-> See [[Getting-Started]] for supported hardware.
+> **Pi Zero W is not supported.** DroidNet does not run on the original Pi Zero W — support
+> has been removed entirely. Use a **Pi Zero 2 W** instead (same form factor, fully
+> supported). See [[Getting-Started]] for supported hardware.
 
 ## Supported Models
 
@@ -23,24 +23,8 @@
 1. Go to the [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases)
    and open the **v2.0** release.
 2. Download the `.img.zip` file for your Pi model.
-3. Also download the matching `.sha256` checksum file (same filename, `.sha256` extension).
 
-## Step 2 — Verify the Checksum (Recommended)
-
-Verifying the download ensures the file was not corrupted in transit.
-
-**macOS / Linux:**
-
-```bash
-# Replace the filename with the one you downloaded
-shasum -a 256 -c droidnet-lite-zero2-w-v2.0.60.img.zip.sha256
-```
-
-You should see `OK`. If it says `FAILED`, re-download the image before continuing.
-
-**Windows:** Use [CertUtil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil) or [7-Zip](https://www.7-zip.org/) to verify the SHA-256 hash.
-
-## Step 3 — Flash the Image
+## Step 2 — Flash the Image
 
 ### Using Raspberry Pi Imager (Recommended)
 
@@ -83,7 +67,7 @@ sync                        # Linux
 Replace `diskN` / `sdX` with your actual SD card device. Replace the filename with the
 model you downloaded (`zero2-w`, `pi3`, or `pi4`).
 
-## Step 4 — First Boot
+## Step 3 — First Boot
 
 Insert the SD card into your Pi and power it on.
 
@@ -96,7 +80,7 @@ The first boot takes longer than normal because the device:
 
 **Allow 2–3 minutes** before attempting to connect.
 
-## Step 5 — Connect and Verify
+## Step 4 — Connect and Verify
 
 1. On your phone or computer, open the WiFi settings and connect to the network named
    **DroidNet-XXXX** (where XXXX is unique to your device, derived from its MAC address).
