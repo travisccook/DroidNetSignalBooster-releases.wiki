@@ -51,8 +51,7 @@ Raspberry Pi Imager opens `.img.zip` files directly — no manual unzip required
 3. Click **Choose Storage** → Select your SD card.
 4. Click **Write** (or the gear icon first to set any advanced options).
 
-<!-- screenshot:rpi-imager-custom-image - Raspberry Pi Imager showing custom image selection -->
-![Raspberry Pi Imager with a DroidNet custom image file selected](images/rpi-imager-custom-image.png)
+<!-- screenshot:rpi-imager-custom-image - DEFERRED: third-party Raspberry Pi Imager desktop app; no local dev source. Capture manually from the real app if desired. -->
 
 ### Using balenaEtcher
 

@@ -227,8 +227,7 @@ banner appears at the top of every page. The banner shows how many listeners are
 explains the likely cause (unplugged, moved to a different USB port, or the port is now
 reserved by the Maestro mediator).
 
-<!-- screenshot:wcb-alwayson-warning-banner - WCB Always-On Attention Needed banner at top of page with count and Open WCB Settings button -->
-![WCB Always-On Attention Needed banner showing listener count and Open WCB Settings button](images/wcb-alwayson-warning-banner.png)
+<!-- screenshot:wcb-alwayson-warning-banner - DEFERRED: needs console dev-server WCB always-on mocks (not yet implemented). -->
 
 Click **Open WCB Settings** in the banner to jump to the WCB tab.
 
@@ -248,8 +247,7 @@ For entries in a non-`ok` state, a **Forget** button appears. Clicking **Forget*
 stale entry from the always-on configuration. Re-add the device once it is reconnected and
 on its expected port.
 
-<!-- screenshot:wcb-alwayson-config - Config tab WCB Always-On Monitoring card with one healthy entry and one in a warning state showing the Forget button -->
-![WCB Always-On Monitoring card with a healthy listener and a warning entry showing the Forget button](images/wcb-alwayson-config.png)
+<!-- screenshot:wcb-alwayson-config - DEFERRED: needs console dev-server WCB always-on mocks (not yet implemented). -->
 
 > **Important:** Opening a separate serial connection to a port that already has an always-on
 > listener will cause both to compete for data, resulting in garbled or dropped output. Use
