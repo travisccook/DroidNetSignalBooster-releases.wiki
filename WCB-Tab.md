@@ -45,6 +45,14 @@ Click **DISCONNECT** to release the active connection.
 2. Press **Enter** or click the **Send** button.
 3. The response appears in the Live Output window.
 
+### Command Builder
+
+For commands with structured parameters, switch a command row to **Builder** (the Builder /
+Text toggle) to compose it from a guided, fielded form instead of typing raw serial syntax.
+The WCB tab includes a bundled library of command templates for common boards, so you can pick
+the command and fill in its parameters without memorising the format. Toggle back to **Text**
+at any time to view or edit the raw command before sending.
+
 ### Preset Commands
 
 Preset buttons appear next to the device dropdown once a device is selected. The defaults are:
