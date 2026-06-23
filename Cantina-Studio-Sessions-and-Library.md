@@ -116,9 +116,7 @@ interface).
 
 > **New in 2.1:** richer multi-section songs now fit on the Maestro. Songs with several
 > sections, multiple panel groups, and smooth sine / breathing motion are stored on-device
-> **with their curves intact**, so they play standalone the way they look in the preview. A
-> song that is too large to fit on-device automatically falls back to booster-streamed
-> playback — syncing is never worse than before.
+> **with their curves intact**, so they play standalone the way they look in the preview.
 
 ### Version history
 
