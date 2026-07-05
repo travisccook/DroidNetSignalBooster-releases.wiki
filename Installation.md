@@ -1,10 +1,9 @@
 # Installation
 
-> **Note:** Full images are only published for **major versions** (e.g. v2.0). Minor and
-> patch releases (v2.0.x) are distributed as update packages that install over an existing
-> image — there is no new image to flash. Always download a fresh image from the **v2.0
-> release** on the
-> [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases).
+> **Note:** Full images live on the current 2.x image release (**v2.1.1**). In-between
+> minor and patch updates are distributed as update packages that install over an existing
+> image — there is no new image to flash. Always download a fresh image from the
+> [**v2.1.1 release**](https://github.com/travisccook/DroidNetSignalBooster-releases/releases/tag/v2.1.1).
 
 > **Pi Zero W is not supported.** DroidNet does not run on the original Pi Zero W — support
 > has been removed entirely. Use a **Pi Zero 2 W** instead (same form factor, fully
@@ -14,9 +13,9 @@
 
 | Pi Model | Image filename |
 |----------|----------------|
-| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.0.60.img.zip` |
-| Pi 3 | `droidnet-lite-pi3-v2.0.60.img.zip` |
-| Pi 4 | `droidnet-lite-pi4-v2.0.60.img.zip` |
+| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.1.1.img.zip` |
+| Pi 3 | `droidnet-lite-pi3-v2.1.1.img.zip` |
+| Pi 4 | `droidnet-lite-pi4-v2.1.1.img.zip` |
 
 ## Step 1 — Download the Image
 
@@ -57,7 +56,7 @@ diskutil unmountDisk /dev/diskN   # macOS
 sudo umount /dev/sdX*             # Linux
 
 # Unzip the image, then flash it
-unzip -p droidnet-lite-zero2-w-v2.0.60.img.zip | sudo dd of=/dev/diskN bs=4M status=progress
+unzip -p droidnet-lite-zero2-w-v2.1.1.img.zip | sudo dd of=/dev/diskN bs=4M status=progress
 
 # Eject safely
 diskutil eject /dev/diskN   # macOS

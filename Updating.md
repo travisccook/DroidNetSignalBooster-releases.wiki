@@ -29,7 +29,7 @@ The device downloads the full 2.0 package, applies it in place, and reboots. You
 does not need to be removed or re-flashed. After the reboot you will be running DroidNet 2.0.
 
 > **No internet on the device?** You can still update offline: download the
-> `droidnet-update-2.0.60.zip` package from the release and upload it via
+> `droidnet-update-2.1.1.zip` package from the release and upload it via
 > **Config → System Update → Manual Update** (this works in AP mode too).
 
 ## Automatic Update Checks
