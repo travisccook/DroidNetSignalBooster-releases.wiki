@@ -290,17 +290,31 @@ badge (✓ synced, MODIFIED, or NEW).
 - **+ New Sequence** — create an empty sequence
 - **View All as Script** — preview the full compiled script for the whole library
 
-## Triggering Animations Over WCB (`;M`)
+## Triggering and Command Passthrough Over WCB
 
-If your droid uses a WCB (Wireless Communication Board) to relay commands, you can trigger
-synced Maestro sequences remotely using a `;M` command of the form `;M<id><seq>` (for
-example `;M10` runs subroutine 0 on Maestro 1). The trigger is forwarded over the WCB's
-serial port to the Maestro.
+If your droid uses a WCB (Wireless Communication Board) to relay commands, the booster can
+pass commands through to a Maestro running in **USB Dual Port** serial mode:
 
-> **Important:** The WCB serial port wired to the Maestro (its **S-port**) **must be set to
-> 57600 baud** to match the relay. If the baud rates differ, `;M` triggers fail silently —
-> the command is accepted but the Maestro never moves. Register the Maestro on the WCB with
-> a command such as `?MAESTRO,M1:W1S1:57600`.
+- **`;M` sequence triggers** — trigger a synced Maestro sequence remotely with a `;M` command
+  of the form `;M<id><seq>` (for example `;M10` runs subroutine 0 on Maestro 1).
+- **Command passthrough** — an external controller (such as NaviCore) can send the full set of
+  Pololu servo commands — Set Target, Set Speed, Set Acceleration, Set PWM, Go Home, and script
+  start / restart / stop — to the Maestro over the WCB link. The booster relays each one, and
+  the most recent command received takes control of the servos.
+
+Both are forwarded over the WCB's serial port to the Maestro, so the Maestro must be in
+**USB Dual Port** mode (see [Serial Mode Alert](#serial-mode-alert)).
+
+### WCB link baud
+
+The rate the booster reads the Maestro's serial port must match the baud of the WCB serial
+port (**S-port**) wired to the Maestro. If they differ, triggers and passthrough fail
+silently — the command is accepted but the Maestro receives garbled bytes and never moves.
+
+Set this with the **WCB link baud** control on the Maestro tab, which appears once a Maestro
+is connected. Common values are **57600** and **115200** — match it to whatever your WCB
+S-port is configured for. You can check or set the WCB S-port on the WCB itself with a command
+such as `?MAESTRO,M1:W1S1:57600`.
 
 See [[WCB-Tab]] for WCB setup and command details.
 
@@ -386,10 +400,13 @@ language reference.
 - A channel must be in **Servo** or **Servo Multiplied** mode with a valid **Min/Max** range
   to appear as eligible in Generate. Set the range in **Servo Control** → expanded channel view.
 
-### `;M` Trigger Does Nothing
+### `;M` Trigger or Passthrough Does Nothing
 
 - Confirm the sequence is synced to the device and you are using the correct subroutine index.
-- Confirm the WCB S-port is set to **57600 baud** (see the triggering note above).
+- Confirm the Maestro is in **USB Dual Port** serial mode (triggers and passthrough only work
+  in that mode).
+- Confirm the **WCB link baud** control on the Maestro tab matches your WCB S-port baud. If
+  they differ, triggers and passthrough are silently garbled (see [WCB link baud](#wcb-link-baud)).
 
 ### Sync Issues
 
