@@ -11,15 +11,16 @@ The Maestro tab provides direct control for Pololu Maestro servo controllers, co
 
 The Maestro tab is split into a few cards:
 
-- **Maestro Device** — select and connect a controller, and launch Cantina Studio
+- **Maestro Device** — select and connect a controller
 - **Servo Control** — live per-channel position, speed, and acceleration control
-- **Animation Editor** — record or generate keyframe animations on a shared timeline
+- **Animation Editor** — build a sequence from poses you capture or patterns you add, on one timeline
+- **Sequence Library** — save, reorder, and sync sequences to the controller
+- **WCB Control** — trigger sequences and pass commands through over the WCB
 - **Script Editor** — write or review the generated Maestro script
-- **Sequence Library** — save, reorder, and sync animations to the controller
 
 > **Note:** The Maestro tab is for simple keyframe animation (frames plus delays).
 > For music-synced, beat-aligned servo animation, use [[Cantina-Studio]] instead — open
-> it with the **Studio** button in the Maestro Device card header. The two are
+> it with the **Open Studio** button at the top of the tab. The two are
 > separate tools; this page does not cover Cantina Studio.
 
 ## Supported Controllers
@@ -122,14 +123,17 @@ Hidden-channel preferences are remembered per device serial number.
 
 ## Animation Editor
 
-The Animation Editor builds keyframe animations on a single shared timeline. A mode
-toggle in the card header switches between two surfaces:
+The Animation Editor sits right under Servo Control, because that is where you set the
+poses it captures. A sequence is a list of poses with a pause between each one. You can
+build one in two ways, and mix them freely on the same timeline:
 
-- **Record** — capture and hand-edit keyframes
-- **✨ Generate** — create motion from a pattern, preview it, then commit
+- **Pose it yourself** — move the servos in Servo Control, then **Capture pose** for each frame
+- **Start from a pattern** — **+ Add a pattern** opens a panel that generates motion
+  (a wave, chase, breathe and so on) and adds it to the timeline
 
-Both surfaces share the same graphical timeline below, so generated motion drops straight
-into the sequence you are editing.
+When the timeline is empty, the editor shows both options as a start panel. The card
+header always shows the sequence's status and the **New**, **Save** and **Save as new**
+buttons, whatever else is open.
 
 ### Graphical Timeline
 
@@ -144,28 +148,34 @@ You can edit directly on the timeline:
 - **Drag a point (vertex)** up or down to change a servo's position in that frame
 - **Drag a frame marker** left or right to change the delay before it (its `ms` label updates)
 - **Use the reorder arrows** on the selected marker to swap a frame earlier or later
-- **Drag the playhead** to scrub through the sequence
+- **Drag the playhead** to scrub through the sequence (a click on blank timeline just moves it)
 - **Click an Output segment** to toggle it HIGH or LOW
 
 Below the timeline, a collapsible **Frame list & details** section lists every frame in
 text form.
 
-<!-- screenshot:maestro-animation-editor-record - Animation Editor in Record mode with the toolbar, sequence meta row, sparkline timeline, frame markers with gap-ms labels, and a selected frame's editor panel open -->
-![Animation Editor in Record mode showing the sparkline timeline, frame markers, and frame editor](images/maestro-animation-editor-record.png)
+<!-- screenshot:maestro-animation-editor-record - Animation Editor with the header save group, the name row with the Servos follow edits switch, the toolbar, the sparkline timeline, frame markers with gap-ms labels, and a selected frame's editor panel open -->
+![Animation Editor showing the sparkline timeline, frame markers, and frame editor](images/maestro-animation-editor-record.png)
 
-### Record Mode
+### Capturing Poses
 
-The Record toolbar captures the live servo pose into the timeline:
+The name row holds the sequence **Name** (a new sequence starts as "Sequence 1",
+"Sequence 2" and so on; rename it any time) and the **Servos follow edits** switch. When
+the switch is on, dragging a point or the playhead and clicking a frame move the real
+servos; turn it off to edit without moving the droid.
 
-- **● Record Frame** — capture the current pose as a new keyframe at the end
-- **+ At playhead** — capture the current pose and insert it at the playhead
+The toolbar below it:
+
+- **◉ Capture pose** — capture the pose set in Servo Control as a new frame at the end
+- **Insert after playhead** — capture the pose and insert it after the frame at the playhead
+- **Hold … ms** — how long each newly captured frame holds before the next one
+- **+ Add a pattern** — open the pattern panel (see below)
 - **▶ Play / ■ Stop** — play the whole sequence on the servos, or stop it
+- **Loop** — repeat from the start while you play it here (not saved with the sequence)
 - **↺ Undo / ↻ Redo** — step backward or forward through your edits
-- **● Live** — when on, dragging points on the timeline moves the real servos as you edit
 
-Below the toolbar, the sequence meta row holds the **Sequence name**, the **Default delay**
-(milliseconds applied to each newly recorded frame), a **Loop** checkbox, the edit-status
-indicator, and the save buttons.
+Capturing a pose ends any frame selection, so your next slider move sets the next pose
+rather than changing the frame you had selected.
 
 #### Editing a Selected Frame
 
@@ -175,17 +185,25 @@ Click a frame marker to open the frame editor:
 - **Use current pose** — replace the frame's positions with the current servo pose
 - **⧉ Duplicate** — copy the frame right after itself
 - **⧉→ To end** — copy the frame to the end of the sequence
+- **Serial command…** — attach a WCB serial command to the frame
+- **✕ Delete** — remove the frame (or press **Delete**)
 - **Done** — close the frame editor
 
-Each frame can be deleted from the Frame list section.
+While a frame is selected, the Servo Control sliders edit that frame, and Servo Control
+shows a note saying so. Press **Done** on either card to stop.
 
-### Generate Mode
+Serial commands attached to frames show on a lane under the timeline. **Serial cue
+options** below it holds **Send serial cues during Play**, the WCB to send them to, and
+**Copy Timer String**.
 
-Generate mode builds motion from a pattern and previews it as a dashed ghost on the
-timeline before you commit.
+### Adding a Pattern
+
+**+ Add a pattern** opens a panel above the timeline. It builds motion from a pattern and
+previews it as a dashed ghost on the timeline. Play, Undo and Save stay on screen while
+it is open, and **✕ Cancel** closes it without changing anything.
 
 1. **Choose servos** — the **Servos** row lists eligible channels. Use **Select all** or
-   **Clear**, or toggle individual channels.
+   **Clear**, or tick individual channels. Nothing previews until at least one is ticked.
 2. **Pick a pattern** from the gallery (see below).
 3. **Set the timing controls** in the sidebar:
    - **Length** — total duration in seconds
@@ -193,20 +211,19 @@ timeline before you commit.
    - **Movement range** — how much of each servo's travel the motion uses (30–100%)
 4. **Adjust pattern options** — each pattern exposes its own options (for example a
    Direction, Hold Time, or Wave Size) with a short description.
-5. **Commit the preview** to the timeline:
-   - **Replace** — replace the whole timeline with the preview
-   - **Insert at playhead** — insert the preview frames at the playhead
-   - **Append** — add the preview frames to the end
+5. **Add it to the sequence**:
+   - **Add to end** — add the pattern's frames after the last frame
+   - **Insert after frame N** — insert them after the frame at the playhead
+   - **Replace all** — replace the whole timeline with the pattern
 
-You can also type an **Animation name** and click **Save to library** to save the
-generated motion directly, without committing it to the working timeline first.
+   On an empty timeline these are one button, **Use this pattern**.
 
-<!-- screenshot:maestro-generate-gallery - Generate mode with several servos selected, the pattern gallery (Together category), timing sliders, pattern options, and the dashed PREVIEW ghost on the timeline -->
-![Generate mode showing the pattern gallery, timing sliders, pattern options, and a dashed preview ghost on the timeline](images/maestro-generate-gallery.png)
+<!-- screenshot:maestro-generate-gallery - Add a pattern panel with several servos ticked, the pattern gallery (Together category), timing sliders, pattern options, and the dashed PREVIEW ghost on the timeline -->
+![Add a pattern panel showing the pattern gallery, timing sliders, pattern options, and a dashed preview ghost on the timeline](images/maestro-generate-gallery.png)
 
-> **Note:** A channel is eligible for Generate only if it is in **Servo** or **Servo Multiplied**
+> **Note:** A channel is eligible for a pattern only if it is in **Servo** or **Servo Multiplied**
 > mode with a valid **Min/Max** range set in Servo Control. Channels in Input or Output mode,
-> or without a range, are not animated by Generate. If a selected channel can't be animated,
+> or without a range, are not animated by patterns. If a selected channel can't be animated,
 > the editor tells you which channels need configuring.
 
 #### Pattern Gallery
@@ -236,7 +253,7 @@ A few examples of what the patterns do:
 ### Undo / Redo
 
 Every edit to the working sequence — recording, dragging, retiming, reordering,
-duplicating, deleting, and committing a generated preview — can be undone. Use the
+duplicating, deleting, and adding a pattern — can be undone. Use the
 **Undo** / **Redo** buttons, or:
 
 | Shortcut | Action |
@@ -244,22 +261,28 @@ duplicating, deleting, and committing a generated preview — can be undone. Use
 | **Cmd/Ctrl + Z** | Undo |
 | **Cmd/Ctrl + Shift + Z** or **Cmd/Ctrl + Y** | Redo |
 | **Cmd/Ctrl + D** | Duplicate the selected frame |
+| **Delete** or **Backspace** | Delete the selected frame |
 
 > **Note:** Undo history is per-sequence. Loading a different sequence, or clicking
 > **New** to start fresh, resets the history (so starting a new sequence cannot be undone).
 
-### Saving Animations
+### Saving Sequences
 
-The sequence meta row shows whether you are working on a saved or unsaved animation:
+The status in the card header shows what you are working on:
 
 - **New sequence** — the timeline is not yet tied to a library entry
 - **Editing: <name>** — you are editing a sequence loaded from the library
+- **· unsaved** — added (in amber) when there are edits you haven't saved
 
-The save buttons behave as follows:
+The buttons beside it:
 
-- **+ New** — clear the timeline and start a fresh, unsaved sequence
-- **💾 Save** — smart save: updates the loaded sequence in place, or creates it if it is new
-- **Save as new** — always create a brand-new library entry (never overwrites the original)
+- **➕ New** — clear the timeline and start a fresh sequence (it asks first only when there are unsaved edits)
+- **💾 Save** — updates the loaded sequence in place, or adds it to the library if it is new
+- **Save as new** — always add a new library entry (never overwrites the original)
+
+The first time you save a new sequence, a message says where it went, with a
+**Show in Library** button. To run a saved sequence from the droid, give it a **Trigger**
+in the Sequence Library, or tick **Sync** and press **Sync to Device**.
 
 ## Sequence Library
 
