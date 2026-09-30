@@ -148,7 +148,8 @@ You can edit directly on the timeline:
 - **Drag a point (vertex)** up or down to change a servo's position in that frame
 - **Drag a frame marker** left or right to change the delay before it (its `ms` label updates)
 - **Use the reorder arrows** on the selected marker to swap a frame earlier or later
-- **Drag the playhead** to scrub through the sequence (a click on blank timeline just moves it)
+- **Drag the playhead** to scrub through the sequence (a click on blank timeline just moves it). The
+  playhead marks a moment in time, so it stays put when you add or retime frames
 - **Click an Output segment** to toggle it HIGH or LOW
 
 Below the timeline, a collapsible **Frame list & details** section lists every frame in
@@ -170,12 +171,28 @@ The toolbar below it:
 - **Insert after playhead** — capture the pose and insert it after the frame at the playhead
 - **Hold … ms** — how long each newly captured frame holds before the next one
 - **+ Add a pattern** — open the pattern panel (see below)
-- **▶ Play / ■ Stop** — play the whole sequence on the servos, or stop it
+- **▶ Play / ■ Stop** — play the sequence on the servos from the playhead, or stop it. While it
+  plays, the playhead moves along with the time beside it and the frame being played is highlighted.
+  After Stop it stays where playback got to, so Play carries on from there; at the last frame, Play
+  starts over from frame 1. Serial cues fire from the same point
 - **Loop** — repeat from the start while you play it here (not saved with the sequence)
 - **↺ Undo / ↻ Redo** — step backward or forward through your edits
 
 Capturing a pose ends any frame selection, so your next slider move sets the next pose
 rather than changing the frame you had selected.
+
+#### Which Channels Are Captured
+
+The **Records** line under the toolbar says what **Capture pose** records. A new sequence
+records every channel that's on in Servo Control, including channels the Servo Control
+**Show** filter hides. A saved sequence records the channels its frames use.
+
+**Change channels** opens **Channels in this sequence**: tick channels one by one, or use
+the Studio group buttons (Pie Panels, Dome Panels, ...), **Select all** or **Clear**. Once you
+change it, Capture records only the ticked channels. A ticked channel that's off in Servo
+Control is skipped, and the capture message says so. Ticking a channel affects later
+captures only. Unticking a channel that frames use asks first, then takes it out of every
+frame; Undo brings it back.
 
 #### Editing a Selected Frame
 
@@ -199,11 +216,13 @@ options** below it holds **Send serial cues during Play**, the WCB to send them 
 ### Adding a Pattern
 
 **+ Add a pattern** opens a panel above the timeline. It builds motion from a pattern and
-previews it as a dashed ghost on the timeline. Play, Undo and Save stay on screen while
+shows it on the timeline where it will land: your frames stay solid and numbered, and the
+pattern is drawn dashed inside a **PREVIEW** band. Play, Undo and Save stay on screen while
 it is open, and **✕ Cancel** closes it without changing anything.
 
-1. **Choose servos** — the **Servos** row lists eligible channels. Use **Select all** or
-   **Clear**, or tick individual channels. Nothing previews until at least one is ticked.
+1. **Choose servos** — the **Servos** row starts with the sequence's servos. Use the group
+   buttons, **Select all** or **Clear**, or tick individual channels. Nothing previews until
+   at least one is ticked.
 2. **Pick a pattern** from the gallery (see below).
 3. **Set the timing controls** in the sidebar:
    - **Length** — total duration in seconds
@@ -211,12 +230,15 @@ it is open, and **✕ Cancel** closes it without changing anything.
    - **Movement range** — how much of each servo's travel the motion uses (30–100%)
 4. **Adjust pattern options** — each pattern exposes its own options (for example a
    Direction, Hold Time, or Wave Size) with a short description.
-5. **Add it to the sequence**:
-   - **Add to end** — add the pattern's frames after the last frame
-   - **Insert after frame N** — insert them after the frame at the playhead
-   - **Replace all** — replace the whole timeline with the pattern
-
-   On an empty timeline these are one button, **Use this pattern**.
+5. **Choose Where** it goes, and the preview moves to match:
+   - **At the end** — after the last frame
+   - **After frame N** — after the frame at the playhead (click one of your frame numbers on
+     the timeline to choose it); the frames after it move later
+   - **Replace all** — instead of your frames
+6. **▶ Try on servos** (optional) — plays just the pattern once on the droid; the button
+   becomes **■ Stop** while it runs. It needs a connected Maestro.
+7. **Add pattern** — adds it exactly as the preview shows. On an empty timeline there's no
+   Where choice and the button reads **Use this pattern**.
 
 <!-- screenshot:maestro-generate-gallery - Add a pattern panel with several servos ticked, the pattern gallery (Together category), timing sliders, pattern options, and the dashed PREVIEW ghost on the timeline -->
 ![Add a pattern panel showing the pattern gallery, timing sliders, pattern options, and a dashed preview ghost on the timeline](images/maestro-generate-gallery.png)
