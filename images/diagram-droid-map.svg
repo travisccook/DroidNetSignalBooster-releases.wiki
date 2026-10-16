@@ -24,6 +24,7 @@
 <path d="M 980 712 L 1320 606" fill="none" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
 <path d="M 980 744 L 1320 700" fill="none" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
 <path d="M 980 776 L 1180 880" fill="none" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<path d="M 960 794 L 1240 1030" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
 <path d="M 620 780 L 400 800" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
 <path d="M 820 794 L 820 884" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
 <path d="M 770 964 L 710 1040" fill="none" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round"/>
@@ -63,6 +64,8 @@
 <text x="1150" y="726" font-size="12" text-anchor="middle" fill="#1F2328">ESP-NOW mesh</text>
 <rect x="1029.0" y="819.0" width="102.0" height="18" rx="4" fill="#F6F8FA"/>
 <text x="1080" y="832" font-size="12" text-anchor="middle" fill="#1F2328">ESP-NOW mesh</text>
+<rect x="1052.0" y="903.0" width="96.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1100" y="916" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port</text>
 <rect x="462.0" y="781.0" width="96.0" height="18" rx="4" fill="#F6F8FA"/>
 <text x="510" y="794" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port</text>
 <rect x="745.0" y="830.0" width="150.0" height="18" rx="4" fill="#F6F8FA"/>
@@ -124,6 +127,10 @@
 <text x="1310" y="884.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">More WCBs</text>
 <text x="1310" y="902.5" font-size="12" text-anchor="middle" fill="#1F2328">elsewhere in the droid</text>
 <text x="1310" y="918.5" font-size="12" text-anchor="middle" fill="#1F2328">on the same mesh</text>
+<rect x="1240" y="990" width="320" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="1400" y="1018.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Logic displays, PSI, holoprojectors</text>
+<text x="1400" y="1036.5" font-size="12" text-anchor="middle" fill="#1F2328">R-Series logic engine, PSI Pro, FlthyHPs</text>
+<text x="1400" y="1052.5" font-size="12" text-anchor="middle" fill="#1F2328">on DroidNet firmware</text>
 <rect x="140" y="760" width="260" height="80" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
 <text x="270" y="788.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Your own board</text>
 <text x="270" y="806.5" font-size="12" text-anchor="middle" fill="#1F2328">asks for ?VSTATS and gets</text>

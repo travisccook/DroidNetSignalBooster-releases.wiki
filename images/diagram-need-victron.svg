@@ -28,7 +28,7 @@
 <text x="1040" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">Instant Readout via Bluetooth on</text>
 <rect x="500" y="340" width="240" height="90" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="620" y="373.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
-<text x="620" y="391.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<text x="620" y="391.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware 7.0.1</text>
 <text x="620" y="407.5" font-size="12" text-anchor="middle" fill="#1F2328">the Booster's own WCB</text>
 <rect x="920" y="340" width="240" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="1040" y="373.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Your own board</text>

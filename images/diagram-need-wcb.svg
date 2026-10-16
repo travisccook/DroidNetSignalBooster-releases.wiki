@@ -25,7 +25,7 @@
 <rect x="500" y="150" width="240" height="90" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
 <text x="620" y="183.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
 <text x="620" y="201.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware 7.0.1</text>
-<text x="620" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">hardware 1.0, 2.x or 3.x</text>
+<text x="620" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">hardware 1.0, 2.1, 2.3, 2.4, 3.1 or 3.2</text>
 <rect x="920" y="150" width="240" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
 <text x="1040" y="191.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Your droid's serial boards</text>
 <text x="1040" y="209.5" font-size="12" text-anchor="middle" fill="#1F2328">on the WCB's serial ports S1 to S5</text>
