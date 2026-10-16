@@ -1,34 +1,38 @@
+**Start here**
+
+- [[What You Need|What-You-Need]]
+
 **Guides**
 
 - [[Home]]
-- [[Getting Started]]
+- [[Getting Started|Getting-Started]]
 - [[Installation]]
-- [[Network Modes]]
-- [[Remote Access]]
+- [[Network Modes|Network-Modes]]
+- [[Remote Access|Remote-Access]]
 - [[Updating]]
 - [[Troubleshooting]]
 
 **Web Interface**
 
-- [[Dashboard Tab]]
-- [[Droid Tab]]
-- [[USB Devices Tab]]
-- [[Firmware Tab]]
-- [[Serial Tab]]
-- [[Config Tab]]
-- [[WCB Wizard]]
+- [[Dashboard Tab|Dashboard-Tab]]
+- [[Droid Tab|Droid-Tab]]
+- [[USB Devices Tab|USB-Devices-Tab]]
+- [[Firmware Tab|Firmware-Tab]]
+- [[Serial Tab|Serial-Tab]]
+- [[Config Tab|Config-Tab]]
+- [[WCB Wizard|WCB-Wizard]]
 
 **Optional Features**
 
-- [[Victron Tab]]
-- [[WCB Tab]]
-- [[Comlink Tab]]
-- [[Display Tab]]
-- [[Maestro Tab]]
+- [[Victron Tab|Victron-Tab]]
+- [[WCB Tab|WCB-Tab]]
+- [[Comlink Tab|Comlink-Tab]]
+- [[Display Tab|Display-Tab]]
+- [[Maestro Tab|Maestro-Tab]]
 
 **Cantina Studio**
 
-- [[Overview|Cantina Studio]]
+- [[Overview|Cantina-Studio]]
 - [[Generating Animations|Cantina-Studio-Generating-Animations]]
 - [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]]
 - [[Sessions & Library|Cantina-Studio-Sessions-and-Library]]

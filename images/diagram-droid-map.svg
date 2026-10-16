@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1140" viewBox="0 0 1600 1140" font-family="Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="1599" height="1139" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<title>Droid map: what plugs into a DroidNet Signal Booster</title>
+<desc>The Signal Booster in the middle, the WCB below it, and every board DroidNet works with, coloured by whose firmware it runs.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6E7781"/></marker>
+</defs>
+<!-- links -->
+<path d="M 280 176 L 660 284" fill="none" stroke="#57606A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 540 176 L 730 284" fill="none" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path d="M 800 176 L 800 284" fill="none" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" stroke-linejoin="round"/>
+<path d="M 1060 176 L 870 284" fill="none" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" stroke-linejoin="round"/>
+<path d="M 1320 176 L 940 284" fill="none" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" stroke-linejoin="round"/>
+<path d="M 620 306 L 300 290" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 620 336 L 300 410" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 650 384 L 500 484" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 650 694 L 500 574" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<path d="M 950 384 L 1100 484" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 950 694 L 1100 574" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<path d="M 800 384 L 800 694" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 980 324 L 1500 324 L 1500 560" fill="none" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" stroke-linejoin="round"/>
+<path d="M 980 712 L 1320 606" fill="none" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<path d="M 980 744 L 1320 694" fill="none" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<path d="M 980 776 L 1180 880" fill="none" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" stroke-linejoin="round"/>
+<path d="M 620 764 L 400 776" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<path d="M 820 794 L 820 884" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<path d="M 770 964 L 710 1040" fill="none" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path d="M 870 964 L 990 1040" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<!-- link labels -->
+<rect x="448.7" y="221.0" width="42.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="470" y="234" font-size="12" text-anchor="middle" fill="#1F2328">HDMI</text>
+<rect x="594.6" y="221.0" width="80.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="635" y="234" font-size="12" text-anchor="middle" fill="#1F2328">Bluetooth LE</text>
+<rect x="782.0" y="221.0" width="36.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="800" y="234" font-size="12" text-anchor="middle" fill="#1F2328">WiFi</text>
+<rect x="947.0" y="221.0" width="36.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="965" y="234" font-size="12" text-anchor="middle" fill="#1F2328">WiFi</text>
+<rect x="1112.0" y="221.0" width="36.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1130" y="234" font-size="12" text-anchor="middle" fill="#1F2328">WiFi</text>
+<rect x="441.7" y="289.0" width="36.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="460" y="302" font-size="12" text-anchor="middle" fill="#1F2328">USB</text>
+<rect x="395.5" y="364.0" width="129.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="460" y="377" font-size="12" text-anchor="middle" fill="#1F2328">USB: serial + SD card</text>
+<rect x="496.6" y="425.0" width="126.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="560" y="438" font-size="12" text-anchor="middle" fill="#1F2328">USB, Dual Port mode</text>
+<rect x="490.6" y="625.0" width="138.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="560" y="638" font-size="12" text-anchor="middle" fill="#1F2328">Optional: ;M commands</text>
+<rect x="976.3" y="425.0" width="127.4" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1040" y="438" font-size="12" text-anchor="middle" fill="#1F2328">USB: SD card access</text>
+<rect x="992.0" y="625.0" width="96.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1040" y="638" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port</text>
+<rect x="781.7" y="530.0" width="36.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="800" y="543" font-size="12" text-anchor="middle" fill="#1F2328">USB</text>
+<rect x="1204.7" y="315.0" width="90.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1250" y="328" font-size="12" text-anchor="middle" fill="#1F2328">WiFi: clip Sync</text>
+<rect x="1070.0" y="650.0" width="160.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1150" y="663" font-size="12" text-anchor="middle" fill="#1F2328">ESP-NOW: play commands</text>
+<rect x="1099.0" y="710.0" width="102.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1150" y="723" font-size="12" text-anchor="middle" fill="#1F2328">ESP-NOW mesh</text>
+<rect x="1029.0" y="819.0" width="102.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1080" y="832" font-size="12" text-anchor="middle" fill="#1F2328">ESP-NOW mesh</text>
+<rect x="462.0" y="761.0" width="96.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="510" y="774" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port</text>
+<rect x="745.0" y="830.0" width="150.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="820" y="843" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port to Serial1</text>
+<rect x="631.0" y="993.0" width="138.1" height="18" rx="4" fill="#F6F8FA"/>
+<text x="700" y="1006" font-size="12" text-anchor="middle" fill="#1F2328">Bluetooth (USB dongle)</text>
+<rect x="908.7" y="993.0" width="102.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="960" y="1006" font-size="12" text-anchor="middle" fill="#1F2328">Packetized serial</text>
+<!-- boards -->
+<rect x="165" y="104" width="230" height="72" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="280" y="136.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Screen</text>
+<text x="280" y="154.5" font-size="12" text-anchor="middle" fill="#1F2328">any HDMI screen</text>
+<rect x="425" y="104" width="230" height="72" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="540" y="136.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Victron SmartShunt</text>
+<text x="540" y="154.5" font-size="12" text-anchor="middle" fill="#1F2328">battery monitor</text>
+<rect x="685" y="104" width="230" height="72" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="2"/>
+<text x="800" y="136.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Phone or computer</text>
+<text x="800" y="154.5" font-size="12" text-anchor="middle" fill="#1F2328">Comlink app, or a browser</text>
+<rect x="945" y="104" width="230" height="72" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="136.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">More Signal Boosters</text>
+<text x="1060" y="154.5" font-size="12" text-anchor="middle" fill="#1F2328">in the same droid</text>
+<rect x="1205" y="104" width="230" height="72" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="1320" y="136.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Internet</text>
+<text x="1320" y="154.5" font-size="12" text-anchor="middle" fill="#1F2328">for Tailscale and updates</text>
+<rect x="620" y="284" width="360" height="100" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="2"/>
+<text x="800" y="322.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Signal Booster</text>
+<text x="800" y="340.5" font-size="12" text-anchor="middle" fill="#1F2328">Raspberry Pi 3, Zero 2 W or 4</text>
+<text x="800" y="356.5" font-size="12" text-anchor="middle" fill="#1F2328">running DroidNet</text>
+<rect x="40" y="250" width="260" height="80" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="170" y="278.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Arduino or ESP32 boards</text>
+<text x="170" y="296.5" font-size="12" text-anchor="middle" fill="#1F2328">flashed and monitored</text>
+<text x="170" y="312.5" font-size="12" text-anchor="middle" fill="#1F2328">from the Booster</text>
+<rect x="40" y="370" width="260" height="80" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="170" y="398.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">CHiRP</text>
+<text x="170" y="416.5" font-size="12" text-anchor="middle" fill="#1F2328">joymonkey's audio trigger</text>
+<text x="170" y="432.5" font-size="12" text-anchor="middle" fill="#1F2328">(Pi Pico 2)</text>
+<rect x="330" y="484" width="260" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="460" y="517.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Pololu Maestro</text>
+<text x="460" y="535.5" font-size="12" text-anchor="middle" fill="#1F2328">Micro Maestro 6, or</text>
+<text x="460" y="551.5" font-size="12" text-anchor="middle" fill="#1F2328">Mini Maestro 12, 18 or 24</text>
+<rect x="1010" y="484" width="260" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="1140" y="517.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HCR Vocalizer</text>
+<text x="1140" y="535.5" font-size="12" text-anchor="middle" fill="#1F2328">Astromech Vocalizer V5</text>
+<text x="1140" y="551.5" font-size="12" text-anchor="middle" fill="#1F2328">on a Teensy 4.1</text>
+<rect x="620" y="694" width="360" height="100" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
+<text x="800" y="724.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
+<text x="800" y="742.5" font-size="12" text-anchor="middle" fill="#1F2328">one or more, plugged into the Booster</text>
+<text x="800" y="758.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware 7.0.1</text>
+<text x="800" y="774.5" font-size="12" text-anchor="middle" fill="#1F2328">serial ports S1–S5 and the ESP-NOW mesh</text>
+<rect x="1320" y="560" width="240" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="1440" y="588.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HoloFan</text>
+<text x="1440" y="606.5" font-size="12" text-anchor="middle" fill="#1F2328">Pixel Arc Atom PRO (F-S12)</text>
+<text x="1440" y="622.5" font-size="12" text-anchor="middle" fill="#1F2328">with DroidNet-HoloFan</text>
+<rect x="1320" y="652" width="240" height="74" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1440" y="685.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HoloLifter</text>
+<text x="1440" y="703.5" font-size="12" text-anchor="middle" fill="#1F2328">lifts the fan, switches its power</text>
+<rect x="1180" y="856" width="260" height="80" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1310" y="884.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">More WCBs</text>
+<text x="1310" y="902.5" font-size="12" text-anchor="middle" fill="#1F2328">elsewhere in the droid</text>
+<text x="1310" y="918.5" font-size="12" text-anchor="middle" fill="#1F2328">on the same mesh</text>
+<rect x="140" y="736" width="260" height="80" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="270" y="764.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Your own board</text>
+<text x="270" y="782.5" font-size="12" text-anchor="middle" fill="#1F2328">asks for ?VSTATS and gets</text>
+<text x="270" y="798.5" font-size="12" text-anchor="middle" fill="#1F2328">Victron battery stats</text>
+<rect x="700" y="884" width="240" height="80" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="820" y="912.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">SHADOW</text>
+<text x="820" y="930.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
+<text x="820" y="946.5" font-size="12" text-anchor="middle" fill="#1F2328">with DroidNet-SHADOW-C2B5</text>
+<rect x="590" y="1040" width="240" height="70" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="710" y="1071.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">PS3 Move Navigation</text>
+<text x="710" y="1089.5" font-size="12" text-anchor="middle" fill="#1F2328">controllers (foot, dome)</text>
+<rect x="870" y="1040" width="240" height="70" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="990" y="1071.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Sabertooth and SyRen</text>
+<text x="990" y="1089.5" font-size="12" text-anchor="middle" fill="#1F2328">motor drivers (feet, dome)</text>
+<!-- heading and key -->
+<text x="32" y="44" font-size="22" font-weight="bold" text-anchor="start" fill="#1F2328">Droid map</text>
+<text x="32" y="68" font-size="13" text-anchor="start" fill="#1F2328">You need the Signal Booster and one WCB. Every other box belongs to a feature you choose; dashed boxes are optional extras.</text>
+<rect x="32" y="876" width="520" height="190" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="48" y="900" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2328">Key</text>
+<rect x="48" y="916" width="30" height="16" rx="3" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+<text x="88" y="928.5" font-size="12" text-anchor="start" fill="#1F2328">Signal Booster (DroidNet)</text>
+<rect x="48" y="940" width="30" height="16" rx="3" fill="#FFF8C5" stroke="#9A6700" stroke-width="1.5"/>
+<text x="88" y="952.5" font-size="12" text-anchor="start" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<rect x="48" y="964" width="30" height="16" rx="3" fill="#EAEEF2" stroke="#57606A" stroke-width="1.5"/>
+<text x="88" y="976.5" font-size="12" text-anchor="start" fill="#1F2328">Stock or third-party firmware</text>
+<rect x="48" y="988" width="30" height="16" rx="3" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="88" y="1000.5" font-size="12" text-anchor="start" fill="#1F2328">DroidNet firmware</text>
+<rect x="48" y="1012" width="30" height="16" rx="3" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+<text x="88" y="1024.5" font-size="12" text-anchor="start" fill="#1F2328">Phones and computers</text>
+<rect x="48" y="1036" width="30" height="16" rx="3" fill="#FFFFFF" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="88" y="1048.5" font-size="12" text-anchor="start" fill="#1F2328">Dashed outline: optional extra</text>
+<path d="M 294 924 L 334 924" stroke="#1F2328" stroke-width="2.5" fill="none"/>
+<text x="344" y="928.5" font-size="12" text-anchor="start" fill="#1F2328">USB</text>
+<path d="M 294 948 L 334 948" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
+<text x="344" y="952.5" font-size="12" text-anchor="start" fill="#1F2328">WCB serial port / serial wire</text>
+<path d="M 294 972 L 334 972" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
+<text x="344" y="976.5" font-size="12" text-anchor="start" fill="#1F2328">ESP-NOW mesh</text>
+<path d="M 294 996 L 334 996" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" fill="none"/>
+<text x="344" y="1000.5" font-size="12" text-anchor="start" fill="#1F2328">WiFi</text>
+<path d="M 294 1020 L 334 1020" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="344" y="1024.5" font-size="12" text-anchor="start" fill="#1F2328">Bluetooth LE / Bluetooth</text>
+<path d="M 294 1044 L 334 1044" stroke="#57606A" stroke-width="2" fill="none"/>
+<text x="344" y="1048.5" font-size="12" text-anchor="start" fill="#1F2328">HDMI</text>
+</svg>
