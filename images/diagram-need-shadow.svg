@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" font-family="Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="1199" height="689" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<title>What you need for SHADOW</title>
+<desc>The Booster reaches SHADOW through a WCB, over a WCB serial port wired to SHADOW's Serial1. SHADOW's own USB port goes to the Booster only to install firmware. PS3 Move Navigation controllers connect to SHADOW by Bluetooth and the Sabertooth and SyRen by packetized serial.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6E7781"/></marker>
+</defs>
+<!-- links -->
+<path d="M 150 170 L 150 118 L 870 118 L 870 170" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 260 215 L 380 215" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 600 215 L 780 215" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<path d="M 900 270 L 900 315 L 690 315 L 690 360" fill="none" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<path d="M 1030 270 L 1030 360" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<!-- link labels -->
+<rect x="360.0" y="109.0" width="300.1" height="18" rx="4" fill="#F6F8FA"/>
+<text x="510" y="122" font-size="12" text-anchor="middle" fill="#1F2328">USB: install firmware only, never for the SHADOW tab</text>
+<rect x="301.7" y="206.0" width="36.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="320" y="219" font-size="12" text-anchor="middle" fill="#1F2328">USB</text>
+<rect x="619.7" y="206.0" width="140.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="690" y="219" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port (S1-S5)</text>
+<rect x="726.0" y="306.0" width="138.1" height="18" rx="4" fill="#F6F8FA"/>
+<text x="795" y="319" font-size="12" text-anchor="middle" fill="#1F2328">Bluetooth (USB dongle)</text>
+<rect x="979.3" y="306.0" width="101.4" height="18" rx="4" fill="#F6F8FA"/>
+<text x="1030" y="319" font-size="12" text-anchor="middle" fill="#1F2328">packetized serial</text>
+<!-- boards -->
+<rect x="40" y="170" width="220" height="90" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="2"/>
+<text x="150" y="203.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Signal Booster</text>
+<text x="150" y="221.5" font-size="12" text-anchor="middle" fill="#1F2328">Raspberry Pi 3, Zero 2 W or 4</text>
+<text x="150" y="237.5" font-size="12" text-anchor="middle" fill="#1F2328">SHADOW switched on in Config</text>
+<rect x="380" y="170" width="220" height="90" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
+<text x="490" y="203.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
+<text x="490" y="221.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<text x="490" y="237.5" font-size="12" text-anchor="middle" fill="#1F2328">6.2.1 or later</text>
+<rect x="780" y="170" width="380" height="100" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="970" y="208.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">SHADOW</text>
+<text x="970" y="226.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
+<text x="970" y="242.5" font-size="12" text-anchor="middle" fill="#1F2328">DroidNet-SHADOW-C2B5 firmware</text>
+<rect x="560" y="360" width="260" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="690" y="393.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">PS3 Move Navigation</text>
+<text x="690" y="411.5" font-size="12" text-anchor="middle" fill="#1F2328">foot controller, dome optional</text>
+<text x="690" y="427.5" font-size="12" text-anchor="middle" fill="#1F2328">USB Bluetooth dongle on the Mega</text>
+<rect x="900" y="360" width="260" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="1030" y="393.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Sabertooth and SyRen</text>
+<text x="1030" y="411.5" font-size="12" text-anchor="middle" fill="#1F2328">Sabertooth for the feet</text>
+<text x="1030" y="427.5" font-size="12" text-anchor="middle" fill="#1F2328">SyRen for the dome</text>
+<!-- heading and key -->
+<text x="32" y="44" font-size="22" font-weight="bold" text-anchor="start" fill="#1F2328">What you need for SHADOW</text>
+<text x="32" y="68" font-size="13" text-anchor="start" fill="#1F2328">A Signal Booster, a WCB wired to SHADOW's Serial1, and SHADOW running DroidNet-SHADOW-C2B5.</text>
+<rect x="32" y="470" width="520" height="190" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="48" y="494" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2328">Key</text>
+<rect x="48" y="510" width="30" height="16" rx="3" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+<text x="88" y="522.5" font-size="12" text-anchor="start" fill="#1F2328">Signal Booster (DroidNet)</text>
+<rect x="48" y="534" width="30" height="16" rx="3" fill="#FFF8C5" stroke="#9A6700" stroke-width="1.5"/>
+<text x="88" y="546.5" font-size="12" text-anchor="start" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<rect x="48" y="558" width="30" height="16" rx="3" fill="#EAEEF2" stroke="#57606A" stroke-width="1.5"/>
+<text x="88" y="570.5" font-size="12" text-anchor="start" fill="#1F2328">Stock or third-party firmware</text>
+<rect x="48" y="582" width="30" height="16" rx="3" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="88" y="594.5" font-size="12" text-anchor="start" fill="#1F2328">DroidNet firmware</text>
+<rect x="48" y="606" width="30" height="16" rx="3" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+<text x="88" y="618.5" font-size="12" text-anchor="start" fill="#1F2328">Phones and computers</text>
+<rect x="48" y="630" width="30" height="16" rx="3" fill="#FFFFFF" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="88" y="642.5" font-size="12" text-anchor="start" fill="#1F2328">Dashed outline: optional extra</text>
+<path d="M 294 518 L 334 518" stroke="#1F2328" stroke-width="2.5" fill="none"/>
+<text x="344" y="522.5" font-size="12" text-anchor="start" fill="#1F2328">USB</text>
+<path d="M 294 542 L 334 542" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
+<text x="344" y="546.5" font-size="12" text-anchor="start" fill="#1F2328">WCB serial port / serial wire</text>
+<path d="M 294 566 L 334 566" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
+<text x="344" y="570.5" font-size="12" text-anchor="start" fill="#1F2328">ESP-NOW mesh</text>
+<path d="M 294 590 L 334 590" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" fill="none"/>
+<text x="344" y="594.5" font-size="12" text-anchor="start" fill="#1F2328">WiFi</text>
+<path d="M 294 614 L 334 614" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="344" y="618.5" font-size="12" text-anchor="start" fill="#1F2328">Bluetooth LE / Bluetooth</text>
+<path d="M 294 638 L 334 638" stroke="#57606A" stroke-width="2" fill="none"/>
+<text x="344" y="642.5" font-size="12" text-anchor="start" fill="#1F2328">HDMI</text>
+</svg>
