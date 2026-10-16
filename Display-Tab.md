@@ -10,7 +10,7 @@ droid eyes, event signage, or visual effects.
 
 ## What you need
 
-- A Signal Booster (see [[What-You-Need]]). The Display tab appears on every supported Pi model: Pi 3, Pi Zero 2 W and Pi 4.
+- A Signal Booster (see [[What-You-Need]]). The Display tab appears on every supported Pi model (Pi 3, Pi Zero 2 W and Pi 4).
 - A screen with an HDMI input, connected by HDMI. A Pi Zero 2 W has a mini-HDMI port, so it needs a mini-HDMI cable or adapter.
 - Videos play without sound: the Booster sends the picture only.
 

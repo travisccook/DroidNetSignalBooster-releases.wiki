@@ -15,7 +15,7 @@
 <rect x="50" y="150" width="240" height="90" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="2"/>
 <text x="170" y="183.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Signal Booster</text>
 <text x="170" y="201.5" font-size="12" text-anchor="middle" fill="#1F2328">Raspberry Pi 3, Zero 2 W or 4</text>
-<text x="170" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">Display tab on every model</text>
+<text x="170" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">Display tab on every supported model</text>
 <rect x="920" y="150" width="240" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
 <text x="1040" y="183.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Screen</text>
 <text x="1040" y="201.5" font-size="12" text-anchor="middle" fill="#1F2328">any HDMI screen</text>
