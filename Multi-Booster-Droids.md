@@ -83,12 +83,12 @@ For the boards themselves, see [[WCB-Tab]]. If you are planning a droid, [[What-
 
 ## Example: C2-B5
 
-C2-B5 has three Boosters: c2-body, c2-superdome and c2-domeplate.
+C2-B5 is the owner's own droid, with three Boosters: c2-body, c2-superdome and c2-domeplate. It is one working example, not a layout you need to copy. Your droid can have fewer Boosters, more, or different boards.
 
 ![C2-B5's three Signal Boosters, their WCBs and the boards on them](images/diagram-multi-booster.png)
 
-- **c2-superdome** is the lead. It makes the droid's hotspot, and has a Maestro and WCB 2.
-- **c2-body** and **c2-domeplate** are Droid WiFi members. They join c2-superdome's hotspot. c2-body has a Maestro and WCB 1, which serves SHADOW on port S2, the HCR on port S3 and a CHiRP on port S4. c2-domeplate has a Maestro and WCB 3.
+- **c2-superdome** is the lead. It makes the droid's hotspot, and has a Maestro, a screen on HDMI and WCB 2. WCB 2 serves the dome boards: an R-Series logic engine, a PSI Pro and FlthyHPs. The R-Series logic engine runs DroidNet's own fork, which is still in development. [[What-You-Need]] lists the forks.
+- **c2-body** and **c2-domeplate** are Droid WiFi members. They join c2-superdome's hotspot. c2-body has a Maestro and WCB 1, which serves SHADOW on port S2, the HCR on port S3 and a CHiRP on port S4. It also reads a Victron SmartShunt over Bluetooth LE. c2-domeplate has a Maestro and WCB 3.
 - **The HoloFan and its HoloLifter** are wireless. They are on the ESP-NOW mesh as a whole, so any of the three WCBs can reach them. Neither is wired to a particular WCB.
 
 Whichever Booster you open, the [[Droid-Tab]] lists all three, and any of the three WCBs can describe the whole mesh.
@@ -98,5 +98,5 @@ Whichever Booster you open, the [[Droid-Tab]] lists all three, and any of the th
 - Booster: [[Droid-Tab]], [[Network-Modes]]
 - WCB: [[WCB-Tab]]
 - Pololu Maestro: [[Maestro-Tab]]
-- SHADOW, HCR, CHiRP, HoloFan, HoloLifter: see [[What-You-Need]]
+- SmartShunt, screen, SHADOW, HCR, CHiRP, dome boards, HoloFan, HoloLifter: see [[What-You-Need]]
 - WCB commands across the mesh: [[Automating-with-WCB-Commands]]
