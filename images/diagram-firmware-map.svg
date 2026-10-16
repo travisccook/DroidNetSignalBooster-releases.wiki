@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1022" viewBox="0 0 1200 1022" font-family="Helvetica, Arial, sans-serif">
-<rect x="0.5" y="0.5" width="1199" height="1021" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1314" viewBox="0 0 1200 1314" font-family="Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="1199" height="1313" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
 <title>Firmware map: which firmware each board runs</title>
 <desc>Each board on the left points to the firmware it runs, its repository and maintainer on the right; the arrow label says who installs it.</desc>
 <defs>
@@ -15,6 +15,9 @@
 <path d="M 340 547 L 617 547" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 340 629 L 617 629" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 340 711 L 617 711" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 340 839 L 617 839" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 340 921 L 617 921" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 340 1003 L 617 1003" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
 <!-- link labels -->
 <rect x="403.2" y="128.0" width="153.7" height="18" rx="4" fill="#F6F8FA"/>
 <text x="480" y="141" font-size="12" text-anchor="middle" fill="#1F2328">the Booster's WCB Wizard</text>
@@ -32,6 +35,12 @@
 <text x="480" y="633" font-size="12" text-anchor="middle" fill="#1F2328">comes installed</text>
 <rect x="437.3" y="702.0" width="85.4" height="18" rx="4" fill="#F6F8FA"/>
 <text x="480" y="715" font-size="12" text-anchor="middle" fill="#1F2328">the App Store</text>
+<rect x="464.3" y="830.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="480" y="843" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="464.3" y="912.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="480" y="925" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="464.3" y="994.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="480" y="1007" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
 <!-- boards -->
 <rect x="40" y="104" width="300" height="66" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
 <text x="190" y="133.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
@@ -89,35 +98,63 @@
 <text x="890" y="699.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Droidnet Comlink</text>
 <text x="890" y="717.5" font-size="12" text-anchor="middle" fill="#1F2328">App Store</text>
 <text x="890" y="733.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook</text>
+<rect x="40" y="806" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="190" y="835.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">RSeries Logic Engine</text>
+<text x="190" y="853.5" font-size="12" text-anchor="middle" fill="#1F2328">ESP32 or ESP32-S3</text>
+<rect x="620" y="806" width="540" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="890" y="827.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-RSeriesLogics</text>
+<text x="890" y="845.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-RSeriesLogics</text>
+<text x="890" y="861.5" font-size="12" text-anchor="middle" fill="#1F2328">Fork of reeltwo/WLogicEngine32 (Joymonkey, Rimim)</text>
+<rect x="1048" y="813" width="104" height="18" rx="9" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="1100" y="826" font-size="12" font-weight="bold" text-anchor="middle" fill="#1F2328">in development</text>
+<rect x="40" y="888" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="190" y="917.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">PSI Pro</text>
+<text x="190" y="935.5" font-size="12" text-anchor="middle" fill="#1F2328">Pro Micro (ATmega32U4)</text>
+<rect x="620" y="888" width="540" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="890" y="909.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-PSIPro</text>
+<text x="890" y="927.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-PSIPro</text>
+<text x="890" y="943.5" font-size="12" text-anchor="middle" fill="#1F2328">Fork of nhutchison/PSIPro (Neil Hutchison)</text>
+<rect x="1048" y="895" width="104" height="18" rx="9" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="1100" y="908" font-size="12" font-weight="bold" text-anchor="middle" fill="#1F2328">in development</text>
+<rect x="40" y="970" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="190" y="999.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">FlthyHPs holoprojectors</text>
+<text x="190" y="1017.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
+<rect x="620" y="970" width="540" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="890" y="991.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-FlthyHPs</text>
+<text x="890" y="1009.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-FlthyHPs</text>
+<text x="890" y="1025.5" font-size="12" text-anchor="middle" fill="#1F2328">Fork of ryan-sondgeroth/FlthyHPs (Ryan Sondgeroth)</text>
+<rect x="1048" y="977" width="104" height="18" rx="9" fill="#FFFFFF" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="1100" y="990" font-size="12" font-weight="bold" text-anchor="middle" fill="#1F2328">in development</text>
 <!-- heading and key -->
 <text x="32" y="44" font-size="22" font-weight="bold" text-anchor="start" fill="#1F2328">Firmware map</text>
 <text x="32" y="68" font-size="13" text-anchor="start" fill="#1F2328">Which firmware each board runs, where it comes from, and who puts it on.</text>
-<rect x="32" y="784" width="520" height="214" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
-<text x="48" y="808" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2328">Key</text>
-<rect x="48" y="824" width="30" height="16" rx="3" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
-<text x="88" y="836.5" font-size="12" text-anchor="start" fill="#1F2328">Signal Booster (DroidNet)</text>
-<rect x="48" y="848" width="30" height="16" rx="3" fill="#FFF8C5" stroke="#9A6700" stroke-width="1.5"/>
-<text x="88" y="860.5" font-size="12" text-anchor="start" fill="#1F2328">Greg Hulette's WCB firmware</text>
-<rect x="48" y="872" width="30" height="16" rx="3" fill="#EAEEF2" stroke="#57606A" stroke-width="1.5"/>
-<text x="88" y="884.5" font-size="12" text-anchor="start" fill="#1F2328">Stock or third-party firmware</text>
-<rect x="48" y="896" width="30" height="16" rx="3" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
-<text x="88" y="908.5" font-size="12" text-anchor="start" fill="#1F2328">DroidNet firmware</text>
-<rect x="48" y="920" width="30" height="16" rx="3" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
-<text x="88" y="932.5" font-size="12" text-anchor="start" fill="#1F2328">Phones and computers</text>
-<rect x="48" y="944" width="30" height="16" rx="3" fill="#FFFFFF" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="88" y="956.5" font-size="12" text-anchor="start" fill="#1F2328">Dashed outline: optional extra</text>
-<path d="M 294 832 L 334 832" stroke="#1F2328" stroke-width="2.5" fill="none"/>
-<text x="344" y="836.5" font-size="12" text-anchor="start" fill="#1F2328">USB</text>
-<path d="M 294 856 L 334 856" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
-<text x="344" y="860.5" font-size="12" text-anchor="start" fill="#1F2328">WCB serial port / serial wire</text>
-<path d="M 294 880 L 334 880" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
-<text x="344" y="884.5" font-size="12" text-anchor="start" fill="#1F2328">ESP-NOW mesh</text>
-<path d="M 294 904 L 334 904" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" fill="none"/>
-<text x="344" y="908.5" font-size="12" text-anchor="start" fill="#1F2328">WiFi</text>
-<path d="M 294 928 L 334 928" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-<text x="344" y="932.5" font-size="12" text-anchor="start" fill="#1F2328">Bluetooth LE / Bluetooth</text>
-<path d="M 294 952 L 334 952" stroke="#57606A" stroke-width="2" fill="none"/>
-<text x="344" y="956.5" font-size="12" text-anchor="start" fill="#1F2328">HDMI</text>
-<path d="M 294 976 L 331 976" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<text x="344" y="980.5" font-size="12" text-anchor="start" fill="#1F2328">Runs; the label says who installs it</text>
+<text x="40" y="784" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2328">DroidNet board forks, in development. The stock firmware on these boards works with a WCB too; these builds are optional.</text>
+<rect x="32" y="1076" width="520" height="214" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="48" y="1100" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2328">Key</text>
+<rect x="48" y="1116" width="30" height="16" rx="3" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+<text x="88" y="1128.5" font-size="12" text-anchor="start" fill="#1F2328">Signal Booster (DroidNet)</text>
+<rect x="48" y="1140" width="30" height="16" rx="3" fill="#FFF8C5" stroke="#9A6700" stroke-width="1.5"/>
+<text x="88" y="1152.5" font-size="12" text-anchor="start" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<rect x="48" y="1164" width="30" height="16" rx="3" fill="#EAEEF2" stroke="#57606A" stroke-width="1.5"/>
+<text x="88" y="1176.5" font-size="12" text-anchor="start" fill="#1F2328">Stock or third-party firmware</text>
+<rect x="48" y="1188" width="30" height="16" rx="3" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="88" y="1200.5" font-size="12" text-anchor="start" fill="#1F2328">DroidNet firmware</text>
+<rect x="48" y="1212" width="30" height="16" rx="3" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+<text x="88" y="1224.5" font-size="12" text-anchor="start" fill="#1F2328">Phones and computers</text>
+<rect x="48" y="1236" width="30" height="16" rx="3" fill="#FFFFFF" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="88" y="1248.5" font-size="12" text-anchor="start" fill="#1F2328">Dashed outline: optional extra</text>
+<path d="M 294 1124 L 334 1124" stroke="#1F2328" stroke-width="2.5" fill="none"/>
+<text x="344" y="1128.5" font-size="12" text-anchor="start" fill="#1F2328">USB</text>
+<path d="M 294 1148 L 334 1148" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
+<text x="344" y="1152.5" font-size="12" text-anchor="start" fill="#1F2328">WCB serial port / serial wire</text>
+<path d="M 294 1172 L 334 1172" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
+<text x="344" y="1176.5" font-size="12" text-anchor="start" fill="#1F2328">ESP-NOW mesh</text>
+<path d="M 294 1196 L 334 1196" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" fill="none"/>
+<text x="344" y="1200.5" font-size="12" text-anchor="start" fill="#1F2328">WiFi</text>
+<path d="M 294 1220 L 334 1220" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="344" y="1224.5" font-size="12" text-anchor="start" fill="#1F2328">Bluetooth LE / Bluetooth</text>
+<path d="M 294 1244 L 334 1244" stroke="#57606A" stroke-width="2" fill="none"/>
+<text x="344" y="1248.5" font-size="12" text-anchor="start" fill="#1F2328">HDMI</text>
+<path d="M 294 1268 L 331 1268" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="344" y="1272.5" font-size="12" text-anchor="start" fill="#1F2328">Runs; the label says who installs it</text>
 </svg>
