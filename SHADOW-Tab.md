@@ -11,7 +11,7 @@ The SHADOW tab changes what each controller button combo does on your droid, liv
 - **Prints and backs up the map.** Print a cheat sheet, export the map to a file and import it again.
 - **Shows controller batteries.** Each PS3 controller's level appears in the tab, in the Booster's header on every tab, and in Comlink View (see [[Comlink-Tab]]).
 
-The Booster talks to SHADOW **only through a WCB serial port**. It never opens SHADOW's own USB port, because opening that port resets SHADOW and drops the controllers.
+The Booster talks to SHADOW **only through a WCB serial port**. The SHADOW tab and the Booster's other features never open SHADOW's own USB port, because opening that port resets SHADOW and drops the controllers. The USB port is for one-off setup only (see **Set it up**).
 
 SHADOW is **off until you switch it on** in **Config → Features → Optional Features**: switch on **SHADOW Button Map**. The **SHADOW** tab then appears. See [[Config-Tab]].
 
@@ -34,9 +34,9 @@ The button map exists only in DroidNet-SHADOW-C2B5. Other SHADOW versions, inclu
 
 ## Set it up
 
-1. **Put the firmware on SHADOW.** Turn off the motor power and lift the drive wheels, because flashing resets the Mega. Plug SHADOW's USB (the Mega's USB-B port) into the Booster, open the **Firmware** tab (see [[Firmware-Tab]]), pick the Mega as the device, choose the downloaded `.hex`, set Board Type to **Arduino Mega** and click **Flash Firmware**. Don't use Auto-detect: it probes other serial ports on the Booster. SHADOW's saved button map and controller list survive. Unplug the USB cable afterwards: this is the only time SHADOW's USB port goes to the Booster.
+1. **Put the firmware on SHADOW.** Turn off the motor power and lift the drive wheels, because flashing resets the Mega. Plug SHADOW's USB (the Mega's USB-B port) into the Booster, open the **Firmware** tab (see [[Firmware-Tab]]), pick the Mega as the device, choose the downloaded `.hex`, set Board Type to **Arduino Mega** and click **Flash Firmware**. Don't use Auto-detect: it probes other serial ports on the Booster. SHADOW's saved button map and controller list survive. Unplug the USB cable afterwards.
 2. **Wire SHADOW to the WCB.** Connect SHADOW's Serial1 to a WCB serial port (S1 to S5) and leave that port at 9600 baud.
-3. **Pair and allow your controllers.** Pairing the Navigation controllers with the Bluetooth dongle, and allowing each one so SHADOW accepts it, are described in the [firmware's README](https://github.com/travisccook/DroidNet-SHADOW-C2B5). Allowing a controller uses a one-off serial connection to SHADOW's USB port from the Booster's **Serial** tab; connecting resets SHADOW, which is expected there (see [[Serial-Tab]]).
+3. **Pair and allow your controllers.** Pair each Navigation controller with the Bluetooth dongle by following [Pair each controller with the dongle](https://github.com/travisccook/DroidNet-SHADOW-C2B5#2-pair-each-controller-with-the-dongle) in the firmware's README. Then allow each controller so SHADOW accepts it, following [Allow your controllers](https://github.com/travisccook/DroidNet-SHADOW-C2B5#3-allow-your-controllers). This is a one-off that uses SHADOW's USB port again, so plug it into the Booster for this step and unplug it afterwards. Connecting resets SHADOW, which drops the controllers and stops the motors: turn off the motor power and keep the wheels off the ground, as in step 1. In short: in the Booster's **Serial** tab (see [[Serial-Tab]]) pick SHADOW's USB port, set 115200 baud and click **Connect**; press PS on the foot controller so SHADOW refuses it and shows its address; type the matching `@SM MAC F <address>` line; press PS again. Do the dome controller the same way with `D`, after the foot controller is connected. The SHADOW tab itself never opens this port.
 4. **Switch on SHADOW Button Map** in **Config → Features → Optional Features**.
 5. **Find SHADOW.** The first time, the tab asks where SHADOW is. Click **Find SHADOW**: the Booster asks the WCB which devices have announced themselves (SHADOW announces about every 30 seconds) and fills in the WCB and serial port. Click **Save**. If nothing is found, check that SHADOW is powered and running DroidNet-SHADOW-C2B5, then try again, or choose the WCB and port by hand in **Route…**.
 
@@ -59,7 +59,7 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 **Double taps and long presses.** Select a combo and the panel shows **Single tap**, **Double tap** and **Long press**; click the one to change.
 
 - Only the double tap's command runs on two quick taps.
-- A combo with a double tap waits 0.35 seconds after the first press before it runs its single tap, so that press is that much later. Combos without a double tap run at once.
+- A combo with a double tap waits 0.35 seconds after the first press before it runs its single tap, so that press is that much later. Combos with neither a double tap nor a long press run at once.
 - A combo with a long press runs its single tap when you let go, not when you press. The long press runs once you have held the combo for 0.6 seconds.
 - L3 (the stick click) has no double tap or long press.
 
