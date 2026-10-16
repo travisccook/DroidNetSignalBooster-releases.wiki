@@ -33,7 +33,7 @@ To make a clip from your own scene, logo or text, use the Create studio: see [[H
 
 ## Set it up
 
-Turn HoloFan on only on the Booster whose WCB reaches the fan over the mesh. On a C2-B5 style droid that is the dome Booster.
+Switch HoloFan on for one Booster only: any Booster whose WCB is on the fan's mesh. The C2-B5 example on [[Multi-Booster-Droids]] uses c2-superdome.
 
 1. Open **Config → Features → Optional Features** and switch on **HoloFan**.
 2. In the **HoloFan** setup card that appears below, pick the WCB that reaches the fan. When the Booster has only one WCB with an always-on listener, it is used without picking.
@@ -41,7 +41,7 @@ Turn HoloFan on only on the Booster whose WCB reaches the fan over the mesh. On 
 
 <!-- screenshot:holofan-setup-card - Config HoloFan setup card with the WCB picker, mesh name and node ID -->
 
-There is no Wi-Fi to set up: Sync puts the fan on the Booster's own network by itself (see [[Network-Modes]]).
+There is no WiFi to set up: Sync puts the fan on the Booster's own network by itself (see [[Network-Modes]]).
 
 ## Importing clips
 
@@ -64,7 +64,7 @@ Use **Import** or drop files on the tab.
 | Will upload | Switched On fan: the next Sync uploads it, with a time estimate |
 | Changed | On the card, but the Booster's copy is different: the next Sync updates it |
 | Will remove | On the card but switched off: the next Sync removes it |
-| Interrupted | An upload of it was cut short (the fan lost power or Wi-Fi): the next Sync redoes it |
+| Interrupted | An upload of it was cut short (the fan lost power or WiFi): the next Sync redoes it |
 | Too short | Under 2 seconds: Sync leaves it out. Make it again at 2 seconds or more |
 
 **Playing** marks the clip the fan is playing now, and **Studio** marks a clip made in the Create studio.
@@ -87,10 +87,10 @@ The **On fan** switch on each clip says what you want on the fan. **Sync** makes
 
 1. The **Sync** card shows what Sync would do and names the clips, for example "2 to upload, 1 to remove". Before the first Sync it says "Fan contents unknown": that first Sync only reads the fan's card.
 2. **Sync** shows the list and asks you to confirm. **During a Sync the fan leaves the mesh**: play commands from the WCB or SHADOW don't reach it until it is back. **Don't move the dome lift during Sync.**
-3. While it runs, the card shows each step, the upload's progress, its speed and the time left. When no bytes have reached the fan for 10 seconds it adds "Waiting for the fan: it may have lost power or Wi-Fi." **Cancel** stops after the current piece; clips already finished stay on the fan.
+3. While it runs, the card shows each step, the upload's progress, its speed and the time left. When no bytes have reached the fan for 10 seconds it adds **Waiting for the fan**, because the fan may have lost power or WiFi. **Cancel** stops after the current piece; clips already finished stay on the fan.
 4. At the end the card says "Done" with the counts, or what went wrong and what to do.
 
-Sync puts the fan on the network this Booster is on (its own hotspot in AP mode, or the Wi-Fi it joined) and writes that network into the fan's second Wi-Fi profile over the mesh when it changes. The fan's first profile (your home Wi-Fi) is never touched. The passphrase is sent to the fan over the WCB mesh.
+Sync puts the fan on the network this Booster is on (its own hotspot in AP mode, or the WiFi it joined) and writes that network into the fan's second WiFi profile over the mesh when it changes. The fan's first profile (your home WiFi) is never touched. The passphrase is sent to the fan over the WCB mesh.
 
 <!-- screenshot:holofan-sync-card - Sync card mid-run with progress, speed and Cancel -->
 
@@ -117,8 +117,8 @@ A clip that isn't on the fan has no play command yet: switch it On fan and Sync.
 | Fan not answering | If the fan is powered through the HoloLifter's fan relay, turn the relay on (`;wHoloLifter,#HLF1`), give the fan a few seconds, then Sync again |
 | The fan is busy; try again in a moment | The fan does one thing at a time. Wait a few seconds and try again |
 | This WCB hasn't met the fan yet | The WCB only reaches boards it has heard from. Power the fan within range of that WCB, wait a minute, then try again. If it stays, check the node ID in the HoloFan setup card |
-| The fan couldn't join … | The fan couldn't reach this Booster's Wi-Fi. Sync again and check the fan is in range |
-| The fan dropped out during the upload | It lost power or Wi-Fi. That clip shows **Interrupted**; the next Sync uploads it again |
+| The fan couldn't join … | The fan couldn't reach this Booster's WiFi. Sync again and check the fan is in range |
+| The fan dropped out during the upload | It lost power or WiFi. That clip shows **Interrupted**; the next Sync uploads it again |
 | The fan couldn't create the file | The card may be full, or a file cut short by a power loss may be stuck on it. Remove clips and Sync again, or use **Format the fan's card and upload everything again**: it erases every clip on the card, files only on the fan included, then uploads every clip switched On fan |
 | DroidNet restarted during the Sync | The Booster brings the fan back to the mesh by itself. Sync again |
 | Still on the fan's card: … | The fan couldn't remove a file (this can happen to the clip it is playing). Pause the fan, then Sync again |

@@ -12,12 +12,12 @@ One Booster is enough for most droids. A second or third helps when the droid is
 
 ## How Boosters find each other
 
-Boosters advertise themselves on the network with mDNS, the same system that makes `c2-body.local` work. Each Booster scans the network for other DroidNet Boosters and lists them on the [[Droid-Tab]]. They also appear in the device menu at the top of every page.
+Boosters advertise themselves on the network with mDNS, the same system that makes `droidnet.local` work. Each Booster scans the network for other DroidNet Boosters and lists them on the [[Droid-Tab]]. They also appear in the device menu at the top of every page.
 
 So that the scan works:
 
-- Every Booster must be on the same network, in client mode.
-- A Booster in AP mode (its own hotspot) is not found by the others.
+- Every Booster must be on the same network: your home WiFi, or the lead Booster's hotspot (see [The Droid WiFi role](#the-droid-wifi-role)).
+- A Booster that falls back to its own hotspot, with no other Booster joined to it, is not found by the others.
 - [[Network-Modes]] covers connecting several Boosters to one WiFi network.
 
 A Booster that was seen before but is not reachable now stays in the list as an offline row, with a Remove button.
@@ -89,7 +89,7 @@ C2-B5 is the owner's own droid, with three Boosters: c2-body, c2-superdome and c
 
 - **c2-superdome** is the lead. It makes the droid's hotspot, and has a Maestro, a screen on HDMI and WCB 2. WCB 2 serves the dome boards: an R-Series logic engine, a PSI Pro and FlthyHPs, running DroidNet-RSeriesLogics, DroidNet-PSIPro and DroidNet-FlthyHPs. [[What-You-Need]] lists the forks.
 - **c2-body** and **c2-domeplate** are Droid WiFi members. They join c2-superdome's hotspot. c2-body has a Maestro and WCB 1, which serves SHADOW on port S2, the HCR on port S3 and a CHiRP on port S4. It also reads a Victron SmartShunt over Bluetooth LE. c2-domeplate has a Maestro and WCB 3.
-- **The HoloFan and its HoloLifter** are wireless. They are on the ESP-NOW mesh as a whole, so any of the three WCBs can reach them. Neither is wired to a particular WCB.
+- **The HoloFan and its HoloLifter** are wireless. They are on the ESP-NOW mesh as a whole, so any of the three WCBs can reach them. Neither is wired to a particular WCB. HoloFan is switched on only on c2-superdome.
 
 Whichever Booster you open, the [[Droid-Tab]] lists all three, and any of the three WCBs can describe the whole mesh.
 
