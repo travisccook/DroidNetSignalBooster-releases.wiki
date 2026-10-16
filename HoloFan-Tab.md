@@ -8,7 +8,7 @@ The fan can't give clips back, so the library on the Booster is the master copy 
 
 The tab has three cards:
 
-- **Fan** says whether the fan answers (**Connected**, or what is wrong, such as **Not answering** or **Pick the WCB**), what it is playing and its settings. **Check fan** reads it again and **Pause** stops what plays.
+- **Fan** says whether the fan answers (**Connected**, or what is wrong, such as **Not answering** or **Pick the WCB**), what it is playing and its settings (model, volume, brightness, loop, angle). **Check fan** reads it again and **Pause** stops what plays.
 - **Sync** says what the next Sync would do and has the **Sync** button.
 - **Clips** holds the library, with a preview, a slot and an **On fan** switch for each clip.
 
@@ -90,15 +90,14 @@ The **On fan** switch on each clip says what you want on the fan. **Sync** makes
 3. While it runs, the card shows each step, the upload's progress, its speed and the time left. When no bytes have reached the fan for 10 seconds it adds "Waiting for the fan: it may have lost power or Wi-Fi." **Cancel** stops after the current piece; clips already finished stay on the fan.
 4. At the end the card says "Done" with the counts, or what went wrong and what to do.
 
-Sync puts the fan on the network this Booster is on (its own hotspot in AP mode, or the Wi-Fi it joined) and writes that network into the fan's second Wi-Fi profile over the mesh when it changes. The fan's first profile (your home Wi-Fi) is never touched. The passphrase crosses the WCB mesh, which isn't encrypted.
+Sync puts the fan on the network this Booster is on (its own hotspot in AP mode, or the Wi-Fi it joined) and writes that network into the fan's second Wi-Fi profile over the mesh when it changes. The fan's first profile (your home Wi-Fi) is never touched. The passphrase is sent to the fan over the WCB mesh.
 
 <!-- screenshot:holofan-sync-card - Sync card mid-run with progress, speed and Cancel -->
 
 ### Limits
 
-- The fan takes clips slowly, about 25 to 40 KB per second: a 10-second clip takes 6 to 10 minutes. Each clip shows its estimate, and Sync learns the real speed from each run.
+- The fan takes clips slowly: Sync assumes about 25 KB per second until it has measured a run (measured runs were 25 to 31 KB per second), so a 10-second clip, about 15 MB, takes roughly 8 to 10 minutes. Each clip shows its estimate, and Sync learns the real speed from each run.
 - Files changed on the fan by other means show only after the next Sync, which always reads the card first.
-- The fan's **angle** setting (in its phone app) turns every clip on the fan.
 - The Booster never changes the fan's volume or switches its power.
 
 ## WCB commands
