@@ -33,7 +33,7 @@ Rules for every command that starts with `@`:
 - **End the line with CR or LF.** Most serial tools add this on their own.
 - **One command per line.** To start a sequence and a video together, send them as two elements of one stored command, separated by the WCB's command delimiter, `^`, for example `@AWave^@DIntro,30`.
 - **Don't start with `?` or `;`, and don't contain `^`.** The WCB handles those itself instead of broadcasting them. A line starting with `{` is treated as telemetry and diverted.
-- **The same command twice within 0.3 seconds fires once.**
+- **The same command repeated within 0.3 seconds, with nothing else in between, fires once.**
 - **The Booster's own writes count when the echo is on.** Typing `@Astop` into the Serial tab or a Comlink button works because the WCB echoes it back.
 
 ## @A: play a Maestro sequence
@@ -173,7 +173,7 @@ The reply reaches the WCB's own S-ports as a line ending in CR, not LF, so a boa
 
 **What it does.** Lets a WCB run a subroutine on a Pololu Maestro, or move its servos, even though the Booster is using that Maestro. The Maestro is set to USB Dual Port mode. The WCB writes its commands to the Maestro's RX pin, the Maestro hands them to the Booster over USB, and the Booster re-sends each one to the Maestro. The newest command wins: a `;M` command stops a Booster-played sequence or a running script on that Maestro.
 
-**Syntax.** `;M<id><subroutine>` runs a subroutine, 0-based, matching the number shown in the Maestro tab's sequence library. `;M<id>,<subroutine>` also works. Servo commands take the form:
+**Syntax.** `;M<id><subroutine>` runs a subroutine, with the id and the subroutine number written together. `;M<id>,<subroutine>` is the same command with a comma between them. Subroutine numbers are 0-based: the number badge on each synced sequence in the Maestro tab's library shows it, and only sequences ticked to sync get one. Servo commands take the form:
 
 | Line                                                                   | Result                                        |
 | ---------------------------------------------------------------------- | --------------------------------------------- |
@@ -186,10 +186,11 @@ The reply reaches the WCB's own S-ports as a line ending in CR, not LF, so a boa
 
 Subroutine triggers work on WCB firmware 6.1 and later. The servo commands and the get-queries need 6.2.1 or later.
 
-**Example.** Run subroutine 1 on Maestro 1:
+**Example.** Run subroutine 1 on Maestro 1. The digits run together, so `;M11` is Maestro 1, subroutine 1, not Maestro 11. The comma form is the same command:
 
 ```text
 ;M11
+;M1,1
 ```
 
 **Baud rate.** The speed the Booster reads the Maestro's serial wire at must equal the baud of the WCB S-port wired to it, or every command is garbled and silently does nothing. The Booster's default is 57600. Register the wiring on the WCB with the same number:
