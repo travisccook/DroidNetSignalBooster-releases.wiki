@@ -51,7 +51,7 @@ The port list starts on **Choose the CHiRP's port** and never picks a port for y
 
 **Crop and fix sounds.** In SD mode each sound has a **Crop** button, and each folder has **Match loudness** and **Convert to WAV**. The crop editor can also fade, change volume and split a sound. A sound you send to the CHiRP while the card is in the droid waits in a **Waiting for the card** list; **Put them on the card** copies them across the next time you are in SD mode.
 
-**Load a song into Cantina Studio.** With the card open, **From HCR or CHiRP…** in [[Cantina-Studio]] can load one of its sounds as a song.
+**Load a song into Cantina Studio.** In [[Cantina-Studio]], **From HCR or CHiRP…** lists the CHiRP's sounds; if the card is closed, use **Open card** there. Pick a sound to load it as a song.
 
 ### Board settings
 

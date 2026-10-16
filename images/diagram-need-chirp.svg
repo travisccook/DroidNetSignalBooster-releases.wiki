@@ -29,7 +29,7 @@
 <rect x="500" y="340" width="240" height="90" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="620" y="373.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
 <text x="620" y="391.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware</text>
-<text x="620" y="407.5" font-size="12" text-anchor="middle" fill="#1F2328">only to play sounds from commands</text>
+<text x="620" y="407.5" font-size="12" text-anchor="middle" fill="#1F2328">for play commands</text>
 <!-- heading and key -->
 <text x="32" y="44" font-size="22" font-weight="bold" text-anchor="start" fill="#1F2328">What you need for CHiRP</text>
 <text x="32" y="68" font-size="13" text-anchor="start" fill="#1F2328">A Signal Booster and joymonkey's CHiRP audio trigger. A WCB is only needed to play sounds from commands.</text>
