@@ -1,6 +1,6 @@
 # HCR Tab
 
-The HCR tab looks after the SD card of a Human-Cyborg Relations (HCR) Astromech Vocalizer: it backs the card up, lets you add, rename, delete and play sounds, edits the HCR's two settings files, and keeps earlier versions of every file so you can put one back.
+The HCR tab looks after the SD card of a Human-Cyborg Relations (HCR) Astromech Vocalizer: it backs the card up, lets you add, rename, delete and play sounds, edits the HCR's two settings files, and keeps earlier versions of the files its backup policy covers so you can put one back.
 
 ## What it does
 
@@ -30,7 +30,7 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 
 - A Signal Booster (see [[What-You-Need]]).
 - An HCR Astromech Vocalizer V5 on a Teensy 4.1, with the Teensy's USB port plugged into the Booster. The HCR's firmware is Human-Cyborg Relations' own: [humancyborgrelations.com](https://humancyborgrelations.com/).
-- The vendor `.hex` for your droid's pitch, from Human-Cyborg Relations. The tab accepts only unmodified Astromech Vocalizer V5 images for a Teensy 4.1, in pitches −4 to 4.
+- The vendor `.hex` for your droid's pitch, from Human-Cyborg Relations. The tab accepts only the nine unmodified Astromech Vocalizer V5 release images DroidNet knows, for a Teensy 4.1, in pitches −4 to 4. A newer HCR release it doesn't know yet is refused.
 - For **flourishes** and **HCR volume** on Comlink: the HCR also on a WCB serial port. See [[WCB-Wizard]] and [[Automating-with-WCB-Commands]]. The tab itself works without it.
 
 ![What you need for the HCR Vocalizer: Booster, WCB and HCR](images/diagram-need-hcr.png)
@@ -47,7 +47,7 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 
 **3. Identify the HCR.** Press **Identify HCR**. DroidNet restarts the HCR to read its pitch from its start-up message, and the droid goes quiet for about 15 seconds. Nothing on the HCR or its card changes. The tab then shows, for example, "Astromech V5 · Pitch −2".
 
-**4. Upload your `.hex`.** Press **Upload the Pitch N image…** and choose the `.hex` you downloaded from Human-Cyborg Relations for that pitch. DroidNet checks it against the known HCR images and refuses anything else, including a modified file ("upload an unmodified vendor HCR Astromech Vocalizer V5 .hex file") or one for another board. Files over 32 MB are refused. The tab then lists the image under **HCR firmware image** as **Matches this droid**; **Delete** removes it.
+**4. Upload your `.hex`.** Press **Upload the Pitch N image…** and choose the `.hex` you downloaded from Human-Cyborg Relations for that pitch. DroidNet checks it against the nine V5 images it knows and refuses anything else, including a modified file ("upload an unmodified vendor HCR Astromech Vocalizer V5 .hex file"), a newer release it doesn't know, or one for another board. Files over 32 MB are refused. The tab then lists the image under **HCR firmware image** as **Matches this droid**; **Delete** removes it.
 
 > The Booster needs this image to put your HCR firmware back each time you switch back to HCR mode. Don't delete it.
 
@@ -59,11 +59,11 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 | ------------------------------------- | --------------------- | ---------------------------------------------------------------- |
 | **Back up WAV files**                 | **WAVs up to a size** | **All WAVs**, **WAVs up to a size** or **No WAVs**               |
 | **Largest WAV to back up (MB)**       | 100                   | Used by **WAVs up to a size**                                    |
-| **Keep this much Pi space free (MB)** | 1024                  | The floor. Below it WAVs are not backed up. It can't go below 50 |
+| **Keep this much Pi space free (MB)** | 1024                  | The floor, for every copy: below it files are not backed up, and a copy taken before a delete can't be kept (see **This can't be undone**). It can't go below 50 |
 
 `Config.txt` and `AstromechVocalizer.txt` are always backed up. A storage bar shows what the Pi uses, what the backups use and what is free. If the Pi has less than 50 MB free, File Access mode won't start: delete old backups first.
 
-**6. For flourishes and volume, put the HCR on a WCB serial port.** In the [[WCB-Wizard]], under **Audio**, tick **HCR Vocalizer** on the WCB the HCR is wired to, choose **Local**, then the **HCR Port**, the **Baud Rate** and the **Status Poll**. Prefer a hardware port (S1 or S2): the ports S3 to S5 are limited to 57,600 baud. The HCR side is its `Config.txt`: **Connection** (default `Serial1`) and **BaudRate** (default 9600). Both ends need the same baud rate. See [HCR settings files](#hcr-settings-files).
+**6. For flourishes and volume, put the HCR on a WCB serial port.** In the [[WCB-Wizard]], under **Audio**, tick **HCR Vocalizer** on the WCB the HCR is wired to, choose **Local**, then the **HCR Port**, the **Baud Rate** and the **Status Poll**. Prefer a hardware port (S1 or S2): the ports S3 to S5 are limited to 57,600 baud. For volume, the Booster also needs an always-on listener on that WCB's port: see [[Adding-DroidNet-to-Your-Droid]]. The HCR side is its `Config.txt`: **Connection** (default `Serial1`) and **BaudRate** (default 9600). Both ends need the same baud rate. See [HCR settings files](#hcr-settings-files).
 
 ## Everyday use
 
@@ -84,15 +84,15 @@ If something fails the tab shows **The HCR needs attention** (see [Troubleshooti
 
 ### The SD card list
 
-The **SD card** card lists the card's files: number, name, length, format, size and backup state. Filter by name, sort by any header, and **Show system files** reveals the clutter a computer leaves behind (names starting with a dot, and hidden or system entries).
+The **SD card** card lists the card's files: number, name, length, format, size and backup state. Filter by name, sort by #, Name, Length or Size, and **Show system files** reveals the clutter a computer leaves behind (names starting with a dot, and hidden or system entries).
 
-- **Play** plays a file in your browser: the live card in File Access mode, otherwise the Booster's backup copy.
+- **Play** plays a file in your browser from the Booster's backup copy when there is one, and from the live card only for a file with no copy. Outside File Access mode a file with no copy can't be played.
 - **Download** saves a copy.
 - **Rename** and **Delete** work in File Access mode. Names starting with `~DN` and the HCR's settings files can't be renamed or deleted. Delete first copies the file to the Booster, so you can put it back.
-- **Crop…** (in the ⋯ menu of a backed-up WAV) opens the crop editor on the backup copy: see the Media Editor.
+- **Crop** (its own button on each backed-up WAV's row on a computer, in the ⋯ menu on a phone) opens the crop editor on the backup copy: see [[Media-Editor]].
 - **Backup** says whether each file is **Saved**, or why not (**Too big**, **Never**, **WAVs off**, **No space**). Its menu lets you choose **As the policy says**, **Always** or **Never** for that file, and **Back up now** in File Access mode.
 
-The HCR plays a sound by the number its name starts with: the first four characters, such as `0042`. A badge on each file says whether it will play: **Plays**, **Silent: format**, **Silent: busy channel**, **Silent: header misparses**, **Truncated**, **Not indexed** or **Indexed, not a WAV**. A file with no leading number is **Not numbered**, and two files with one number show **Duplicate number**.
+The HCR plays a sound by the number its name starts with: the first four characters, such as `0042`. A file that plays shows no label. A label beside the name says what is wrong: **Won't play: format**, **Won't play: busy channel**, **Won't play: bad header**, **Cut short**, **Numbered, not a WAV**, **Not numbered** (the name doesn't start with a sound number) or **Duplicate number**.
 
 <!-- screenshot:hcr-sd-card - SD card list with a few sounds, play buttons, badges and backup states -->
 
@@ -104,7 +104,7 @@ The **Sounds** card holds sounds waiting for the card. Add them any time; writin
 2. DroidNet converts each to the one format the HCR plays: 16-bit, 44.1 kHz WAV, mono or stereo. A file longer than 60 minutes fails. Each row shows **Waiting to convert**, **Converting…** and then **Ready to write**, or **Failed** with the reason (**Retry** tries again).
 3. Each sound gets a **Card name** like `0017Theme.wav`: the next free number above the highest on the card, then the name from the file. You can type a different name; it must start with four digits, end in `.wav` and be a name the card can hold.
 4. Under **Conversion options**, tick **Even out loudness**, **Mix down to mono** or **Trim silence**.
-5. Press the **▶** button to preview, **Remove** to take it off the Booster (nothing on the card changes), and tick the sounds to write.
+5. Press the **▶** button to preview, **Remove** to take it off the Booster (nothing on the card changes), and untick any ready sound you don't want to write (ready sounds start ticked).
 6. Press **Write N sounds to the card**. A confirmation lists what changes and about how long it takes.
 
 **Renumber uploads automatically** controls numbers. Off: a file already numbered, like `0017Theme.wav`, keeps its number when it is free. On: every upload gets the next free number.
@@ -126,13 +126,13 @@ Replacing, deleting or renaming a numbered file can change which file a command 
 
 ### HCR settings files
 
-The **HCR settings files** card edits `Config.txt` and `AstromechVocalizer.txt`. In File Access mode it reads the card live; otherwise it shows the last backup's copy, read-only. Choose the file, then **Form** or **Raw text**.
+The **HCR settings files** card edits `Config.txt` and `AstromechVocalizer.txt`. In File Access mode it reads the card live; otherwise it shows the last backup's copy, read-only. Choose the file, then **Form** or **Raw text**. After an edit a **Save Config.txt** or **Save AstromechVocalizer.txt** button appears.
 
 - **Form**: grouped settings: **Volume and connection**, **Personality**, **Voice**, **Effects**, **Vocabulary** and **Memory**. Each setting has a short description and an **HCR docs** chip. **Reset all to Normal** resets the vocabulary.
-- **Raw text** shows the file with the HCR's own checks beside it. A line the form can't handle is fixed here.
+- **Raw text** shows the file's text, with DroidNet's checks listed below it. A line the form can't handle is fixed here.
 - A list shows **What the HCR changes at its next boot**.
 
-Press **Save** to write the file, or **Discard changes**. Saved changes take effect when you switch back to HCR mode. A save with warnings asks you to confirm, and one with errors is refused.
+Press the save button to write the file, or **Discard changes**. Saved changes take effect when you switch back to HCR mode. A save with warnings asks you to confirm, and one with errors is refused.
 
 Changing **Connection** asks first: a wrong value leaves the HCR on USB only and cuts the WCB link. The HCR accepts only `Serial1`, `Serial3`, `Serial4`, `Serial7`, `I2C`, `I2C1` and `I2C2` (not `Serial2`, whatever the HCR's own docs say).
 
@@ -140,12 +140,13 @@ Changing **Connection** asks first: a wrong value leaves the HCR on USB only and
 
 ### Earlier versions and backups
 
-DroidNet keeps a copy of every file it sees on the card, and of every sound it writes, so nothing you change is lost.
+DroidNet keeps a copy of each file its backup policy covers, and always copies a file before it changes or deletes it (unless you confirm **This can't be undone**). A file the policy skips (a WAV over the size limit, **No WAVs**, **Never**, or no space under the floor) has no copy and can't be put back.
 
 - Turn on **Show earlier versions** in the SD card toolbar. Each file lists its earlier versions, and a **Removed from the card** group lists files that are no longer there.
 - **Put back** restores a version in File Access mode. **Delete copy** frees its space.
-- The **Backup storage** card shows the copies' size and the Pi's free space. **Download .zip** saves every backup. **Delete all earlier versions…** keeps only each file's current version.
-- **Put everything back…** compares the card with the last known files and writes back what differs: files to add and files to replace. It never deletes, and only changes the settings files if you tick **Include Config.txt and AstromechVocalizer.txt**. Use it for a new or wiped card.
+- The **Backup storage** card shows the copies' size and the Pi's free space. **Download .zip** saves the current version of every backed-up file (not earlier versions, and not files no longer on the card).
+- **Warning: Delete all earlier versions…** deletes every earlier version **and the copies of files no longer on the card**; only the copies of the files now on the card stay. Put back anything you want from **Removed from the card** first.
+- **Put everything back…** (File Access mode only) compares the card with the last known files and writes back what differs: files to add and files to replace. It never deletes, and only changes the settings files if you tick **Include Config.txt and AstromechVocalizer.txt**. Use it for a new or wiped card.
 
 Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the confirmation shows the card's `Connection` line, because a different saved value applies when the HCR next boots.
 
@@ -153,11 +154,11 @@ Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the co
 
 ### Silent sounds
 
-The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds are marked silent, a **Silent sounds** card names them. **Fix silent files** converts each one and adds it to **Sounds** under the same name, set to replace the silent file when you write. The Media Editor's **Send to HCR** also adds sounds to this list, on whichever Booster the HCR is plugged into. Cantina Studio's **Load from HCR** reads the HCR's sounds: see [[Cantina-Studio]].
+The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds are marked silent, a **Silent sounds** card names them. **Fix silent files** converts each one and adds it to **Sounds** under the same name, set to replace the silent file when you write. The [[Media-Editor]]'s **Send to HCR** adds them to **Sounds**, on whichever Booster the HCR is plugged into. Cantina Studio's **Load song → From HCR or CHiRP…** reads the HCR's sounds: see [[Cantina-Studio]].
 
 ### HCR volume
 
-With the HCR on a WCB serial port, Comlink shows and sets its volume: see [[Comlink-Tab]]. The Booster reads the three levels (Vocalizer, WAV channel A and B) from the WCB every few seconds, only when the WCB's firmware reports them; otherwise Comlink can set the volume but not show it. The volume card says **HCR in File Access mode: volume changes wait until it finishes** during a session.
+Comlink's **HCR volume** card (in the Comlink View on the Booster and in the Comlink app) shows and sets the Vocalizer, WAV A and WAV B levels. It needs: (a) the HCR wired to this Booster's own WCB (**Local** in the [[WCB-Wizard]]); a WCB that only routes `;H` to another board gives **Control only: this Signal Booster cannot read the volume**; and (b) an always-on listener on that WCB's port ([[Adding-DroidNet-to-Your-Droid]]); without it the card says **Not available** and setting volume is refused. The Booster reads the levels every few seconds. During a session the card says **HCR in File Access mode: volume changes wait until it finishes**.
 
 ## WCB commands
 
@@ -176,8 +177,8 @@ Put a flourish token ahead of an HCR sound in a stored command so the dome and p
 | What you see                                                                  | What to do                                                                   |
 | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | **No HCR is connected over USB**                                              | Plug the HCR's Teensy into the Booster and wait a moment                     |
-| Switch is disabled; "Step 1" or "Step 2" shows                                | Identify the HCR, then upload the `.hex` for its pitch                       |
-| Upload refused: not a known HCR firmware image                                | Use the unmodified vendor Astromech Vocalizer V5 `.hex` for a Teensy 4.1     |
+| No Switch button; "Step 1" or "Step 2" shows | Identify the HCR, then upload the `.hex` for its pitch                       |
+| Upload refused: not a known HCR firmware image                                | Use the V5 release image DroidNet knows (one of the nine, Pitch −4 to 4), unmodified, for a Teensy 4.1 |
 | **The Pi has less than 50 MB free**                                           | Delete old backups (**Backup storage**), then switch again                   |
 | **File Access mode could not start: there is no SD card in the HCR**          | Put the card in the HCR and try again                                        |
 | **The file access firmware is not the version this DroidNet expects**         | Install the latest update from the [[Updating]] page                         |
@@ -209,3 +210,5 @@ If recovery keeps failing, **If recovery keeps failing: the Program button** giv
 - [[USB-Devices-Tab]]
 - [[Comlink-Tab]]
 - [[Cantina-Studio]]
+- [[Media-Editor]]
+- [[Adding-DroidNet-to-Your-Droid]]
