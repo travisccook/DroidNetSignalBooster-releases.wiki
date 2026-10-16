@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="1199" height="699" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+<title>What you need for the Maestro tab</title>
+<desc>The Booster controls a Maestro over USB, with the Maestro in USB Dual Port mode. Optionally a WCB serial port is wired to the Maestro's RX and TX so the WCB's ;M commands reach it too.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6E7781"/></marker>
+</defs>
+<!-- links -->
+<path d="M 290 195 L 920 195" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 170 240 L 170 385 L 500 385" fill="none" stroke="#1F2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M 740 385 L 1040 385 L 1040 240" fill="none" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<!-- link labels -->
+<rect x="498.0" y="186.0" width="214.1" height="18" rx="4" fill="#F6F8FA"/>
+<text x="605" y="199" font-size="12" text-anchor="middle" fill="#1F2328">USB, Maestro in USB Dual Port mode</text>
+<rect x="316.7" y="376.0" width="36.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="335" y="389" font-size="12" text-anchor="middle" fill="#1F2328">USB</text>
+<rect x="749.1" y="376.0" width="281.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="890" y="389" font-size="12" text-anchor="middle" fill="#1F2328">WCB serial port, wired to the Maestro's RX and TX</text>
+<!-- boards -->
+<rect x="50" y="150" width="240" height="90" rx="8" fill="#DDF4FF" stroke="#0969DA" stroke-width="2"/>
+<text x="170" y="183.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Signal Booster</text>
+<text x="170" y="201.5" font-size="12" text-anchor="middle" fill="#1F2328">Raspberry Pi 3, Zero 2 W or 4</text>
+<text x="170" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">Maestro tab switched on in Config</text>
+<rect x="920" y="150" width="240" height="90" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="1040" y="183.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Pololu Maestro</text>
+<text x="1040" y="201.5" font-size="12" text-anchor="middle" fill="#1F2328">Micro 6, or Mini 12, 18 or 24</text>
+<text x="1040" y="217.5" font-size="12" text-anchor="middle" fill="#1F2328">Pololu's own firmware; drives your servos</text>
+<rect x="500" y="340" width="240" height="90" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="620" y="373.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
+<text x="620" y="391.5" font-size="12" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<text x="620" y="407.5" font-size="12" text-anchor="middle" fill="#1F2328">for ;M commands</text>
+<!-- heading and key -->
+<text x="32" y="44" font-size="22" font-weight="bold" text-anchor="start" fill="#1F2328">What you need for the Maestro tab</text>
+<text x="32" y="68" font-size="13" text-anchor="start" fill="#1F2328">A Signal Booster and a Pololu Maestro. A WCB is only needed to start moves from commands.</text>
+<rect x="32" y="470" width="520" height="190" rx="6" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+<text x="48" y="494" font-size="13" font-weight="bold" text-anchor="start" fill="#1F2328">Key</text>
+<rect x="48" y="510" width="30" height="16" rx="3" fill="#DDF4FF" stroke="#0969DA" stroke-width="1.5"/>
+<text x="88" y="522.5" font-size="12" text-anchor="start" fill="#1F2328">Signal Booster (DroidNet)</text>
+<rect x="48" y="534" width="30" height="16" rx="3" fill="#FFF8C5" stroke="#9A6700" stroke-width="1.5"/>
+<text x="88" y="546.5" font-size="12" text-anchor="start" fill="#1F2328">Greg Hulette's WCB firmware</text>
+<rect x="48" y="558" width="30" height="16" rx="3" fill="#EAEEF2" stroke="#57606A" stroke-width="1.5"/>
+<text x="88" y="570.5" font-size="12" text-anchor="start" fill="#1F2328">Stock or third-party firmware</text>
+<rect x="48" y="582" width="30" height="16" rx="3" fill="#DAFBE1" stroke="#1A7F37" stroke-width="1.5"/>
+<text x="88" y="594.5" font-size="12" text-anchor="start" fill="#1F2328">DroidNet firmware</text>
+<rect x="48" y="606" width="30" height="16" rx="3" fill="#FBEFFF" stroke="#8250DF" stroke-width="1.5"/>
+<text x="88" y="618.5" font-size="12" text-anchor="start" fill="#1F2328">Phones and computers</text>
+<rect x="48" y="630" width="30" height="16" rx="3" fill="#FFFFFF" stroke="#57606A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="88" y="642.5" font-size="12" text-anchor="start" fill="#1F2328">Dashed outline: optional extra</text>
+<path d="M 294 518 L 334 518" stroke="#1F2328" stroke-width="2.5" fill="none"/>
+<text x="344" y="522.5" font-size="12" text-anchor="start" fill="#1F2328">USB</text>
+<path d="M 294 542 L 334 542" stroke="#9A6700" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
+<text x="344" y="546.5" font-size="12" text-anchor="start" fill="#1F2328">WCB serial port / serial wire</text>
+<path d="M 294 566 L 334 566" stroke="#BF3989" stroke-width="2" stroke-dasharray="2 4" fill="none"/>
+<text x="344" y="570.5" font-size="12" text-anchor="start" fill="#1F2328">ESP-NOW mesh</text>
+<path d="M 294 590 L 334 590" stroke="#0969DA" stroke-width="2" stroke-dasharray="10 4 2 4" fill="none"/>
+<text x="344" y="594.5" font-size="12" text-anchor="start" fill="#1F2328">WiFi</text>
+<path d="M 294 614 L 334 614" stroke="#8250DF" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<text x="344" y="618.5" font-size="12" text-anchor="start" fill="#1F2328">Bluetooth LE / Bluetooth</text>
+<path d="M 294 638 L 334 638" stroke="#57606A" stroke-width="2" fill="none"/>
+<text x="344" y="642.5" font-size="12" text-anchor="start" fill="#1F2328">HDMI</text>
+</svg>

@@ -9,6 +9,21 @@ monitoring Wireless Communication Board (WCB) devices.
 <!-- screenshot:wcb-overview - Connected WCB showing preset buttons, always-on status, live output with data, command input -->
 ![WCB tab with connected device, preset command buttons, and live output showing WCB data](images/wcb-overview.png)
 
+## What you need
+
+- A Signal Booster (see [[What-You-Need]]): a Raspberry Pi 3, 3B, 3B+, Pi Zero 2 W or Pi 4.
+- At least one WCB (Greg Hulette's Wireless Communication Board), hardware version 1.0, 2.1, 2.3, 2.4, 3.1 or 3.2, running Greg Hulette's WCB firmware 7.0.1. The [[WCB-Wizard]] installs that firmware.
+- A USB cable from the Booster to the WCB. Your droid's own boards connect to the WCB's serial ports (S1 to S5).
+- Optional: more WCBs on the same ESP-NOW mesh.
+
+![What you need for the WCB tab: Booster, WCB, your droid's serial boards and optional extra WCBs](images/diagram-need-wcb.png)
+
+- **Signal Booster:** see [[What-You-Need]].
+- **WCB** and **More WCBs:** this page and the [[WCB-Wizard]].
+- **Your droid's serial boards:** see [[What-You-Need]].
+
+**Already have WCBs?** Keep them. Plug one into the Booster with USB; the others stay on the mesh. See [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]].
+
 ## Overview
 
 The WCB tab lets you:

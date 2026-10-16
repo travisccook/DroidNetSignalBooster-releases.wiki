@@ -11,6 +11,20 @@ and no cloud service are required.
 <!-- screenshot:studio-overview - Cantina Studio editor with audio loaded, beats detected, and an animation generated -->
 ![Cantina Studio with an audio file loaded, beats detected, and an animation generated](images/studio-overview.png)
 
+## What you need
+
+- A Signal Booster (see [[What-You-Need]]).
+- A Pololu Maestro with your servos on it: Micro Maestro 6, or Mini Maestro 12, 18 or 24. Plug it into the Booster with USB, in USB Dual Port mode. See [[Maestro-Tab]].
+- A phone or computer with a browser on the Booster's network. Cantina Studio opens there, and the song plays in the browser.
+
+![What you need for Cantina Studio: Booster, Maestro and a phone or computer](images/diagram-need-cantina.png)
+
+- **Signal Booster:** see [[What-You-Need]].
+- **Pololu Maestro:** see [[Maestro-Tab]].
+- **Phone or computer:** opens Cantina Studio; this page.
+
+**Already have WCBs?** Cantina Studio doesn't use them. It talks to the Maestro over USB.
+
 ## Cantina Studio vs. the Maestro tab
 
 The Signal Booster has two places to build servo animations, and they are meant for

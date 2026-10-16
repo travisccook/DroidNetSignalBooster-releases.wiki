@@ -5,6 +5,21 @@ The Victron tab provides real-time battery monitoring for a Victron Smart Shunt 
 <!-- screenshot:victron-overview - Victron tab in the Connected state showing telemetry grid and status badge -->
 ![Victron tab showing real-time battery telemetry and connection status](images/victron-overview.png)
 
+## What you need
+
+- A Signal Booster (see [[What-You-Need]]). It reads the SmartShunt with the Pi's built-in Bluetooth, so no extra radio is needed.
+- A Victron SmartShunt, with Instant Readout via Bluetooth turned on.
+- Optional: your own board on a serial port of the Booster's own WCB, to ask for the stats with `?VSTATS`. See [[WCB-Tab]].
+
+![What you need for the Victron tab: Booster, SmartShunt and an optional WCB with your own board](images/diagram-need-victron.png)
+
+- **Signal Booster:** see [[What-You-Need]].
+- **Victron SmartShunt:** this page.
+- **WCB:** optional; see [[WCB-Tab]].
+- **Your own board:** optional; this page.
+
+**Already have WCBs?** The tab needs none. If you want a board of yours to get the stats, use a serial port on the WCB plugged into this Booster.
+
 ## Enabling Victron Monitoring
 
 The Victron tab is hidden until you turn it on:

@@ -7,6 +7,20 @@ The Comlink tab monitors incoming UDP remote commands and shows live statistics 
 <!-- screenshot:comlink-tab-overview - Comlink tab showing Connection Status, Statistics card, and Command History table with fabricated R2-style commands -->
 ![Comlink tab showing Connection Status card, Statistics card, and Command History table](images/comlink-tab-overview.png)
 
+## What you need
+
+- A Signal Booster (see [[What-You-Need]]).
+- A phone or computer on the Booster's WiFi network: an iPhone or iPad running the [Droidnet Comlink app](https://apps.apple.com/us/app/droidnet-comlink/id6748568266), or any phone or computer with a browser, using Comlink View.
+- A place for the commands to go: usually a WCB plugged into the Booster by USB. In **Config** you can send them to another USB serial device or a GPIO pin instead.
+
+![What you need for Comlink: a phone or computer, the Booster and a WCB](images/diagram-need-comlink.png)
+
+- **Phone or computer:** this page.
+- **Signal Booster:** see [[What-You-Need]].
+- **WCB:** see [[WCB-Tab]].
+
+**Already have WCBs?** Plug one into the Booster by USB and Comlink sends it the commands. It passes them on unchanged.
+
 ## Overview
 
 Comlink is a UDP-based remote command system. External applications discover your Signal Booster on the local network and send commands to it; the Signal Booster forwards those commands to a connected USB serial device (or a GPIO pin). Every command is logged so you can see exactly what your droid is receiving.

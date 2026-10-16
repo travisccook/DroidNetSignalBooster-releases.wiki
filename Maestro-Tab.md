@@ -7,6 +7,20 @@ The Maestro tab provides direct control for Pololu Maestro servo controllers, co
 <!-- screenshot:maestro-overview - Connected Mini Maestro showing the Servo Control table (CH0-CH5), position sliders, speed/accel, and the device info bar -->
 ![Maestro servo controller showing channels CH0-CH5 with position sliders and control buttons](images/maestro-overview.png)
 
+## What you need
+
+- A Signal Booster (see [[What-You-Need]]).
+- A Pololu Maestro: Micro Maestro 6, or Mini Maestro 12, 18 or 24, with its own Pololu firmware. Plug it into the Booster with USB and set it to USB Dual Port mode; the tab warns you if it is in another mode.
+- Optional: a WCB, if you want the WCB's `;M` commands to move the Maestro too. Wire one of the WCB's serial ports to the Maestro's RX and TX pins. See [[WCB-Tab]].
+
+![What you need for the Maestro tab: Booster, Maestro and an optional WCB](images/diagram-need-maestro.png)
+
+- **Signal Booster:** see [[What-You-Need]].
+- **Pololu Maestro:** this page.
+- **WCB:** optional; see [[WCB-Tab]].
+
+**Already have WCBs?** The Maestro tab needs only USB, so your WCBs need no change. Wire a serial port of one of them to the Maestro only if you want `;M` commands to reach it.
+
 ## Overview
 
 The Maestro tab is split into a few cards:
