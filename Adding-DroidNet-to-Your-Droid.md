@@ -28,25 +28,25 @@ A Booster can listen to up to 4 WCBs on a Pi Zero 2 W and up to 8 on a Pi 3 or P
 
 - **The WCB Comlink sends to.** Comlink's output goes to one USB device, usually the WCB plugged into the Booster, and a Comlink command reaches only that device. Pick the WCB you want your phone to command.
 - **The WCB a device must talk to directly.** The SHADOW button map and the Victron stats responder both read and answer on a WCB serial port of the WCB plugged into the Booster. A board that asks for Victron stats belongs on that WCB: the reply only reaches that WCB's own ports.
-- **Each WCB you want to watch or back up.** The WCB tab only shows WCBs that are plugged into this Booster.
+- **Each WCB you want to watch or back up.** The [[WCB tab|WCB-Tab]] only shows WCBs that are plugged into this Booster.
 
-You can plug in more than one WCB, and with several Boosters in one droid each can host its own WCB. Several Boosters in one droid are covered in Multi-Booster Droids.
+You can plug in more than one WCB, and with several Boosters in one droid each can host its own WCB. Several Boosters in one droid are covered in [[Multi-Booster Droids|Multi-Booster-Droids]].
 
 Keep each WCB in the same Pi USB port. The always-on setting is tied to the port, so if you move a cable, turn always-on on again for the new port.
 
 ## Telling the Booster which USB device is a WCB
 
-1. Open **Config** and go to **Features**. Switch on **WCB Management**: the **WCB Boards** card only shows while it is on. Under **WCB Boards**, tick each USB device that is a WCB. It then shows in the WCB tab and in the Maestro tab's serial-command targets. See [[Config-Tab]].
+1. Open **Config** and go to **Features**. Switch on **WCB Management**: the **WCB Boards** card only shows while it is on. Under **WCB Boards**, tick each USB device that is a WCB. It then shows in the WCB tab and in the [[Maestro tab|Maestro-Tab]]'s serial-command targets. See [[Config-Tab]].
 2. Switch on **Always-on** for each WCB and pick its baud rate. Changes save as you make them.
 3. Reboot the Booster. Listeners start at boot, and the card offers **Reboot now**.
 
-An always-on listener keeps the Booster's serial link to the WCB open in the background. Stream triggers, display triggers, flourishes, the Victron responder and the SHADOW button map need it. Once it runs, don't open that port yourself in the Serial tab: the listener and a direct connection would compete for the same data. Use the [[WCB-Tab]] instead.
+An always-on listener keeps the Booster's serial link to the WCB open in the background. Stream triggers, display triggers, flourishes, the Victron responder and the SHADOW button map need it. Once it runs, don't open that port yourself in the [[Serial tab|Serial-Tab]]: the listener and a direct connection would compete for the same data. Use the [[WCB-Tab]] instead.
 
-The WCB Wizard pauses a listener while it is connected to a board, so disconnect it when you are done.
+The [[WCB Wizard|WCB-Wizard]] pauses a listener while it is connected to a board, so disconnect it when you are done.
 
 ## What each feature asks of your WCBs
 
-Features that don't read lines from a WCB (Cantina Studio, Display, the Victron tab, HCR and CHiRP file work, and Comlink's phone side) need no setting on your WCBs. The features below read WCB lines, so they do.
+Features that don't read lines from a WCB ([[Cantina Studio|Cantina-Studio]], Display, the [[Victron tab|Victron-Tab]], HCR and CHiRP file work, and Comlink's phone side) need no setting on your WCBs. The features below read WCB lines, so they do.
 
 | Feature | What it needs | Minimum WCB firmware |
 | --- | --- | --- |
@@ -59,15 +59,15 @@ WCB 7.0.1, the version the [[WCB-Wizard]] installs, covers every row.
 
 ### The broadcast echo
 
-The WCB only passes lines to the Booster when something tells it to. The broadcast echo does that: it sends every broadcast the WCB handles to its USB port, including broadcasts that arrived over the mesh. Without it, a trigger sent from a controller button, another WCB's stored command, the Serial tab or Comlink never reaches the Booster. Turn it on with this command, sent to the WCB the Booster is plugged into:
+The WCB only passes lines to the Booster when something tells it to. The broadcast echo does that: it sends every broadcast the WCB handles to its USB port, including broadcasts that arrived over the mesh. Without it, a trigger sent from a controller button, another WCB's stored command, the [[Serial tab|Serial-Tab]] or Comlink never reaches the Booster. Turn it on with this command, sent to the WCB the Booster is plugged into:
 
 ```text
 ?BCAST,OUT,S0,ON
 ```
 
-The WCB saves the setting. `?BCAST,RESET` turns it back off. You can also turn it on without typing the command: in the Maestro tab, the Flourish triggers group has a **Turn on broadcast echo** button.
+The WCB saves the setting. `?BCAST,RESET` turns it back off. You can also turn it on without typing the command: in the [[Maestro tab|Maestro-Tab]], the Flourish triggers group has a **Turn on broadcast echo** button.
 
-The echo has a price: every broadcast on the mesh now reaches the Booster. If you cannot use it, a trigger sent as `;S0@A<name>` makes the WCB print the token to the Booster. Details on these tokens are on Automating with WCB Commands.
+The echo has a price: every broadcast on the mesh now reaches the Booster. If you cannot use it, a trigger sent as `;S0@A<name>` makes the WCB print the token to the Booster. Details on these tokens are on [[Automating with WCB Commands|Automating-with-WCB-Commands]].
 
 ### The WCB setup check
 
@@ -103,5 +103,5 @@ Before you move a board:
 - [[WCB-Wizard]]: firmware and board settings
 - [[Config-Tab]]: Features and WCB Boards
 - [[Maestro-Tab]], [[Display-Tab]], [[Victron-Tab]], [[Comlink-Tab]]
-- Automating with WCB Commands, for `@A`, `@D`, `@F`, `@LOCK`, `@UNLOCK`, `?VSTATS` and `;M`
-- Multi-Booster Droids, for several Boosters in one droid
+- [[Automating with WCB Commands|Automating-with-WCB-Commands]], for `@A`, `@D`, `@F`, `@LOCK`, `@UNLOCK`, `?VSTATS` and `;M`
+- [[Multi-Booster Droids|Multi-Booster-Droids]], for several Boosters in one droid

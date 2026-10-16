@@ -15,7 +15,7 @@ During a session:
 
 - **The droid is silent.** The HCR plays nothing until you switch back.
 - **VirtualHere stops.** The Booster stops VirtualHere for as long as a session lasts, so nobody can grab the Teensy over the network. It starts again afterwards only if it was running before. See [[USB-Devices-Tab]].
-- **WCB commands for the HCR are paused.** The Booster refuses commands to the HCR (for example from the WCB tab) and Comlink's HCR volume sliders lock.
+- **WCB commands for the HCR are paused.** The Booster refuses commands to the HCR (for example from the [[WCB tab|WCB-Tab]]) and Comlink's HCR volume sliders lock.
 - **The Booster won't install an update or reboot.** Do both after you switch back.
 
 A banner on every tab tells you a session is open, with an **Open HCR tab** button. While the HCR's firmware is being swapped it says **Do not power off the droid**.

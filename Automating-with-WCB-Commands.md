@@ -14,14 +14,14 @@ flowchart LR
 
 Every command below is read from the WCB plugged into the Booster, so every command needs the same setup. [[Adding-DroidNet-to-Your-Droid]] walks through it. In short:
 
-1. **An always-on listener on that WCB.** Open [[Config-Tab]], go to **Features**, and under **WCB Boards** tick the board as a WCB, switch on **Always-on** and pick its baud rate. Reboot the Booster so the listener starts. The row then reads **Running**. Without a listener the Booster never sees the line and nothing happens. Once it runs, don't open that port yourself in the Serial tab: the two would compete for the same data.
+1. **An always-on listener on that WCB.** Open [[Config-Tab]], go to **Features**, and under **WCB Boards** tick the board as a WCB, switch on **Always-on** and pick its baud rate. Reboot the Booster so the listener starts. The row then reads **Running**. Without a listener the Booster never sees the line and nothing happens. Once it runs, don't open that port yourself in the [[Serial tab|Serial-Tab]]: the two would compete for the same data.
 2. **The broadcast echo**, so a line sent from anywhere reaches the Booster. Send this once to the WCB the Booster is plugged into (the [[WCB-Tab]] can send it):
 
    ```text
    ?BCAST,OUT,S0,ON
    ```
 
-   The WCB saves it, and `?BCAST,RESET` turns it off. It makes the WCB print every broadcast it handles to its USB port, including broadcasts that arrived over the mesh. A trigger then fires from a stored command on any WCB, a controller button, the Serial tab or Comlink. The Maestro tab's Flourish triggers group also has a **Turn on broadcast echo** button, and the WCB setup check (the banner at the top of every tab) offers it when a trigger is in use and the echo is off.
+   The WCB saves it, and `?BCAST,RESET` turns it off. It makes the WCB print every broadcast it handles to its USB port, including broadcasts that arrived over the mesh. A trigger then fires from a stored command on any WCB, a controller button, the Serial tab or Comlink. The [[Maestro tab|Maestro-Tab]]'s Flourish triggers group also has a **Turn on broadcast echo** button, and the WCB setup check (the banner at the top of every tab) offers it when a trigger is in use and the echo is off.
 
 3. **The right WCB firmware.** The echo needs WCB firmware 6.2.1 or later. WCB 7.0.1, the version the [[WCB-Wizard]] installs, covers everything on this page.
 
@@ -98,11 +98,11 @@ The codes follow the HCR's stimulus: `H` happy, `S` sad, `M` angry and `C` scare
 @FM0^;H,STIM,M,MOD
 ```
 
-**Configure it.** In the [[Maestro-Tab]], tick **Flourish** on each panel channel in Servo Control and set **% max open**. The **Flourish triggers** group holds the switch, the prefix (default `@F`) and the stop word, and the **Flourish styles** card tunes each emotion. The prefix can't overlap the `@A` or `@D` prefix. HCR setup is covered on the HCR page.
+**Configure it.** In the [[Maestro-Tab]], tick **Flourish** on each panel channel in Servo Control and set **% max open**. The **Flourish triggers** group holds the switch, the prefix (default `@F`) and the stop word, and the **Flourish styles** card tunes each emotion. The prefix can't overlap the `@A` or `@D` prefix. HCR setup is covered on the [[HCR page|HCR-Tab]].
 
 ## @LOCK and @UNLOCK: keep a channel still
 
-**What it does.** A lockout keeps a Maestro channel still against everything the Booster sends: flourishes, library sequences, `@A` triggers, Cantina Studio shows, the Maestro tab, and servo commands that pass through the Booster. Use it for a door with a gadget deployed through it. Lockouts are saved per Maestro and survive a reboot.
+**What it does.** A lockout keeps a Maestro channel still against everything the Booster sends: flourishes, library sequences, `@A` triggers, [[Cantina Studio|Cantina-Studio]] shows, the Maestro tab, and servo commands that pass through the Booster. Use it for a door with a gadget deployed through it. Lockouts are saved per Maestro and survive a reboot.
 
 **Syntax.** The id is the Maestro's serial device number, the same id a `;M<id>` command uses (0 to 127). Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
 
@@ -165,7 +165,7 @@ With no Victron data the reply is `{"ok":false,"t":"vstats","err":"nodata"}`. Re
 ?BCAST,OUT,S<x>,ON
 ```
 
-The reply reaches the WCB's own S-ports as a line ending in CR, not LF, so a board should read until `\r`. A board on a different WCB can't hear the reply, so wire it to the WCB plugged into the Booster. As an alternative, change the request token to something that doesn't start with `?` or `;`, such as `@VSTATS`, and use the broadcast echo instead of the raw mapping. To test with no board, send `;S0?VSTATS` from the Serial tab: the WCB prints `?VSTATS` back at the Booster as a received line.
+The reply reaches the WCB's own S-ports as a line ending in CR, not LF, so a board should read until `\r`. A board on a different WCB can't hear the reply, so wire it to the WCB plugged into the Booster. As an alternative, change the request token to something that doesn't start with `?` or `;`, such as `@VSTATS`, and use the broadcast echo instead of the raw mapping. To test with no board, send `;S0?VSTATS` from the [[Serial tab|Serial-Tab]]: the WCB prints `?VSTATS` back at the Booster as a received line.
 
 **Configure it.** In the [[Victron-Tab]], the **Serial Telemetry Responder** card has the **Answer requests on the WCB serial bus** box and the **Request token** field. Click **Save**.
 

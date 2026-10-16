@@ -70,7 +70,7 @@ The card also shows the board's firmware version. Settings the tab doesn't show 
 
 ## WCB commands
 
-The CHiRP plays sounds from text commands sent into its serial input. The WCB tab's **Builder** has a CHiRP library, so you can pick a command and fill in its fields. Send the command out of the WCB serial port the CHiRP is wired to, written as `;S<port>` followed by the command (see [[Automating-with-WCB-Commands]] for the form). The WCB port's baud rate must match the CHiRP's **Baud rate** setting. The library is marked as community-contributed.
+The CHiRP plays sounds from text commands sent into its serial input. The [[WCB tab|WCB-Tab]]'s **Builder** has a CHiRP library, so you can pick a command and fill in its fields. Send the command out of the WCB serial port the CHiRP is wired to, written as `;S<port>` followed by the command (see [[Automating-with-WCB-Commands]] for the form). The WCB port's baud rate must match the CHiRP's **Baud rate** setting. The library is marked as community-contributed.
 
 | Command | What it does | Example |
 | --- | --- | --- |

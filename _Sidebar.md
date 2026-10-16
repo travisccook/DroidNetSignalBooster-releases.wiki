@@ -1,51 +1,54 @@
 **Start here**
 
+- [[Home]]
 - [[What You Need|What-You-Need]]
 - [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]]
+- [[Installation]]
+- [[Getting Started|Getting-Started]]
+
+**Your droid's hardware**
+
+- [[WCB Boards|WCB-Tab]]
+- [[WCB Wizard|WCB-Wizard]]
+- [[Maestro Servos|Maestro-Tab]]
+- [[Cantina Studio|Cantina-Studio]]
+  - [[Generating Animations|Cantina-Studio-Generating-Animations]]
+  - [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]]
+  - [[Sessions & Library|Cantina-Studio-Sessions-and-Library]]
+- [[HCR Vocalizer|HCR-Tab]]
+- [[CHiRP|CHiRP-Tab]]
+- [[HoloFan|HoloFan-Tab]]
+  - [[HoloFan Create|HoloFan-Create]]
+- [[Display|Display-Tab]]
+- [[Victron Battery Monitor|Victron-Tab]]
+- [[SHADOW Controller|SHADOW-Tab]]
 
 **Automation**
 
 - [[Automating with WCB Commands|Automating-with-WCB-Commands]]
 
-**Your droid's hardware**
+**Booster tools**
 
-- [[HoloFan|HoloFan-Tab]]
-  - [[HoloFan Create|HoloFan-Create]]
+- [[Dashboard|Dashboard-Tab]]
+- [[Droid|Droid-Tab]]
+- [[USB Devices|USB-Devices-Tab]]
+- [[Firmware|Firmware-Tab]]
+- [[Serial|Serial-Tab]]
+- [[Config|Config-Tab]]
+- [[Media Editor|Media-Editor]]
+- [[Web Interface|Web-Interface]]
 
-**Guides**
+**Remote control and networking**
 
-- [[Home]]
-- [[Getting Started|Getting-Started]]
-- [[Installation]]
+- [[Comlink|Comlink-Tab]]
 - [[Network Modes|Network-Modes]]
+- [[Multi-Booster Droids|Multi-Booster-Droids]]
 - [[Remote Access|Remote-Access]]
+
+**Help**
+
 - [[Updating]]
 - [[Troubleshooting]]
-
-**Web Interface**
-
-- [[Dashboard Tab|Dashboard-Tab]]
-- [[Droid Tab|Droid-Tab]]
-- [[USB Devices Tab|USB-Devices-Tab]]
-- [[Firmware Tab|Firmware-Tab]]
-- [[Serial Tab|Serial-Tab]]
-- [[Config Tab|Config-Tab]]
-- [[WCB Wizard|WCB-Wizard]]
-
-**Optional Features**
-
-- [[Victron Tab|Victron-Tab]]
-- [[WCB Tab|WCB-Tab]]
-- [[Comlink Tab|Comlink-Tab]]
-- [[Display Tab|Display-Tab]]
-- [[Maestro Tab|Maestro-Tab]]
-
-**Cantina Studio**
-
-- [[Overview|Cantina-Studio]]
-- [[Generating Animations|Cantina-Studio-Generating-Animations]]
-- [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]]
-- [[Sessions & Library|Cantina-Studio-Sessions-and-Library]]
 
 **Community**
 

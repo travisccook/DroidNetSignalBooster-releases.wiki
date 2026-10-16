@@ -8,7 +8,7 @@ It is still being built: a banner under its top bar says so, and some things may
 
 ## Opening the studio
 
-**Create** in the HoloFan tab opens the studio in the same browser tab, and **Back to Signal Booster** at its top left comes back (asking first when there are unsaved changes, or while a save runs: leaving stops it). It needs a laptop or desktop: on a phone the page says so.
+**Create** in the [[HoloFan tab|HoloFan-Tab]] opens the studio in the same browser tab, and **Back to Signal Booster** at its top left comes back (asking first when there are unsaved changes, or while a save runs: leaving stops it). It needs a laptop or desktop: on a phone the page says so.
 
 The studio starts with **Make a new clip**: **Scene**, **Image or logo** or **Text**. Under it are **Your projects**, newest first, each with **Open**, **Duplicate** and **Delete**; the project you have open says **Open now** instead. **Edit in studio** in a created clip's view opens its project directly.
 
