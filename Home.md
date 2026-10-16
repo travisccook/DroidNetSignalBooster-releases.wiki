@@ -5,8 +5,10 @@ The DroidNet Signal Booster is a Raspberry Pi that lives inside your astromech d
 > **Join the Community!** Connect with other builders on the [Bluegrass Droidworks Discord](https://discord.gg/SV9N6MX7xR) to share feedback, get help, collaborate on features, and help shape the future of DroidNet.
 >
 > **Note:** This wiki is maintained with the help of AI documentation agents. While we strive for accuracy, please verify critical information. Found an error? Let us know on [Discord](https://discord.gg/SV9N6MX7xR)!
+>
+> **Use at your own risk:** DroidNet and its firmware are works in progress, shared as is and without warranty of any kind, so please use them at your own risk.
 
-<!-- screenshot:home-hero-overview - Full app showing header device selector, nav tab bar with the 2.0 tab set, and Dashboard active -->
+<!-- screenshot:home-hero-overview - Full app showing header device selector, nav tab bar with the full current tab set, and Dashboard active -->
 ![DroidNet Signal Booster web interface showing the full tab row and header device selector](images/home-hero-overview.png)
 
 ---
