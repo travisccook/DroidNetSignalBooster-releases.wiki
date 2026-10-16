@@ -26,9 +26,9 @@ Nothing else on the WCB moves. Your other devices stay on their serial ports, S1
 
 A Booster can listen to up to 4 WCBs on a Pi Zero 2 W and up to 8 on a Pi 3 or Pi 4, one USB cable each. Most droids need only one. Pick the WCB by what the Booster should do for you:
 
-- **The WCB that reaches the rest of the droid.** Commands sent from the Booster, such as Comlink buttons or Maestro commands, go out through the WCB it is plugged into and cross the mesh from there. Comlink's output is usually this WCB.
+- **The WCB Comlink sends to.** Comlink's output goes to one USB device, usually the WCB plugged into the Booster, and a Comlink command reaches only that device. Pick the WCB you want your phone to command.
 - **The WCB a device must talk to directly.** The SHADOW button map and the Victron stats responder both read and answer on a WCB serial port of the WCB plugged into the Booster. A board that asks for Victron stats belongs on that WCB: the reply only reaches that WCB's own ports.
-- **Each WCB you want to watch or back up.** The WCB tab only shows WCBs that are plugged into this Booster. 
+- **Each WCB you want to watch or back up.** The WCB tab only shows WCBs that are plugged into this Booster.
 
 You can plug in more than one WCB, and with several Boosters in one droid each can host its own WCB. Several Boosters in one droid are covered in Multi-Booster Droids.
 
@@ -36,7 +36,7 @@ Keep each WCB in the same Pi USB port. The always-on setting is tied to the port
 
 ## Telling the Booster which USB device is a WCB
 
-1. Open **Config** and go to **Features**. Under **WCB Boards**, tick each USB device that is a WCB. It then shows in the WCB tab and in the Maestro tab's serial-command targets. See [[Config-Tab]].
+1. Open **Config** and go to **Features**. Switch on **WCB Management**: the **WCB Boards** card only shows while it is on. Under **WCB Boards**, tick each USB device that is a WCB. It then shows in the WCB tab and in the Maestro tab's serial-command targets. See [[Config-Tab]].
 2. Switch on **Always-on** for each WCB and pick its baud rate. Changes save as you make them.
 3. Reboot the Booster. Listeners start at boot, and the card offers **Reboot now**.
 
@@ -46,7 +46,7 @@ The WCB Wizard pauses a listener while it is connected to a board, so disconnect
 
 ## What each feature asks of your WCBs
 
-Features that only use the Booster's own ports (the Maestro tab, Cantina Studio, Display, Victron, HCR and CHiRP file work, Comlink) need nothing from your WCBs. The features below read WCB lines, so they do.
+Features that don't read lines from a WCB (Cantina Studio, Display, the Victron tab, HCR and CHiRP file work, and Comlink's phone side) need no setting on your WCBs. The features below read WCB lines, so they do.
 
 | Feature | What it needs | Minimum WCB firmware |
 | --- | --- | --- |
