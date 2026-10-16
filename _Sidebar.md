@@ -7,6 +7,11 @@
 
 - [[Automating with WCB Commands|Automating-with-WCB-Commands]]
 
+**Your droid's hardware**
+
+- [[HoloFan|HoloFan-Tab]]
+  - [[HoloFan Create|HoloFan-Create]]
+
 **Guides**
 
 - [[Home]]
