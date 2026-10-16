@@ -76,7 +76,7 @@
 <rect x="600" y="432" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
 <text x="880" y="453.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-RSeriesLogics</text>
 <text x="880" y="471.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-RSeriesLogics</text>
-<text x="880" y="487.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of reeltwo/WLogicEngine32 by Paul Murphy (joymonkey) and Rimim.</text>
+<text x="880" y="487.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of WLogicEngine32 by Paul Murphy and Mimir Reynisson (Rimim).</text>
 <rect x="40" y="514" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
 <text x="190" y="543.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">PSI Pro</text>
 <text x="190" y="561.5" font-size="12" text-anchor="middle" fill="#1F2328">Pro Micro (ATmega32U4)</text>
