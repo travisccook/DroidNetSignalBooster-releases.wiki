@@ -154,7 +154,7 @@ Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the co
 
 ### Silent sounds
 
-The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds are marked silent, a **Silent sounds** card names them. **Fix silent files** converts each one and adds it to **Sounds** under the same name, set to replace the silent file when you write. The [[Media-Editor]]'s **Send to HCR** adds them to **Sounds**, on whichever Booster the HCR is plugged into. Cantina Studio's **Load song → From HCR or CHiRP…** reads the HCR's sounds: see [[Cantina-Studio]].
+The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds are marked silent, a **Silent sounds** card names them. **Fix silent files** converts each one and adds it to **Sounds** under the same name, set to replace the silent file when you write. In the [[Media-Editor]], saving to **HCR Sounds** (**Add to HCR Sounds**) adds a sound to **Sounds**, on whichever Booster the HCR is plugged into. Cantina Studio's **Load song → From HCR or CHiRP…** reads the HCR's sounds: see [[Cantina-Studio]].
 
 ### HCR volume
 

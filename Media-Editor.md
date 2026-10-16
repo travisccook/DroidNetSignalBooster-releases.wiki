@@ -133,16 +133,16 @@ them again (**Ticked like last time**). Names are never remembered.
     `chat_04.wav`, and a sound that is not part of a variant set gets `-crop` added (`hello-crop.wav`). A Display copy
     gets a new name and no serial trigger.
 - **HCR Sounds.** Always saves an HCR WAV and adds it to the HCR tab's **Sounds** list. Write it to the card from the
-  [[HCR-Tab]] during a maintenance session, like any sound you add there. The HCR plays a sound by the four-digit
+  [[HCR-Tab]] in File Access mode, like any sound you add there. The HCR plays a sound by the four-digit
   number its name starts with, so you choose how to name it:
   - **New sound, next number** is the default. The number is fixed and shown; you edit only the description after it.
     (Opened from an HCR backup whose card file can be replaced, the editor starts on **Replace a card file** instead.)
   - **Replace a card file** picks a sound already on the card, sorted by number (`0015 · Jedi.wav`). The old file is
-    copied to the Pi first. The list is missing when there is no card list (no session and no backup).
+    copied to the Pi first. The list is missing when there is no card list: the HCR is not in File Access mode and has no backup.
   - **Custom name** takes a full name you type, like `0042Beep.wav`. It must start with four digits; `.wav` is added
     if you leave it off.
 
-  With split points only **New sound, next number** is offered. Send to HCR always goes to the Booster the HCR is
+  With split points only **New sound, next number** is offered. **HCR Sounds** always saves on the Booster the HCR is
   plugged into, even when you crop on another Booster in the droid. If no Booster has the HCR, or it is not answering,
   **HCR Sounds** is unavailable and the editor says why. See [[Multi-Booster-Droids]].
 - **The CHiRP card.** Takes a folder and a name. In SD Mode the file goes on the card straight away. Otherwise it
@@ -181,8 +181,8 @@ still done.
 
 The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds in the HCR tab's SD card table
 are marked silent, a **Silent sounds** card names them and offers **Fix silent files**. It converts each one and adds
-it to **Sounds** under the same name, set to replace the silent file on the card. Write them during a maintenance
-session.
+it to **Sounds** under the same name, set to replace the silent file on the card. Write them in File Access
+mode.
 
 ### Revert copies and storage
 
