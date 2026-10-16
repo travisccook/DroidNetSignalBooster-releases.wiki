@@ -184,7 +184,7 @@ The reply reaches the WCB's own S-ports as a line ending in CR, not LF, so a boa
 | `;M<id>,stopScript`                                                    | Stop the running script                       |
 | `;M<id>,getPosition,<ch>`, `;M<id>,getMovingState`, `;M<id>,getErrors` | Ask the Maestro, and the WCB keeps the answer |
 
-Subroutine triggers work on WCB firmware 6.1 and later. The servo commands and the get-queries need 6.2.1 or later.
+A subroutine trigger in the `;M<id><subroutine>` form works on WCB firmware 6.1 and later. The comma form, the servo commands and the get-queries need 6.2.0 or later: firmware 6.1 reads any comma form as subroutine 0.
 
 **Example.** Run subroutine 1 on Maestro 1. The digits run together, so `;M11` is Maestro 1, subroutine 1, not Maestro 11. The comma form is the same command:
 

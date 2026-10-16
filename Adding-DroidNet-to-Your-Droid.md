@@ -6,8 +6,8 @@ Your droid already runs. This page is for adding a Signal Booster to it: where t
 
 **What stays the same**
 
-- Your wiring. The Booster adds one USB cable to a WCB and asks nothing of the devices already on your serial ports.
-- The devices on your WCBs' serial ports, and the commands your WCBs already run.
+- Your wiring. The Booster adds one USB cable to a WCB.
+- The devices on your WCBs' serial ports, and the commands your WCBs already run. The Booster itself asks nothing of those devices. Two features need DroidNet firmware on their device: the SHADOW button map (DroidNet-SHADOW-C2B5 on SHADOW) and HoloFan (DroidNet-HoloFan on the fan). See [[What-You-Need]].
 - Your stored commands, as long as the board is not sent back to older firmware (see [Moving a board to WCB 7.0.1](#moving-a-board-to-wcb-701)).
 
 **What changes**
@@ -26,7 +26,7 @@ Nothing else on the WCB moves. Your other devices stay on their serial ports, S1
 
 A Booster can listen to up to 4 WCBs on a Pi Zero 2 W and up to 8 on a Pi 3 or Pi 4, one USB cable each. Most droids need only one. Pick the WCB by what the Booster should do for you:
 
-- **The WCB Comlink sends to.** Comlink's output goes to one USB device, usually the WCB plugged into the Booster, and a Comlink command reaches only that device. Pick the WCB you want your phone to command.
+- **The WCB Comlink sends to.** Comlink's output goes to one USB device, usually the WCB plugged into the Booster, or to a GPIO pin, and a Comlink command reaches only that one output. Pick the WCB you want your phone to command.
 - **The WCB a device must talk to directly.** The SHADOW button map and the Victron stats responder both read and answer on a WCB serial port of the WCB plugged into the Booster. A board that asks for Victron stats belongs on that WCB: the reply only reaches that WCB's own ports.
 - **Each WCB you want to watch or back up.** The [[WCB tab|WCB-Tab]] only shows WCBs that are plugged into this Booster.
 
@@ -46,14 +46,15 @@ The [[WCB Wizard|WCB-Wizard]] pauses a listener while it is connected to a board
 
 ## What each feature asks of your WCBs
 
-Features that don't read lines from a WCB ([[Cantina Studio|Cantina-Studio]], Display, the [[Victron tab|Victron-Tab]], HCR and CHiRP file work, and Comlink's phone side) need no setting on your WCBs. The features below read WCB lines, so they do.
+Features that don't read lines from a WCB ([[Cantina Studio|Cantina-Studio]], Display, the [[Victron tab|Victron-Tab]], HCR and CHiRP file work, and the Comlink app and Comlink View) need no setting on your WCBs. The features below read WCB lines, so they do.
 
 | Feature | What it needs | Minimum WCB firmware |
 | --- | --- | --- |
-| Stored commands, Maestro commands and HCR commands | A WCB running at least this firmware | 6.2.0 |
+| Stored commands and HCR commands | A WCB running at least this firmware | 6.2.0 |
+| Maestro commands (`;M`) | A WCB running at least this firmware | 6.1 for a subroutine trigger (`;M<id><subroutine>`); 6.2.0 for the comma form, servo commands and get-queries |
 | Sequence triggers (`@A`), Display triggers (`@D`) and flourishes (`@F`) | An always-on listener, and the broadcast echo on the WCB plugged into the Booster | 6.2.1 |
-| Victron stats for your own board (`?VSTATS`) | An always-on listener, and either the broadcast echo or the board's serial port mapped to USB | 6.2.1 for the echo |
-| SHADOW button map | An always-on listener on the WCB the SHADOW is wired to | 6.2.1 |
+| Victron stats for your own board (`?VSTATS`) | An always-on listener, and the board's serial port mapped raw to USB. The broadcast echo works instead only once you rename the request token to one that doesn't start with `?` or `;`, such as `@VSTATS` | 6.2.1 for the echo |
+| SHADOW button map | SHADOW running DroidNet-SHADOW-C2B5, wired to the WCB plugged into the Booster, with an always-on listener | 6.2.1 |
 
 WCB 7.0.1, the version the [[WCB-Wizard]] installs, covers every row.
 
