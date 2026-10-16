@@ -145,8 +145,8 @@ them again (**Ticked like last time**). Names are never remembered.
   plugged into, even when you crop on another Booster in the droid. If no Booster has the HCR, or it is not answering,
   **HCR Sounds** is unavailable and the editor says why. See [[Multi-Booster-Droids]].
 - **The CHiRP card.** Takes a folder and a name. In SD Mode the file goes on the card straight away. Otherwise it
-  waits on the Pi and the CHiRP tab lists it under **Waiting for the card**, with **Put them on the card** for the
-  next time you enter SD Mode. MP3, WAV, AAC and OGG stay as they are; anything else is sent as WAV.
+  waits on the Pi and the CHiRP tab lists it under **Waiting for the card**, and puts it on the card
+  the next time you enter SD Mode. MP3, WAV, AAC and OGG stay as they are; anything else is sent as WAV.
 - **A new Cantina session.** Starts a session on this Booster with the sound as its song. Open it in
   [[Cantina-Studio]] and press **Re-analyze** to find the beats.
 
