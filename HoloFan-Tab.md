@@ -49,7 +49,7 @@ Use **Import** or drop files on the tab.
 
 - **Videos** (`.mp4`, `.mov`, `.m4v`, `.webm`), for example the MP4s from the [Pixel Arc community archive](https://pixelarc.store/pages/community-archive/). The Booster turns each one into a clip for the fan: the card shows "Encoding…" with a percentage, then "Making preview…". A square video fills the fan; other shapes get black bars, and nothing is cut.
 - **`.bin` clips** made for the Atom PRO. The archive's own `.bin` files are built for a different fan (the PRO+) and play as snow on this one, so the Booster refuses them: import the archive's MP4 instead.
-- Files up to 100 MB, and clips from 2 to about 68 seconds. A clip under 2 seconds is refused: the fan may not list it, and then nothing more can be uploaded until its card is formatted.
+- Files up to 100 MB, and clips from 2 to about 68 seconds. A clip under 2 seconds is refused: the fan may not list a clip that short, and an unlisted file on the card can break every later upload until the card is formatted.
 - A file the Booster can't use is refused with the reason. Importing the same file twice is refused, naming the clip you already have.
 - Each clip gets the lowest free slot from `00` to `89`. Slots `90` to `99` belong to the fan.
 
@@ -98,7 +98,7 @@ Sync puts the fan on the network this Booster is on (its own hotspot in AP mode,
 
 - The fan takes clips slowly: Sync assumes about 25 KB per second until it has measured a run (measured runs were 25 to 31 KB per second), so a 10-second clip, about 15 MB, takes roughly 8 to 10 minutes. Each clip shows its estimate, and Sync learns the real speed from each run.
 - Files changed on the fan by other means show only after the next Sync, which always reads the card first.
-- The Booster never changes the fan's volume or switches its power.
+- Sync doesn't change the fan's volume or switch its power. The HoloLifter's relay command does that (see Troubleshooting).
 
 ## WCB commands
 
