@@ -55,10 +55,10 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 
 **5. Set the backup policy (optional).** Under **Setup → Storage and backups → Backup settings**:
 
-| Setting                               | Default               | What it does                                                     |
-| ------------------------------------- | --------------------- | ---------------------------------------------------------------- |
-| **Back up WAV files**                 | **WAVs up to a size** | **All WAVs**, **WAVs up to a size** or **No WAVs**               |
-| **Largest WAV to back up (MB)**       | 100                   | Used by **WAVs up to a size**                                    |
+| Setting                               | Default               | What it does                                                                                                                                                     |
+| ------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Back up WAV files**                 | **WAVs up to a size** | **All WAVs**, **WAVs up to a size** or **No WAVs**                                                                                                               |
+| **Largest WAV to back up (MB)**       | 100                   | Used by **WAVs up to a size**                                                                                                                                    |
 | **Keep this much Pi space free (MB)** | 1024                  | The floor, for every copy: below it files are not backed up, and a copy taken before a delete can't be kept (see **This can't be undone**). It can't go below 50 |
 
 `Config.txt` and `AstromechVocalizer.txt` are always backed up. A storage bar shows what the Pi uses, what the backups use and what is free. If the Pi has less than 50 MB free, File Access mode won't start: delete old backups first.
@@ -158,7 +158,7 @@ The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up 
 
 ### HCR volume
 
-Comlink's **HCR volume** card (in the Comlink View on the Booster and in the Comlink app) shows and sets the Vocalizer, WAV A and WAV B levels. It needs: (a) the HCR wired to this Booster's own WCB (**Local** in the [[WCB-Wizard]]); a WCB that only routes `;H` to another board gives **Control only: this Signal Booster cannot read the volume**; and (b) an always-on listener on that WCB's port ([[Adding-DroidNet-to-Your-Droid]]); without it the card says **Not available** and setting volume is refused. The Booster reads the levels every few seconds. During a session the card says **HCR in File Access mode: volume changes wait until it finishes**.
+Comlink's **HCR volume** card (in Comlink View) shows and sets the Vocalizer, WAV A and WAV B levels. It needs: (a) the HCR wired to this Booster's own WCB (**Local** in the [[WCB-Wizard]]); a WCB that only routes `;H` to another board gives **Control only: this Signal Booster cannot read the volume**; and (b) an always-on listener on that WCB's port ([[Adding-DroidNet-to-Your-Droid]]); without it the **HCR Volume** card doesn't appear in Comlink View, and setting the volume is refused. The Booster reads the levels every few seconds. During a session the card says **HCR in File Access mode: volume changes wait until it finishes**.
 
 ## WCB commands
 
@@ -174,20 +174,20 @@ Put a flourish token ahead of an HCR sound in a stored command so the dome and p
 
 ## Troubleshooting
 
-| What you see                                                                  | What to do                                                                   |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| **No HCR is connected over USB**                                              | Plug the HCR's Teensy into the Booster and wait a moment                     |
-| No Switch button; "Step 1" or "Step 2" shows | Identify the HCR, then upload the `.hex` for its pitch                       |
+| What you see                                                                  | What to do                                                                                             |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **No HCR is connected over USB**                                              | Plug the HCR's Teensy into the Booster and wait a moment                                               |
+| No Switch button; "Step 1" or "Step 2" shows                                  | Identify the HCR, then upload the `.hex` for its pitch                                                 |
 | Upload refused: not a known HCR firmware image                                | Use the V5 release image DroidNet knows (one of the nine, Pitch −4 to 4), unmodified, for a Teensy 4.1 |
-| **The Pi has less than 50 MB free**                                           | Delete old backups (**Backup storage**), then switch again                   |
-| **File Access mode could not start: there is no SD card in the HCR**          | Put the card in the HCR and try again                                        |
-| **The file access firmware is not the version this DroidNet expects**         | Install the latest update from the [[Updating]] page                         |
-| Banner: **Do not power off the droid**                                        | Wait. DroidNet is flashing or restarting the HCR, or writing to the card     |
-| **The HCR needs attention**                                                   | Read **What happened**, then use the buttons below                           |
-| A sound won't write: "Switch to File Access mode to write sounds to the card" | Press **Switch** first                                                       |
-| "Number … is already on the card"                                             | On that sound choose **Replace** or **Add as a duplicate**, then write again |
-| A WCB or Comlink command to the HCR is refused: "HCR maintenance is running"  | Switch back to HCR mode                                                      |
-| An update or reboot is refused                                                | Switch back to HCR mode first                                                |
+| **The Pi has less than 50 MB free**                                           | Delete old backups (**Backup storage**), then switch again                                             |
+| **File Access mode could not start: there is no SD card in the HCR**          | Put the card in the HCR and try again                                                                  |
+| **The file access firmware is not the version this DroidNet expects**         | Install the latest update from the [[Updating]] page                                                   |
+| Banner: **Do not power off the droid**                                        | Wait. DroidNet is flashing or restarting the HCR, or writing to the card                               |
+| **The HCR needs attention**                                                   | Read **What happened**, then use the buttons below                                                     |
+| A sound won't write: "Switch to File Access mode to write sounds to the card" | Press **Switch** first                                                                                 |
+| "Number … is already on the card"                                             | On that sound choose **Replace** or **Add as a duplicate**, then write again                           |
+| A WCB or Comlink command to the HCR is refused: "HCR maintenance is running"  | Switch back to HCR mode                                                                                |
+| An update or reboot is refused                                                | Switch back to HCR mode first                                                                          |
 
 **The HCR needs attention** appears when a session stops part way. Keep the droid powered and use the buttons offered:
 
