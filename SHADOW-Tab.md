@@ -91,7 +91,7 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 | **Not on WCB 1** on a combo | Create the stored command (the combo's inspector has a **Create** button), or pick another command. |
 | **Raw command** is greyed out | SHADOW runs firmware from before raw commands. Flash a current DroidNet-SHADOW-C2B5; your map survives. |
 | **N differ from saved copy** | Open **Review** and choose which map to keep. |
-| No double taps, long presses or battery icons | SHADOW runs older firmware. Flash a current DroidNet-SHADOW-C2B5 from the [[Firmware tab|Firmware-Tab]]; your custom combos survive. |
+| No double taps, long presses or battery icons | SHADOW runs older firmware. Flash a current DroidNet-SHADOW-C2B5 from the [Firmware tab](Firmware-Tab); your custom combos survive. |
 
 For general problems see [[Troubleshooting]].
 
