@@ -7,7 +7,7 @@ A droid can carry more than one Signal Booster. This page explains why you might
 One Booster is enough for most droids. A second or third helps when the droid is big:
 
 - **Distance.** A body and a dome are far apart. A Booster in each keeps USB cables short.
-- **Ports.** A Booster listens to a limited number of WCBs, and a Pi has a limited number of USB ports. Each extra Booster adds more of both.
+- **WCB capacity.** A Booster listens to up to 4 WCBs on a Pi Zero 2 W, and up to 8 on a Pi 3 or Pi 4. Each extra Booster adds more room.
 - **One place to look.** The [[Droid-Tab]] shows every Booster in the droid together, so you can check health, update software and flash firmware across all of them.
 
 ## How Boosters find each other
