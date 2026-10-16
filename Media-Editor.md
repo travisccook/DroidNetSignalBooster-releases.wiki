@@ -62,7 +62,7 @@ handle (hold Shift for bigger steps).
 
 ### Frame a video
 
-The droid's display is 5:4 (720×576). Normally the middle of the picture fills it. Turn on **Frame for the display**
+The droid's display is 5:4 (720×576 by default). Normally the middle of the picture fills it. Turn on **Frame for the display**
 and drag the box over the part you want to keep. **Center** puts it back in the middle. The **Zoom** slider (1.00× to
 4.00×) shrinks the box to show a smaller part of the picture. A small source looks softer at high zoom.
 
@@ -136,17 +136,18 @@ them again (**Ticked like last time**). Names are never remembered.
   [[HCR-Tab]] during a maintenance session, like any sound you add there. The HCR plays a sound by the four-digit
   number its name starts with, so you choose how to name it:
   - **New sound, next number** is the default. The number is fixed and shown; you edit only the description after it.
+    (Opened from an HCR backup whose card file can be replaced, the editor starts on **Replace a card file** instead.)
   - **Replace a card file** picks a sound already on the card, sorted by number (`0015 · Jedi.wav`). The old file is
     copied to the Pi first. The list is missing when there is no card list (no session and no backup).
-  - **New sound, custom name** takes a full name you type, like `0042Beep.wav`. It must start with four digits and
-    end in `.wav`.
+  - **Custom name** takes a full name you type, like `0042Beep.wav`. It must start with four digits; `.wav` is added
+    if you leave it off.
 
   With split points only **New sound, next number** is offered. Send to HCR always goes to the Booster the HCR is
   plugged into, even when you crop on another Booster in the droid. If no Booster has the HCR, or it is not answering,
   **HCR Sounds** is unavailable and the editor says why. See [[Multi-Booster-Droids]].
 - **The CHiRP card.** Takes a folder and a name. In SD Mode the file goes on the card straight away. Otherwise it
-  waits on the Pi and the CHiRP tab lists it under **Waiting for the card**, and puts it on the card
-  the next time you enter SD Mode. MP3, WAV, AAC and OGG stay as they are; anything else is sent as WAV.
+  is not written yet: it waits on the Pi and the CHiRP tab lists it under **Waiting for the card**. Enter SD Mode and
+  press **Put them on the card**. MP3, WAV, AAC, M4A and OGG stay as they are; anything else is sent as WAV.
 - **A new Cantina session.** Starts a session on this Booster with the sound as its song. Open it in
   [[Cantina-Studio]] and press **Re-analyze** to find the beats.
 
@@ -170,7 +171,8 @@ take.
 <!-- screenshot:media-editor-folder-job - The progress window for a CHiRP folder Match loudness job -->
 
 - **Match loudness** brings every sound to about the same loudness.
-- **Convert to WAV** converts the sounds that are not WAV already. WAV files are larger on the card.
+- **Convert to WAV** converts the sounds that are not WAV already. It only appears when the folder has a sound that is
+  not WAV. WAV files are larger on the card.
 
 A progress window shows how far along it is and lists any sound that could not be changed, and why. The others are
 still done.
