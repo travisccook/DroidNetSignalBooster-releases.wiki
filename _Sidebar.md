@@ -3,6 +3,10 @@
 - [[What You Need|What-You-Need]]
 - [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]]
 
+**Automation**
+
+- [[Automating with WCB Commands|Automating-with-WCB-Commands]]
+
 **Guides**
 
 - [[Home]]
