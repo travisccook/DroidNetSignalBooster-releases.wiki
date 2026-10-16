@@ -1,6 +1,7 @@
 **Start here**
 
 - [[What You Need|What-You-Need]]
+- [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]]
 
 **Guides**
 
