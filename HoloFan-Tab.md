@@ -33,6 +33,8 @@ To make a clip from your own scene, logo or text, use the Create studio: see [[H
 - **HoloFan:** this page.
 - **HoloLifter:** optional; see the [DroidNet-HoloLifter](https://github.com/travisccook/DroidNet-HoloLifter) page.
 
+**Already have WCBs?** Any WCB on the fan's ESP-NOW mesh can reach it, as long as it is plugged into this Booster with an always-on listener. You pick it in the HoloFan setup card.
+
 ## Set it up
 
 Switch HoloFan on for one Booster only: any Booster whose WCB is on the fan's mesh. The C2-B5 example on [[Multi-Booster-Droids]] uses c2-superdome.

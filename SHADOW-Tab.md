@@ -34,6 +34,8 @@ The button map exists only in DroidNet-SHADOW-C2B5. Other SHADOW versions, inclu
 - **SHADOW:** this page.
 - **PS3 Move Navigation controllers and Sabertooth/SyRen drivers:** part of your SHADOW build; see the [DroidNet-SHADOW-C2B5](https://github.com/travisccook/DroidNet-SHADOW-C2B5) page.
 
+**Already have WCBs?** Wire SHADOW to a serial port of the WCB plugged into this Booster. That WCB needs firmware 6.2.1 or later and an always-on listener; your other WCBs need no change.
+
 ## Set it up
 
 1. **Put the firmware on SHADOW.** Turn off the motor power and lift the drive wheels, because flashing resets the Mega. Plug SHADOW's USB (the Mega's USB-B port) into the Booster, open the **Firmware** tab (see [[Firmware-Tab]]), pick the Mega as the device, choose the downloaded `.hex`, set Board Type to **Arduino Mega** and click **Flash Firmware**. Don't use Auto-detect: it is slower and restarts the Mega while it checks. SHADOW's saved button map and controller list survive. Unplug the USB cable afterwards.

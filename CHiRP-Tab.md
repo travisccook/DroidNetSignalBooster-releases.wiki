@@ -33,6 +33,8 @@ The CHiRP tab is **off until you switch it on** in **Config → Features → Opt
 - **CHiRP:** this page.
 - **WCB:** optional; see [[WCB-Tab]].
 
+**Already have WCBs?** The CHiRP tab needs only USB, so your WCBs need no change. A WCB comes in only if you want commands to play CHiRP sounds: wire one of its serial ports to the CHiRP's serial input.
+
 ## Set it up
 
 1. Open **Config → Features → Optional Features** and switch on **CHiRP Audio Trigger**. The **CHiRP** tab appears.
