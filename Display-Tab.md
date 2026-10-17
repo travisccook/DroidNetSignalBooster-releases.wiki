@@ -8,7 +8,7 @@ serial trigger so a WCB can start it.
 
 <!-- screenshot:display-overview - Display tab showing Display Status card and Video Library -->
 
-![Display tab showing Display Status card, Video Library, and Image Library](images/display-overview.png)
+![Display tab showing Display Status card and Video Library](images/display-overview.png)
 
 ## What you need
 

@@ -91,7 +91,7 @@ Click a section's label on the waveform to open its editor.
 
 ### Per-group settings
 
-The Animation track has one row per panel group your droid's panels use (a group no panel uses is not listed, in the track or in the group editor), with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
+The Animation track has one row per panel group your droid's panels use (a group with no enabled panel is not listed, in the track or in the group editor), with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
 
 The group editor has **Pattern**, **Mood**, **Speed** and **Range**, plus:
 

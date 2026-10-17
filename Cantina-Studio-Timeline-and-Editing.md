@@ -23,7 +23,7 @@ The **Full Animation Overview** at the bottom of the page shows every enabled pa
 
 When a song is loaded, a row of zoom controls appears above the timeline:
 
-- **−**, **+** and **Fit** zoom out, zoom in and fit the whole song in view. The readout next to them (for example `0:00 - 0:30`) is the time window in view, and a badge names the section under the playhead.
+- **−**, **+** and **Fit** zoom out, zoom in and fit the whole song in view. The readout next to them (for example `0:00 - 0:30`) is the time window in view, and a badge names the section in the middle of the view.
 - The **minimap** shows the whole song with the sections as coloured bands. Click or drag it to jump.
 - **Follow** keeps the view scrolled to the playhead during playback.
 

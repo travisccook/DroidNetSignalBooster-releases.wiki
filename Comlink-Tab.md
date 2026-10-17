@@ -105,8 +105,9 @@ Your commands are buttons. Tap one to send it: it shows a sending state, then fl
 failure, with a message saying why. Category chips at the top filter the buttons (**All**, or any mix). Each button has
 a small pencil that opens its editor. Two icons in the title bar sort the buttons and open a **full-screen** grid.
 
-When an HCR is on the droid, an **HCR Volume** card appears with **Vocalizer**, **WAV A** and **WAV B** sliders
-(0 to 99).
+When this Booster's WCB handles the HCR, an **HCR Volume** card appears with **Vocalizer**, **WAV A** and **WAV B**
+sliders (0 to 99). The **HCR volume** section of [[HCR-Tab]] says what that needs and when the card can read the levels
+back.
 
 ### Commands
 

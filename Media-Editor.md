@@ -21,7 +21,7 @@ With it you can:
 | Where | The button |
 | --- | --- |
 | [[Display-Tab]] | **Crop** on every video in the library, next to **Play** and **Delete**. |
-| [[Cantina-Studio]] | **Crop** (with a scissors icon) in the song bar. It appears once the session is saved and its song is on the Booster. |
+| [[Cantina-Studio]] | **Crop** (with a scissors icon) in the song strip. It appears once the session is saved and its song is on the Booster. |
 | [[CHiRP-Tab]] | **Crop** on each sound on the card, shown while the card is in SD Mode. |
 | [[HCR-Tab]] | **Crop** on each backed-up WAV sound in the SD card table (on a phone it sits in the **⋯** menu), and on an earlier version when **Show earlier versions** is on. It opens the Pi's backup copy read-only. |
 
@@ -170,7 +170,7 @@ failed. **Cancel**, ✕ and Esc ask before throwing away changes. A crop keeps r
 **Crop** on the same file again to see its progress.
 
 After you crop a Cantina song, [[Cantina-Studio]] shows **The song was cropped** with a **Re-analyze** button. Nothing
-is shifted for you, and **Save to library** warns you first but never stops you.
+is shifted for you, and **Save to Library** warns you first but never stops you.
 
 ### Change a whole CHiRP folder
 
