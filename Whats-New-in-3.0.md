@@ -14,7 +14,7 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 
 ## Dashboard
 
-- A **This booster** card and a **Features** card sum up the Booster and what is switched on. See [[Dashboard|Dashboard-Tab]].
+- A **This booster** card and a **Features** card sum up the Booster and what is switched on. USB rows show a baud rate only when one is remembered, and the chart tooltips read **Last 15 min**. See [[Dashboard|Dashboard-Tab]].
 
 ## Droid
 
@@ -30,11 +30,12 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 ## Config
 
 - Config is split into four sections: Network, Remote Access, Features and System. See [[Config|Config-Tab]].
+- Tailscale: **Connect** after a **Disconnect** brings the Booster back without a new approval, and the card says plainly when Tailscale needs you to sign in again or did not reconnect. See [[Remote Access|Remote-Access]].
 - **Features → Optional Features** has switches for WCB Management, Comlink Remote Control, Maestro Servo Controller, Victron Smart Shunt, CHiRP Audio Trigger, HCR Vocalizer, SHADOW Button Map and HoloFan.
 - The **Device Name** card sets the name the Booster answers to, and the Booster now puts its name back by itself if the network software renames it. See [[Installation]].
 - The **Droid WiFi role** card lets one lead Booster save its hotspot on the other Boosters in the droid, and keeps them in sync. When its WiFi network disappears (for example the lead's hotspot is switched off), a Booster rejoins another saved network or starts its own hotspot instead of staying offline. See [[Multi-Booster Droids|Multi-Booster-Droids]] and [[Network Modes|Network-Modes]].
 - Remembered networks are an ordered list, the hotspot works with iPhones, and a banner tells you if the WiFi driver crashes. **Stay in AP mode permanently** and **Retry WiFi** replace the old banner buttons.
-- A **Storage** card shows space use, the revert copies the media editor keeps, and files waiting for a card.
+- A **Storage** card shows space use, the revert copies the media editor keeps, and files waiting for a card, with each folder's size matching its bar.
 - **System Update** has one **Check automatically** menu. See [[Updating]].
 
 ## WCB
@@ -55,6 +56,9 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 
 - The studio fits on one screen, with a session browser, playhead tools and a loading screen until the studio is ready. See [[Cantina Studio|Cantina-Studio]] and [[Sessions & Library|Cantina-Studio-Sessions-and-Library]].
 - **Load from HCR / CHiRP** brings a droid's sounds into the studio.
+- The section editor's Pattern, Mood, Speed and Range show what the section's groups play, or **Mixed** when they differ, and a change applies to every group that isn't locked. See [[Generating Animations|Cantina-Studio-Generating-Animations]].
+- In older saved sessions, a section whose groups all agree on a pattern or mood plays that pattern and mood after the next Generate.
+- **Ctrl/Cmd+Shift+Z** (Redo) and **Ctrl/Cmd+Shift+S** (Save as) work. See [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]].
 
 ## Display
 

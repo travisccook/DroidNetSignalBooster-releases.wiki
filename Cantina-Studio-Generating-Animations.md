@@ -78,12 +78,14 @@ Click a section's label on the waveform to open its editor.
 | Field                               | What it does                                                                                                                                                              |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Name, Beats                         | The section's name and the first and last beat it covers. The beat range of a single whole-song section is fixed.                                                         |
-| **🎲 Re-roll section**              | Picks a new pattern, mood and settings for this section only.                                                                                                             |
+| **🎲 Re-roll section** | Picks a new pattern, mood and settings for each group in this section that isn't locked. The groups can end up different, and the editor then shows **Mixed**. |
 | **🔓 Lock section** / **🔒 Locked** | Keeps the section's pattern, mood and settings when you re-roll.                                                                                                          |
 | **Delete section**                  | Removes the section by giving its beats to the section before it, or after it for the first section. A song needs at least one section, so the last one can't be deleted. |
-| **Pattern**, **Mood**               | Choose from the lists below.                                                                                                                                              |
-| **Speed**                           | Five steps from slowest to fastest, labelled against the pattern's own default (Default, Faster, Slower, Much slower, Very slow, Slowest).                                |
-| **Range**                           | How far the panels open, 20% to 100%.                                                                                                                                     |
+| **Pattern**, **Mood** | Choose from the lists below. They show what the section's groups play, or **Mixed** when the groups differ (with Mixed, no list item is selected). Choosing one applies it to every group that isn't locked, replacing any pattern or mood you gave a single group. Choosing a pattern also resets those groups' settings to the pattern's defaults. |
+| **Speed** | Five steps from slowest to fastest, labelled against the pattern's own default (Default, Faster, Slower, Much slower, Very slow, Slowest). It shows what the groups play, or **Mixed**, and a change applies to every group that isn't locked. |
+| **Range** | How far the panels open, 20% to 100%. It shows what the groups play, or **Mixed**, and a change applies to every group that isn't locked. |
+
+A group that is locked keeps its own pattern, mood, Speed and Range when you change the section. A section whose groups differ appears on the waveform and minimap as a grey striped block with a not-equal icon.
 
 <!-- screenshot:studio-section-editor - The section editor opened from a section label on the waveform, showing Name, Beats, Re-roll section, Lock section, Delete section, Pattern, Mood, Speed and Range -->
 
@@ -91,7 +93,7 @@ Click a section's label on the waveform to open its editor.
 
 ### Per-group settings
 
-The Animation track has one row per panel group your droid's panels use (a group with no enabled panel is not listed, in the track or in the group editor), with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
+The Animation track has one row per panel group your droid's panels use (a group with no enabled panel is not listed, in the track or in the group editor), with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it. A later change to the section's Pattern, Mood, Speed or Range in the section editor replaces the group's own choice unless the group is locked.
 
 The group editor has **Pattern**, **Mood**, **Speed** and **Range**, plus:
 
