@@ -5,6 +5,7 @@
 - [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]]
 - [[Installation]]
 - [[Getting Started|Getting-Started]]
+- [[What's New in 3.0|Whats-New-in-3.0]] <!-- wiki-lint: ok -->
 
 **Your droid's hardware**
 

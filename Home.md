@@ -25,5 +25,6 @@ The DroidNet Signal Booster is a Raspberry Pi that lives inside your astromech d
 
 - [[Installation]] - Put DroidNet on the Pi's SD card
 - [[Getting Started|Getting-Started]] - First boot and connecting to the web interface
+- [[Updating]] - Already running DroidNet? See [[What's New in 3.0|Whats-New-in-3.0]] and update in place <!-- wiki-lint: ok -->
 - [[Troubleshooting]] - Common issues and solutions
 - [Discord](https://discord.gg/SV9N6MX7xR) - Ask the community

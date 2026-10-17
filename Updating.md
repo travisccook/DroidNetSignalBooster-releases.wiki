@@ -6,43 +6,45 @@ device's internet connection.
 
 ## How Versions Work
 
-The version number follows `MAJOR.MINOR.PATCH` format and is displayed as, for example, `v2.0.x`
-in the System Update card.
+The version number follows `MAJOR.MINOR.PATCH` format and is shown, for example, as `v3.0.0` in the badge on the
+System Update card.
 
-- **MAJOR** version bumps (for example, 1.x → 2.0) represent significant new features or
-  architecture changes. These are delivered as full disk images that must be flashed to a new SD
-  card — or, if offered through the normal update flow, installed as a comprehensive update package.
-- **MINOR** and **PATCH** releases are delivered as standard update packages through the web
-  interface. No re-flashing required.
+- **MAJOR** releases, such as 3.0, bring significant new features. Fresh SD cards are flashed from the images on the
+  major release (see [[Installation]]), but a Booster that is already running DroidNet does not need a new image.
+- **MINOR** and **PATCH** releases are delivered as standard update packages through the web interface.
 
-### Upgrading from 1.x to 2.0
+### Updating from 2.x to 3.0
 
-**No re-flashing required.** If you are running a 1.x device, the 2.0 update arrives
-through the same in-place web interface flow as any other update. Your device must be in
-**Client Mode with internet access** (the update downloads from GitHub):
+**No re-flashing required.** If you are running a 2.x Booster, the 3.0 update arrives through the same in-place web
+interface flow as any other update. Your Booster must be in **Client Mode with internet access** (the update downloads
+from GitHub):
 
-1. Open the web interface at `http://droidnet.local` and go to **Config → System Update**.
+1. Open the web interface at `http://droidnet.local` (or your Booster's own name) and go to
+   **Config → System → System Update**.
 2. Click **Check for Updates**.
-3. When the 2.0 update is shown, click **Update Now** and confirm.
+3. When the 3.0 update is shown, click **Update Now** and confirm.
 
-The device downloads the full 2.0 package, applies it in place, and reboots. Your SD card
-does not need to be removed or re-flashed. After the reboot you will be running DroidNet 2.0.
+The Booster downloads the full package, applies it in place, and restarts. Your SD card does not need to be removed or
+re-flashed, and you will be running DroidNet 3.0 after the restart. See [[Whats New in 3.0|Whats-New-in-3.0]] for what
+changed.
 
-> **No internet on the device?** You can still update offline: download the
-> `droidnet-update-2.1.1.zip` package from the release and upload it via
-> **Config → System Update → Manual Update** (this works in AP mode too).
+> **No internet on the Booster?** You can still update offline: download the `droidnet-update-3.0.0.zip` package from
+> the release and upload it via **Config → System → System Update → Manual Update** (this works in AP mode too).
+
+A droid with several Boosters can update them all from one place: see [[Droid-Tab]].
 
 ## Automatic Update Checks
 
-By default, the device silently checks for updates **daily** in the background (requires Client
+By default, the Booster silently checks for updates **daily** in the background (requires Client
 Mode with internet access). When a new version is found:
 
-1. An amber **Update** badge appears in the page header. Clicking it jumps directly to the System
-   Update section.
+1. An amber badge with the new version number (for example, **Update v3.0.0**) appears in the page header. Clicking it
+   jumps directly to the System Update card.
 2. An **Update Available** banner appears inside the System Update card showing the new version
-   number, your current version, and an inline **What's new** changelog pulled from the published
-   release.
-3. Two buttons appear: **Update Now** and **Dismiss**.
+   number, your current version, the download size and release date when known, and an inline **What's new**
+   changelog pulled from the published release.
+3. Two buttons appear: **Update Now** and **Dismiss**. A link under the banner takes you to the Droid tab to update
+   every Booster in the droid.
 
 > **Note:** The device must be in Client Mode with an active internet connection for automatic or
 > manual checks to reach the update server. In AP Mode the check will report that the update server
@@ -51,11 +53,11 @@ Mode with internet access). When a new version is found:
 
 ## Checking for Updates Manually
 
-1. Open the **Config** tab.
-2. Scroll to **System Update**.
+1. Open the **Config** tab and choose **System** in the section bar.
+2. Find the **System Update** card.
 3. Click **Check for Updates**.
 
-The card shows your current version as a badge (for example, `v2.0.x`) next to the card title at
+The card shows your current version as a badge (for example, `v3.0.0`) next to the card title at
 all times.
 
 ## Installing an Update
@@ -85,7 +87,7 @@ Use this path when your device has no internet access:
 
 1. Download the update package (`.zip`) from the
    [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases).
-2. In **Config** → **System Update**, click the **Manual Update** disclosure to expand it.
+2. In **Config** → **System** → **System Update**, click the **Manual Update** disclosure to expand it.
 3. Click **Upload Package** and select the `.zip` file.
 4. Click **Upload Update**.
 5. Confirm the dialog — the device will restart after the update is applied.
@@ -103,14 +105,25 @@ the dismissed state.
 
 ## Update Settings
 
-Expand **Update Settings** inside the System Update card to configure automatic checking:
+Next to **Check for Updates** on the System Update card, the **Check automatically** menu sets how often the Booster
+checks by itself. It is saved as soon as you change it.
 
-| Setting | Options | Default |
-|---------|---------|---------|
-| Automatically check for updates | On / Off | On |
-| Check Interval | Every 6 hours / Every 12 hours / Daily / Weekly | Daily |
+| Option         | Meaning                                          |
+| -------------- | ------------------------------------------------ |
+| Never          | No automatic checks. Check by hand when you like |
+| Every 6 hours  | Check four times a day                           |
+| Every 12 hours | Check twice a day                                |
+| Daily          | The default                                      |
+| Weekly         | Check once a week                                |
 
-Click **Save Settings** after making changes.
+Checking needs an internet connection (Client mode). An update is only installed when you choose to install it.
+
+## After an Update: Reload the Page
+
+A browser tab can keep showing the old page after the Booster updates, for example a tab left open or restored by your
+browser. When a page is older than the Booster, a bar appears at the bottom of the page: **This page is out of date**,
+with a **Reload now** button. It never reloads by itself, because the page may hold unsaved work. Click **Reload now**
+when you are ready. After a successful update, the Update Output console also offers **Reload now**.
 
 ## Rollback on Failure
 
@@ -136,6 +149,8 @@ version is actually running. See [[Troubleshooting]] for further guidance.
 ## Related Pages
 
 - [[Config-Tab]] — full Config tab reference, including the System Update card location
+- [[Droid-Tab]] — update every Booster in a droid from one place
+- [[Whats-New-in-3.0]] — what changed in 3.0
 - [[Network-Modes]] — switching to Client Mode to reach the update server
 - [[Troubleshooting]] — update and connection troubleshooting
 - [[Installation]] — first-time SD card flashing

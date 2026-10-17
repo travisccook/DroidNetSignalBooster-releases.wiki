@@ -1,26 +1,25 @@
 # Installation
 
-> **Note:** Full images live on the current 2.x image release (**v2.1.1**). In-between
-> minor and patch updates are distributed as update packages that install over an existing
-> image — there is no new image to flash. Always download a fresh image from the
-> [**v2.1.1 release**](https://github.com/travisccook/DroidNetSignalBooster-releases/releases/tag/v2.1.1).
+> **Note:** Full images live on the **v3.0.0** release. Later minor and patch updates are distributed as update
+> packages that install over an existing image, so there is no new image to flash. A Booster that already runs
+> DroidNet does not need a new image at all: see [[Updating]].
 
-> **Pi Zero W is not supported.** DroidNet does not run on the original Pi Zero W — support
-> has been removed entirely. Use a **Pi Zero 2 W** instead (same form factor, fully
-> supported). See [[Getting-Started]] for supported hardware.
+> **Pi Zero W and Pi 5 are not supported.** DroidNet does not run on the original Pi Zero W or on the Pi 5. Use a
+> **Pi Zero 2 W**, Pi 3 or Pi 4. See [[What You Need|What-You-Need]] for supported hardware.
 
 ## Supported Models
 
-| Pi Model | Image filename |
-|----------|----------------|
-| Pi Zero 2 W | `droidnet-lite-zero2-w-v2.1.1.img.zip` |
-| Pi 3 | `droidnet-lite-pi3-v2.1.1.img.zip` |
-| Pi 4 | `droidnet-lite-pi4-v2.1.1.img.zip` |
+| Pi Model    | Image filename                         |
+| ----------- | -------------------------------------- |
+| Pi Zero 2 W | `droidnet-lite-zero2-w-v3.0.0.img.zip` |
+| Pi 3        | `droidnet-lite-pi3-v3.0.0.img.zip`     |
+| Pi 4        | `droidnet-lite-pi4-v3.0.0.img.zip`     |
 
 ## Step 1 — Download the Image
 
-1. Go to the [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases)
-   and open the **v2.0** release.
+1. Go to the
+   [**v3.0.0 release**](https://github.com/travisccook/DroidNetSignalBooster-releases/releases/tag/v3.0.0)
+   on the Releases page.
 2. Download the `.img.zip` file for your Pi model.
 
 ## Step 2 — Flash the Image
@@ -56,7 +55,7 @@ diskutil unmountDisk /dev/diskN   # macOS
 sudo umount /dev/sdX*             # Linux
 
 # Unzip the image, then flash it
-unzip -p droidnet-lite-zero2-w-v2.1.1.img.zip | sudo dd of=/dev/diskN bs=4M status=progress
+unzip -p droidnet-lite-zero2-w-v3.0.0.img.zip | sudo dd of=/dev/diskN bs=4M status=progress
 
 # Eject safely
 diskutil eject /dev/diskN   # macOS
@@ -73,7 +72,6 @@ Insert the SD card into your Pi and power it on.
 The first boot takes longer than normal because the device:
 
 - Expands the root filesystem to fill the SD card
-- Generates a unique device identifier
 - Checks for a hostname collision (see below)
 - Configures and starts all services
 
@@ -87,20 +85,34 @@ The first boot takes longer than normal because the device:
 3. Open **`http://192.168.4.1`** in a browser.
 4. You should see the DroidNet Signal Booster dashboard.
 
-<!-- screenshot:first-connect-dashboard - DroidNet dashboard as seen on first connection -->
+<!-- screenshot:dashboard-overview - DroidNet dashboard as seen on first connection -->
 ![DroidNet dashboard after first connection showing AP mode and system health](images/dashboard-overview.png)
 
-## Multiple Devices
+## Multiple Devices and Names
 
-If you are running more than one Signal Booster on the same network, the second device
-automatically detects the hostname collision and renames itself. For example, a second device
-named `droidnet` becomes `droidnet-02`, and the third becomes `droidnet-03`. This affects
-the mDNS address (e.g. `droidnet-02.local`) but not the AP SSID, which is always the
-MAC-derived `DroidNet-XXXX`.
+A new Booster is called `droidnet`, so it answers at `droidnet.local`. If you are running more than one Signal Booster
+on the same network, a Booster that finds `droidnet` already taken on its first boot picks the next free name:
+`droidnet-02`, then `droidnet-03`, and so on, and keeps that name on later boots. This changes the address
+(`droidnet-02.local`) but not the AP SSID, which is always the MAC-derived `DroidNet-XXXX`.
 
-> **Tip:** Give each device a unique name in **Config → Device Settings → Device Identity**
-> so the auto-assigned hostnames are predictable and meaningful. See [[Network-Modes]] for
-> more detail.
+To give a Booster a name of your own, open **Config → Network → Device Name**, type a name (up to 32 letters, numbers
+and hyphens), and click **Update Name**. A dialog tells you the new address and that the old one stops working, so
+bookmarks and the other Boosters in your droid may need updating. **Reset Default** goes back to the automatic name.
+Give each Booster a unique name so the addresses stay predictable. See [[Network-Modes]] and
+[[Multi-Booster Droids|Multi-Booster-Droids]] for more.
+
+### If a Booster answers as `droidnet-2.local`
+
+Sometimes the Booster's network software renames the Booster itself to `droidnet-2.local` just after it joins your
+WiFi, even though nothing else is using the name. DroidNet watches for this: when the name stays wrong, it sets it back
+automatically within a minute or so, and you do not have to do anything.
+
+If another device on the network really does answer to the same name, DroidNet leaves it alone. The Booster keeps
+answering at the `-2` name, and its card on the **Droid** tab shows a **Name in use** badge. Hover over the badge to
+see the other device's address. Rename one of the two devices in **Config → Network → Device Name** to clear it.
+
+On the Droid tab, a Booster that you saved earlier but that is now offline can show **Now answers as** and a name. That
+means its address now belongs to a device with another name. If you renamed the Booster, remove the old entry.
 
 ## SSH Access (Advanced)
 
@@ -123,8 +135,9 @@ common issues.
 - **Web page won't load** — Ensure you are connected to `DroidNet-XXXX` (not your home
   network), then try `http://192.168.4.1` (not HTTPS). Clear your browser cache or try an
   incognito window.
-- **Device becomes `droidnet-02.local`** — A second device on the same network claimed the
-  `droidnet` hostname first; see the Multiple Devices section above.
+- **Device answers as `droidnet-02.local` or `droidnet-2.local`** — Either a second device on the same network
+  claimed the `droidnet` name first, or the Booster renamed itself briefly. See
+  [Multiple Devices and Names](#multiple-devices-and-names) above.
 
 See [[Troubleshooting]] for more help.
 
@@ -132,8 +145,9 @@ See [[Troubleshooting]] for more help.
 
 ## Related Pages
 
-- [[Getting-Started]] — Hardware selection and first-time onboarding
+- [[Getting-Started]] — First boot and connecting to the web interface
 - [[Network-Modes]] — AP mode, Client mode, and Tailscale remote access
 - [[Config-Tab]] — Change the AP name and password, rename the device
+- [[Droid-Tab]] — See every Booster on the network, and the Name in use badge
 - [[Updating]] — Installing updates after the initial flash
 - [[Troubleshooting]] — Common problems and solutions
