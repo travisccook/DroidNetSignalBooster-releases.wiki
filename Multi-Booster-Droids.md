@@ -20,7 +20,7 @@ So that the scan works:
 - A Booster that falls back to its own hotspot, with no other Booster joined to it, is not found by the others.
 - [[Network-Modes]] covers connecting several Boosters to one WiFi network.
 
-A Booster that was seen before but is not reachable now stays in the list as an offline row, with a Remove button.
+A Booster that was seen before but is not reachable now stays in the list as an offline row, with a trash button (**Remove from list**).
 
 ### Names
 

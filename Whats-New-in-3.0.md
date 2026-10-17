@@ -21,18 +21,18 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 - The Droid tab gains a **WDP: the droid's boards** card with one card per WCB: its Booster, its firmware, whether it is live and what each serial port has, followed by the other devices on the mesh. See [[Droid|Droid-Tab]].
 - Boosters show their own names, and a **Name in use** badge appears when another device answers to a Booster's name. See [[Installation]].
 - Actions that change other Boosters ask for confirmation first, and **Stop tracking** hides update progress without stopping an update that already started.
-- The Droid tab checks for updates itself and updates every Booster in the droid. See [[Multi-Booster Droids|Multi-Booster-Droids]].
+- The Droid tab checks for updates itself and updates every Booster in the droid. See [[Droid|Droid-Tab]].
 
 ## Firmware
 
-- Flashing is safer: Auto-detect talks only to the board you selected, a Leonardo or Micro needs its board type chosen, and the HCR's USB port is refused with a message. See [[Firmware|Firmware-Tab]].
+- Flashing is safer: Auto-detect talks only to the board you selected, and the HCR's USB port is refused with a message. See [[Firmware|Firmware-Tab]].
 
 ## Config
 
 - Config is split into four sections: Network, Remote Access, Features and System. See [[Config|Config-Tab]].
 - **Features → Optional Features** has switches for WCB Management, Comlink Remote Control, Maestro Servo Controller, Victron Smart Shunt, CHiRP Audio Trigger, HCR Vocalizer, SHADOW Button Map and HoloFan.
 - The **Device Name** card sets the name the Booster answers to, and the Booster now puts its name back by itself if the network software renames it. See [[Installation]].
-- The **Droid WiFi role** card lets one lead Booster save its hotspot on the other Boosters in the droid, and keeps them in sync. When its WiFi network disappears (for example the lead's hotspot is switched off), a Booster rejoins another saved network or starts its own hotspot instead of staying offline. See [[Network Modes|Network-Modes]].
+- The **Droid WiFi role** card lets one lead Booster save its hotspot on the other Boosters in the droid, and keeps them in sync. When its WiFi network disappears (for example the lead's hotspot is switched off), a Booster rejoins another saved network or starts its own hotspot instead of staying offline. See [[Multi-Booster Droids|Multi-Booster-Droids]] and [[Network Modes|Network-Modes]].
 - Remembered networks are an ordered list, the hotspot works with iPhones, and a banner tells you if the WiFi driver crashes. **Stay in AP mode permanently** and **Retry WiFi** replace the old banner buttons.
 - A **Storage** card shows space use, the revert copies the media editor keeps, and files waiting for a card.
 - **System Update** has one **Check automatically** menu. See [[Updating]].

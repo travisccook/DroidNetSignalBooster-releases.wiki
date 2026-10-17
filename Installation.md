@@ -29,9 +29,12 @@
 Raspberry Pi Imager opens `.img.zip` files directly — no manual unzip required.
 
 1. Download and install [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
-2. Click **Choose OS** → **Use custom** → Select the downloaded `.img.zip` file.
-3. Click **Choose Storage** → Select your SD card.
-4. Click **Write**.
+2. On the **Device** tab, select your Pi model, then **Next**.
+3. On the **OS** tab, select **Use Custom** and choose the downloaded `.img.zip` file, then **Next**.
+4. On the **Storage** tab, select your SD card, then **Next**.
+5. If Imager opens the **Customisation** tab, choose **Skip customisation**. DroidNet sets the Booster's name and
+   starts its own hotspot on first boot.
+6. Select **Write**, then **I understand, erase and write**.
 
 Raspberry Pi's own guide, [Install using Imager](https://www.raspberrypi.com/documentation/computers/getting-started.html#imager-install),
 shows each Imager screen.
@@ -110,14 +113,14 @@ Give each Booster a unique name so the addresses stay predictable. See [[Network
 
 Sometimes the Booster's network software renames the Booster itself to `<name>-2.local` (for example `droidnet-2.local`) just after it joins your
 WiFi, even though nothing else is using the name. DroidNet watches for this: when the name stays wrong, it sets it back
-automatically within about two minutes, and you do not have to do anything.
+automatically within two minutes, usually about a minute, and you do not have to do anything.
 
 If another device on the network really does answer to the same name, DroidNet leaves it alone. The Booster keeps
 answering at the `-2` name, and its card on the **Droid** tab shows a **Name in use** badge. Hover over the badge to
 see the other device's address. Rename one of the two devices in **Config → Network → Device Name** to clear it.
 
 On the Droid tab, a Booster that you saved earlier but that is now offline can show **Now answers as** and a name. That
-means its address now belongs to a device with another name. If you renamed the Booster, remove the old entry with **Remove from list**.
+means its address now belongs to a device with another name. If you renamed the Booster, remove the old entry with the trash button (**Remove from list**).
 
 ## SSH Access (Advanced)
 

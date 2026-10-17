@@ -80,7 +80,7 @@ A Booster that the tab has seen before but cannot reach now shows a short row wi
 
 If the address it was last seen at now answers as a different Booster, the row says "Now answers as" and the new name, and suggests removing the entry if the Booster was renamed.
 
-An offline row has a trash button. **Remove** asks first, then deletes the entry from the list. It is added back by itself if that Booster comes online again.
+An offline row has a trash button (**Remove from list**). It asks first, with a **Remove** button, then deletes the entry from the list. It is added back by itself if that Booster comes online again.
 
 ## Software updates
 

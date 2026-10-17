@@ -95,7 +95,7 @@ you expect.
 ### A Booster answers as `<name>-2.local`
 
 Sometimes, just after a Booster joins your WiFi, its network software renames it to `<name>-2.local` even though nothing
-else uses the name. DroidNet watches for this and sets the name back by itself, usually within a minute or so. If
+else uses the name. DroidNet watches for this and sets the name back by itself within two minutes, usually about a minute. If
 another device really does answer to the same name, DroidNet leaves it alone, the Booster keeps the `-2` name, and the
 Droid tab shows **Name in use**. Rename one of the two devices to clear it. [[Installation]] has more.
 
