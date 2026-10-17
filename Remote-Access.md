@@ -80,8 +80,8 @@ reconnects with its saved identity and you do not approve it again. When it is b
 Tailscale network._ and the **Connected** badge.
 
 If Tailscale no longer accepts the saved identity, the card says _Tailscale needs you to sign in again. Press
-Connect._ and the badge returns to **Not connected**. Click **Connect** to get a new approval link. If the card waits
-about 3 minutes without reconnecting, it says _Tailscale did not reconnect. Press Forget, then Connect to sign in
+Connect._ and the badge returns to **Not connected**. Click **Connect** to get a new approval link. If the Booster is
+still signed in and the card waits about 3 minutes without reconnecting, it says _Tailscale did not reconnect. Press Forget, then Connect to sign in
 again._
 
 Use **Forget** whenever you are retiring the Booster or handing it to someone else, or when it will not reconnect.
@@ -104,8 +104,9 @@ If the card says *Tailscale is not installed on this device.*, update the Booste
 
 **The card did not update after I approved the device**
 
-After you click **Connect**, the card checks every few seconds for about 3 minutes. If you approved after that, click
-**Connect** again, or click **Refresh**.
+After you click **Connect**, the card checks every few seconds for about 3 minutes. If you did not approve in that time,
+it says _No approval seen after 3 minutes. Press Connect for a new login link._ Click **Connect** for a new login link,
+or click **Refresh** if you approved just after.
 
 **Disconnect or Forget failed**
 

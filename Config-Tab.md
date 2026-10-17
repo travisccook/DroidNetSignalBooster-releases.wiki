@@ -135,7 +135,7 @@ Shown while **WCB Management** is on.
 
 Tick each USB device that is a WCB: it then shows in the WCB tab and in the Maestro tab's serial-command targets. Everything saves as you change it.
 
-- **Always-on** keeps a WCB's serial link open in the background. Stream triggers, the Victron responder and the SHADOW button map need it. Once on, a baud rate selector appears for that board.
+- **Always-on** keeps a WCB's serial link open in the background. Stream triggers, Display triggers, flourishes, lockout tokens, the Victron responder, the SHADOW button map and the HoloFan link need it. Once on, a baud rate selector appears for that board.
 - Each board shows its state: **Running** (with uptime and traffic), **Paused: WCB Wizard connected**, **Listener not connected**, **Starts after a restart** or **Stops after a restart** when a change waits for the next restart, and "Running at N baud · M after a restart" when only the baud rate waits. Listeners only start and stop at boot.
 - The badge at the top shows how many listeners are running; **Reload** refreshes the list.
 - Always-on is tied to the USB port. Keep each WCB in the same port; if you move one, turn always-on on again for its new port, **Forget** the old one, and restart the Booster.
@@ -168,7 +168,7 @@ Shown while **HoloFan** is on. It sets the **WCB that reaches the fan**, the **F
 
 The card shows the installed version. Click **Check for Updates**; if a newer version exists, an **Update Available** banner shows its version, size and release date, a **What's new** list, and a link to update every Booster in the droid from the Droid tab. **Update Now** downloads and installs it (after a confirmation) with a progress bar and an **Update Output** log you can **Copy** or **Clear**; the Booster restarts when it finishes. **Dismiss** hides the notice for that version until the next check. An amber badge in the page header also appears when an update is waiting.
 
-**Check automatically** offers **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**, and saves when you change it. The Booster's own checks don't follow it: whatever it is set to, the Booster checks about once a day and each time the web interface is opened in a new browser tab, and those checks bring back a notice you dismissed. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
+**Check automatically** offers **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**, and saves when you change it. The Booster's own checks don't follow it: whatever it is set to, the Booster checks about once a day and each time the web interface is opened in a new browser tab, and those checks, and the Droid tab's check of the droid's Boosters, bring back a notice you dismissed. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
 
 **Manual Update** (expand it) takes an update `.zip` that you downloaded from the [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases): choose it under **Upload Package** and click **Upload Update**. Use it when the Booster has no internet.
 

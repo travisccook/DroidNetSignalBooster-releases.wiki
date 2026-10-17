@@ -84,7 +84,7 @@ Boards on the mesh that are not plugged into the Booster can be reached through 
 
 ### While the Wizard is connected
 
-While the Wizard is connected to a board, that board's always-on features pause: Live Output, stream triggers, the Victron responder and Comlink. The [[WCB-Tab]] says **Paused (WCB Wizard)** for the board. Disconnect in the Wizard when you finish, and they resume.
+While the Wizard is connected to a board, that board's always-on features pause: Live Output, Comlink, stream and Display triggers, flourishes, lockout tokens, the Victron responder, the SHADOW button map and the HoloFan link. The [[WCB-Tab]] says **Paused (WCB Wizard)** for the board. Disconnect in the Wizard when you finish, and they resume.
 
 Use the Wizard's **Stored Sequences** for the same stored commands the [[WCB-Tab]] edits.
 

@@ -104,7 +104,7 @@ The **Dismiss** button in the update banner hides the notification for the versi
 badge clears and the banner disappears, but the update is still available.
 
 Dismissing lasts only until the next check. The daily check, the check when you open the web interface in a new
-browser tab, and **Check for Updates** all bring the badge and the banner back while that version is still the newest.
+browser tab, **Check for Updates**, and the Droid tab's check of every Booster (when you open the tab or press its **Check for Updates**) all bring the badge and the banner back while that version is still the newest.
 Nothing is installed until you click **Update Now**.
 
 ## Update Settings
@@ -145,7 +145,7 @@ version is actually running. See [[Troubleshooting]] for further guidance.
 | "You are running the latest version" shown                                | You are on the latest release                                                                  | No action needed.                                                                                                           |
 | Download fails partway                                                    | Insufficient disk space or intermittent connection                                             | Check available disk on the Dashboard, then retry.                                                                          |
 | Update Output shows "Services unhealthy after update"                     | A required service did not start                                                               | The backup is retained. Check the full Update Output log for the failing service name, then contact support.                |
-| Banner reappears after Dismiss | Dismiss lasts only until the next check: the daily check, opening the web interface in a new browser tab, or **Check for Updates** | Install the update, or dismiss it again; it will not install without your confirmation. |
+| Banner reappears after Dismiss | Dismiss lasts only until the next check: the daily check, opening the web interface in a new browser tab, **Check for Updates**, or the Droid tab checking the droid's Boosters | Install the update, or dismiss it again; it will not install without your confirmation. |
 
 ## Related Pages
 

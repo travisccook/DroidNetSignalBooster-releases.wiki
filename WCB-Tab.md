@@ -38,7 +38,7 @@ The tab is **off until you switch it on**. Turn on **WCB Management** in **Confi
 
 1. Turn on **WCB Management** in **Config → Features → Optional Features**.
 2. On the **WCB Boards** card in **Config → Features**, tick each USB device that is a WCB. Only ticked devices appear in this tab's **WCB Device** list. If none is ticked, the tab shows **Mark a board in Config**.
-3. Switch on **Always-on** for each board you want backed up, checked by the setup check, or used by stream triggers, the Victron responder or the SHADOW button map. Always-on keeps the board's serial link open in the background so they can share it. Without it, **Backup Now** and scheduled backups do not work for that board. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]]. Then restart the Booster, because listeners start only when it boots: the card's **Reboot now** button does it. Until then the board's row reads **Starts after a restart**.
+3. Switch on **Always-on** for each board you want backed up, checked by the setup check, or used by stream triggers, Display triggers, flourishes, lockout tokens, the Victron responder, the SHADOW button map or the HoloFan link. Always-on keeps the board's serial link open in the background so they can share it. Without it, **Backup Now** and scheduled backups do not work for that board. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]]. Then restart the Booster, because listeners start only when it boots: the card's **Reboot now** button does it. Until then the board's row reads **Starts after a restart**.
 4. In the tab, pick the board in the **WCB Device** list. The tab connects to it.
 
 Always-on is tied to the USB port the board is plugged into. Keep each WCB in the same port; if you move one, turn always-on on again for its new port, Forget the old one, and restart the Booster so the new listener starts.
@@ -53,7 +53,7 @@ The **Device Connection** card shows a badge, and one summary line under the lis
 | --- | --- |
 | **Connected (always-on)** | The tab shares the board's always-on connection. There is no Disconnect button. |
 | **Connected (temporary)** | The tab opened its own connection. It ends when you click **Disconnect** or close the page. A **Set up always-on in Config** link appears. |
-| **Paused (WCB Wizard)** | The WCB Wizard is connected to this board. Live output, stream triggers, the Victron responder and Comlink pause for it until you disconnect in the Wizard. The banner has an **Open WCB Wizard** button. |
+| **Paused (WCB Wizard)** | The WCB Wizard is connected to this board. Live output, Comlink, stream and Display triggers, flourishes, lockout tokens, the Victron responder, the SHADOW button map and the HoloFan link pause for it until you disconnect in the Wizard. The banner has an **Open WCB Wizard** button. |
 | **Disconnected** | Not connected. |
 
 If you switch boards while the stored-command table holds edits that are not on the board yet, the tab asks before it throws them away.

@@ -46,7 +46,7 @@ The badge in the card header summarises the Booster:
 
 ### History charts
 
-Each of the four rows has a small chart button. Hover over a metric's bar to see a mini chart of the Booster's last 15 minutes for that metric (the chart title ends with "(Last 15 min)"). Click the mini chart, or press the row's chart button, to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it. On a phone the mini chart is hidden and only the chart button is shown.
+Each of the four rows has a small chart button. Hover over a metric's bar to see a mini chart of the Booster's recent samples for that metric (the chart title ends with "(recent)", and the times under the chart show where it starts and ends). The Booster takes a sample every 5 seconds (every 10 seconds on a Pi Zero 2 W), and only while the Dashboard is open. Click the mini chart, or press the row's chart button, to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it. On a phone the mini chart is hidden and only the chart button is shown.
 
 ### Busiest processes
 
