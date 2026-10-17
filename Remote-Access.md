@@ -51,7 +51,7 @@ You can now open the Booster's web interface from any device on your tailnet, at
 | **Not connected**            | Not signed in, or waiting for you to approve the device. Click **Connect** to start. |
 | **Connecting…**              | Signed in and connecting to your tailnet. |
 | **Connected**                | On the tailnet. The Tailscale IP and name are shown.    |
-| **Disconnected (signed in)** | Signed in but not active. Only **Forget** is offered.   |
+| **Disconnected (signed in)** | Signed in but not active. **Connect** and **Forget** are offered. |
 | **Unavailable**              | Tailscale is not installed, or its service is not answering. |
 
 ## Share with someone (optional)
@@ -62,6 +62,7 @@ You can share this Booster with someone else, such as a helper, from your Tailsc
 
 | Button         | When it shows                                           | What it does                                                                                                             |
 | -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Connect**    | When not connected, and after **Disconnect**            | After **Disconnect**, reconnects with the identity the Booster saved, with no new sign-in while the device is still approved on your tailnet. When the Booster is not signed in, starts the approval steps above. |
 | **Disconnect** | While connected or connecting                           | Pauses remote access and keeps the Booster signed in to your tailnet. The badge changes to **Disconnected (signed in)**. |
 | **Forget**     | While connected, connecting or disconnected (signed in) | Removes the Booster from your tailnet and signs it out. You must approve it again the next time you connect.             |
 
@@ -74,8 +75,16 @@ Both ask you to confirm first.
 If you are using the Booster over Tailscale at that moment, the dialog adds a bold warning that this page will stop
 responding.
 
-After **Disconnect**, only **Forget** is offered. To bring the Booster back, use **Forget**, then **Connect**, and approve
-it again. Use **Forget** whenever you are retiring the Booster or handing it to someone else.
+After **Disconnect**, the card shows **Connect** and **Forget**. To bring the Booster back, click **Connect**. It
+reconnects with its saved identity and you do not approve it again. When it is back, the card shows _Connected to your
+Tailscale network._ and the **Connected** badge.
+
+If Tailscale no longer accepts the saved identity, the card says _Tailscale needs you to sign in again. Press
+Connect._ and the badge returns to **Not connected**. Click **Connect** to get a new approval link. If the card waits
+about 3 minutes without reconnecting, it says _Tailscale did not reconnect. Press Forget, then Connect to sign in
+again._
+
+Use **Forget** whenever you are retiring the Booster or handing it to someone else, or when it will not reconnect.
 
 ## Troubleshooting
 
@@ -97,6 +106,10 @@ If the card says *Tailscale is not installed on this device.*, update the Booste
 
 After you click **Connect**, the card checks every few seconds for about 3 minutes. If you approved after that, click
 **Connect** again, or click **Refresh**.
+
+**Connect after Disconnect says it did not reconnect**
+
+Click **Forget**, then **Connect**, and approve the device again.
 
 **Disconnect or Forget failed**
 

@@ -46,7 +46,7 @@ The badge in the card header summarises the Booster:
 
 ### History charts
 
-Each of the four rows has a small chart button. Hover over a metric's bar to see a mini chart of the Booster's recent history for that metric. Click the mini chart, or press the row's chart button, to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it. On a phone the mini chart is hidden and only the chart button is shown.
+Each of the four rows has a small chart button. Hover over a metric's bar to see a mini chart of the Booster's last 15 minutes for that metric (the chart is titled "Last 15 min"). Click the mini chart, or press the row's chart button, to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it. On a phone the mini chart is hidden and only the chart button is shown.
 
 ### Busiest processes
 
@@ -147,10 +147,12 @@ When no optional feature is on, the card says "No optional features enabled — 
 
 The USB Devices card lists what is plugged in, with a count badge ("2 Connected") and a **Refresh** button. Each device shows:
 
-- its automatic name, with a pencil button to rename it
+- its name, with a pencil button to rename it: the name you gave it, or the automatic one
 - its port, vendor and product
+- the baud rate DroidNet remembers for it, such as `115200 baud`. A device with no remembered baud rate shows nothing there
+- a green **VH Shared** badge while VirtualHere is running. The badge appears on every device in the list, and hovering over it shows "VirtualHere is running". It means the VirtualHere service is on, not that this particular device is shared; see [[USB-Devices-Tab]] for the sharing status
 
-Press the pencil, type a new name in the box that opens and press **OK**. The new name is saved and shows on the USB Devices, Serial and Firmware tabs. This Dashboard card keeps showing the automatic name. For everything else about USB devices, including how two identical boards are told apart, see [[USB-Devices-Tab]].
+Press the pencil, type a new name in the box that opens and press **OK**. The new name is saved and shows on the USB Devices, Serial and Firmware tabs and on this card. For everything else about USB devices, including how two identical boards are told apart, see [[USB-Devices-Tab]].
 
 ## Refresh rate
 
