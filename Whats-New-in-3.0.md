@@ -23,6 +23,10 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 - Actions that change other Boosters ask for confirmation first, and **Stop tracking** hides update progress without stopping an update that already started.
 - The Droid tab checks for updates itself and updates every Booster in the droid. See [[Multi-Booster Droids|Multi-Booster-Droids]].
 
+## Firmware
+
+- Flashing is safer: Auto-detect and a Leonardo or Micro stay on the board you selected, a Leonardo or Micro needs its board type chosen, and the HCR's USB port is refused with a message. See [[Firmware|Firmware-Tab]].
+
 ## Config
 
 - Config is split into four sections: Network, Remote Access, Features and System. See [[Config|Config-Tab]].
@@ -76,7 +80,7 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 
 ## Media Editor
 
-- Crop, trim, fade, change the volume of, convert and split Display videos, Cantina songs and CHiRP sounds in one editor, and save to several places. **Send to HCR** and **Send to CHiRP** add a sound to the HCR tab's Sounds list or the CHiRP card queue. See [[Media Editor|Media-Editor]].
+- Crop, trim, fade, change the volume of, convert and split Display videos, Cantina songs and CHiRP sounds in one editor, and save to several places. It also crops sounds from an HCR backup. **Add to HCR Sounds** and **Send to CHiRP** add a sound to the HCR tab's Sounds list or the CHiRP tab's **Waiting for the card** list. See [[Media Editor|Media-Editor]].
 
 ## Serial and logs
 
