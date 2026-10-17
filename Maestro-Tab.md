@@ -85,10 +85,10 @@ The Actions buttons for a servo channel are:
 - The **●** / **○** button disables or enables the servo.
 - **−** hides the channel. A row at the bottom counts hidden channels and has a **Show All** button. Hidden channels are remembered in your browser for each Maestro.
 
-The card header holds **Expand All**, **Collapse All**, **Go Home** (all servos to their home positions), **Center All**, **Disable All** (cuts the servo outputs at once) and the **Show** filter:
+The card header holds **Expand All**, **Collapse All**, **Go Home** (all servos to their home positions), **Center All**, **Disable All** (stops the pulses to every servo at once) and the **Show** filter:
 
 - **All Channels** shows every channel.
-- **Active Only** shows channels that are switched on, or that have unsaved changes.
+- **Active Only** shows channels whose servo is on (a non-zero position), Output channels driven HIGH, and channels with unsaved changes.
 - **Named Only** shows channels you have given a name.
 
 ### Channel settings
@@ -225,8 +225,8 @@ A few examples of what the patterns do:
 - **Buildup:** channels open one at a time until all are open, then close.
 - **Cascade:** like Buildup, but closes one at a time too.
 - **Burst:** all pop open at once, hold, then all close.
-- **Wave:** a smooth sine wave; all panels rise and fall together.
-- **Breathe:** a gentle, continuous sine oscillation.
+- **Wave:** continuous oscillation; all panels move smoothly up and down in sync.
+- **Breathe:** a smooth sine wave; all panels rise and fall together.
 - **Heartbeat:** a pulse-pulse-rest "lub-DUB" rhythm.
 - **Staggered Wave:** a rolling wave with a per-panel offset.
 - **Bounce:** an elastic snap: open, overshoot, rebound, settle.
@@ -342,22 +342,16 @@ The status indicator shows whether a script is running, stopped or in error. See
 ### Safety
 
 - Set speed and acceleration limits that your mechanics can handle, and use **Go Home** to return to safe positions.
-- **Disable All** cuts power to the servo outputs immediately.
-- Servos can draw a lot of current. Use an adequate external power supply that can handle every servo moving at once, and don't power servos from the Maestro's USB connection.
+- **Disable All** stops the pulses to every servo at once.
 - Test movements at low speed first, make sure linkages can handle the full range, and keep clear of moving parts.
 
 ## WCB commands
 
-A WCB can drive the Maestro with these commands. They are explained, with examples, on [[Automating-with-WCB-Commands]]:
-
-- `;M` runs a synced sequence by its subroutine number, or moves servos through the Booster.
-- `@A` plays a library sequence by its Trigger.
-- `@F` plays a flourish on the panels.
-- `@LOCK` and `@UNLOCK` lock channels out and release them.
+A WCB can drive the Maestro with `;M`, `@A`, `@F`, `@LOCK` and `@UNLOCK`. They are explained, with examples, on [[Automating-with-WCB-Commands]].
 
 ## Troubleshooting
 
-**Maestro not detected.** Check the USB connection and try a different port. Check the Maestro has power (its LED should be on). Press **Refresh** beside the **Device** list.
+**Maestro not detected.** Check the USB connection and try a different port. Check the Maestro has power. Press **Refresh** beside the **Device** list.
 
 **Servos don't move.** Check the servo power supply. Check the channel is enabled (the **●** button) and in Servo mode. If a **Serial Mode Issue** banner is showing, press **Fix Now**. Check the channel isn't locked out: a locked channel's slider is greyed out.
 
