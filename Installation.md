@@ -87,6 +87,7 @@ The first boot takes longer than normal because the device:
 4. You should see the DroidNet Signal Booster dashboard.
 
 <!-- screenshot:dashboard-first-connection - Dashboard on first connection over the Booster's own hotspot: Access Point mode at 192.168.4.1, the default name droidnet and no optional feature switched on yet (only the always-offered Display and WCB Wizard) -->
+
 ![DroidNet dashboard after first connection showing AP mode and system health](images/dashboard-first-connection.png)
 
 ## Multiple Devices and Names
