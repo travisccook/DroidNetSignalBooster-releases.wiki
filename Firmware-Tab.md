@@ -46,7 +46,7 @@ When WCB Management is on and you have ticked a board as a WCB in Config → Fea
 
 ### The HCR's USB port
 
-The HCR vocalizer's USB port cannot be flashed from this tab. The port is also left out of **Target Device**, so you will rarely reach this, but if you do, the Booster refuses to flash it and the progress card and console show "Flash failed: <port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." The HCR is managed from the HCR tab (see [[HCR-Tab]]).
+The HCR vocalizer's USB port cannot be flashed from this tab. It does not normally show up as an Arduino board, but **Target Device** falls back to every USB serial port when it finds no Arduino-type board, so it can appear there. If you pick it, the Booster refuses to flash it and the progress card and console show "Flash failed: <port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." The HCR is managed from the HCR tab (see [[HCR-Tab]]).
 
 ## ESP32 binary analysis
 
