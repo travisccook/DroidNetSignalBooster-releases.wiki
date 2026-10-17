@@ -56,9 +56,9 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 
 - The studio fits on one screen, with a session browser, playhead tools and a loading screen until the studio is ready. See [[Cantina Studio|Cantina-Studio]] and [[Sessions & Library|Cantina-Studio-Sessions-and-Library]].
 - **Load from HCR / CHiRP** brings a droid's sounds into the studio.
-- The section editor's Pattern, Mood, Speed and Range show what the section's groups play, or **Mixed** when they differ, and a change applies to every group that isn't locked. See [[Generating Animations|Cantina-Studio-Generating-Animations]].
-- In older saved sessions, a section whose groups all agree on a pattern or mood plays that pattern and mood after the next Generate.
-- **Ctrl/Cmd+Shift+Z** (Redo) and **Ctrl/Cmd+Shift+S** (Save as) work. See [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]].
+- The section editor's Pattern, Mood, Speed and Range show what the section's groups play, or **Mixed** when they differ, and a change applies to every group that isn't locked, and locked groups keep theirs. See [[Generating Animations|Cantina-Studio-Generating-Animations]].
+- In older saved sessions, a section whose groups all agree on a pattern or mood plays that pattern and mood after the next Generate. See [[Generating Animations|Cantina-Studio-Generating-Animations]].
+- **Ctrl/Cmd+Shift+Z** (Redo) and **Ctrl/Cmd+Shift+S** (Save as) work. See [[Timeline & Editing|Cantina-Studio-Timeline-and-Editing]] and [[Sessions & Library|Cantina-Studio-Sessions-and-Library]].
 
 ## Display
 
