@@ -107,10 +107,6 @@ If the card says *Tailscale is not installed on this device.*, update the Booste
 After you click **Connect**, the card checks every few seconds for about 3 minutes. If you approved after that, click
 **Connect** again, or click **Refresh**.
 
-**Connect after Disconnect says it did not reconnect**
-
-Click **Forget**, then **Connect**, and approve the device again.
-
 **Disconnect or Forget failed**
 
 The card shows the error, or *Disconnect failed.* or *Sign-out failed.* Refresh the page and try again.

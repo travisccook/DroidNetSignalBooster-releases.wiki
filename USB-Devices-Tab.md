@@ -14,7 +14,7 @@ The tab has three cards:
 
 ![USB Devices tab showing connected devices, including two identical boards with port-based suffixes](images/usb-devices.png)
 
-The names you set here are used on the Serial and Firmware tabs. The Dashboard's USB card and the Droid tab's flash card show each board's automatic name.
+The names you set here are used on the Serial and Firmware tabs. They also show on the Dashboard's USB card and on the Droid tab's flash card.
 
 ## Connected Devices
 
@@ -53,7 +53,7 @@ The HCR vocalizer is left out of this list on a Booster that has an HCR set up, 
 2. Type the new name (up to 64 characters).
 3. Press **Enter**, or click away, to save. **Esc** cancels. Clearing the box and saving puts the automatic name back.
 
-The new name appears at once on the USB Devices, Serial and Firmware tabs. (The Dashboard's USB Devices card has its own pencil, which opens a small prompt instead of a text box and saves the same name; that card keeps showing the automatic name.)
+The new name appears at once on the USB Devices, Serial and Firmware tabs. (The Dashboard's USB Devices card has its own pencil, which opens a small prompt instead of a text box and saves the same name.)
 
 ### How the name is remembered
 

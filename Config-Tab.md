@@ -38,7 +38,7 @@ See [[Network-Modes]] for when to use each mode.
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Name              | Letters, numbers and hyphens only. The Booster answers at `name.local`, and the Droid tab and the Comlink app show this name |
 | **Update Name** | Asks you to confirm the new address and warns that the old one stops working, so other Boosters in the droid may need updating. If another device on the network already answers to that name, the Booster adds a number (for example `c2-body-02`); the message after renaming shows the address it took. Leaving the field empty resets to the automatic name |
-| **Reset Default** | Goes back to the automatic name: `droidnet`, or `droidnet-02`, `droidnet-03` and so on when another device on the network already has it. The confirmation says: _Reset to the automatic device name? This Booster will be named droidnet, or droidnet-02, droidnet-03 and so on if that name is already taken on the network._ The hotspot name is separate and still ends in part of the Booster's MAC address |
+| **Reset Default** | Goes back to the automatic name: `droidnet`, or `droidnet-02`, `droidnet-03` and so on when another device on the network already has it. The confirmation says: _Reset to the automatic device name? This Booster will be named droidnet, or droidnet-02, droidnet-03 and so on if that name is already taken on the network._ The hotspot name is separate from this name and still ends in part of the Booster's MAC address |
 
 Give each Booster in your droid its own name.
 
@@ -97,7 +97,7 @@ Tailscale lets you reach the Booster securely over the internet. It needs an int
 
 | Button         | Effect                                                                                                                                    |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Disconnect** | Pauses remote access and keeps the Booster in your tailnet. Status then reads **Disconnected (signed in)** and only **Forget** is offered |
+| **Disconnect** | Pauses remote access and keeps the Booster in your tailnet. Status then reads **Disconnected (signed in)** and **Connect** and **Forget** are offered. **Connect** reconnects without approving the device again; see [Remote Access](Remote-Access) |
 | **Forget**     | Removes the Booster from your tailnet. You must approve it again to reconnect                                                             |
 | **Refresh**    | Reads the status again                                                                                                                    |
 
