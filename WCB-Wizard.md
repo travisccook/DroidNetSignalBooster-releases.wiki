@@ -44,11 +44,11 @@ Every WCB has a version number silkscreened on the PCB, marked **VER:** (for exa
 | Version | Board | Chip |
 | --- | --- | --- |
 | 1.0 | LilyGo T7 V1.5 | ESP32 (classic) |
-| 2.1 | Custom board | ESP32 (classic) |
-| 2.3 | Custom board | ESP32 (classic) |
-| 2.4 | Custom board | ESP32 (classic) |
-| 3.1 | Custom board | ESP32-S3 |
-| 3.2 | Custom board | ESP32-S3 |
+| 2.1 | Custom Board | ESP32 (classic) |
+| 2.3 | Custom Board | ESP32 (classic) |
+| 2.4 | Custom Board | ESP32 (classic) |
+| 3.1 | ESP32-S3 | ESP32-S3 |
+| 3.2 | ESP32-S3 | ESP32-S3 |
 
 Versions 3.1 and 3.2 also show an **LED Pin** choice (the NeoPixel pin). The default is 38, with 48 and 47 as common alternatives, or **Other…** for a pin number.
 
@@ -73,7 +73,7 @@ The checkbox **Push current configuration after flashing** applies the Wizard's 
 
 ### Stored commands and older firmware
 
-WCB 7.0.1 keeps stored commands in a new store that older firmware cannot read. If a write would put older firmware on a board that has already moved its stored commands, the Wizard asks you to confirm first, because the board would then show none of them. A factory reset is never asked about, since it erases them anyway. [[Adding-DroidNet-to-Your-Droid]] explains the move to 7.0.1.
+WCB 7.0.1 keeps stored commands in a new store that older firmware cannot read. If the Booster put 7.0.1 on a board and you then write older firmware to it, the Wizard asks you to confirm first, because the board would then show none of them. A factory reset is never asked about, since it erases them anyway. [[Adding-DroidNet-to-Your-Droid]] explains the move to 7.0.1.
 
 ### Boards you reach wirelessly
 
@@ -87,7 +87,11 @@ Use the Wizard's **Stored Sequences** for the same stored commands the [[WCB-Tab
 
 ## Troubleshooting
 
-**Flashing does nothing, or the Wizard says to select the hardware version.** Pick the **Hardware Version** that matches the **VER:** on your board. See [[Troubleshooting]] for chip mismatch warnings.
+**Flashing does nothing, or the Wizard says to select the hardware version.** Pick the **Hardware Version** that matches the **VER:** on your board.
+
+**The Booster refuses with a chip mismatch.** It reads the connected chip first. If it is not the chip your hardware version needs (or is not a WCB chip at all), it stops with a message like "Connected chip is … but … firmware was selected". Select the correct hardware version and try again.
+
+**Update FW says it could not read the board's partition table.** Reconnect the board and try Update again. If it still cannot be read, use Factory Reset, which erases the settings, so back the board up on the [[WCB-Tab]] first.
 
 **Flashing is unavailable.** The firmware store is empty or partial. See the amber banner above.
 

@@ -16,7 +16,7 @@ To change a board's settings (ports, baud rates, ESP-NOW, hardware version) or t
 <!-- screenshot:wcb-overview - Connected WCB showing preset buttons, the connection summary line, live output with data, command input -->
 ![WCB tab with connected device, preset command buttons, and live output showing WCB data](images/wcb-overview.png)
 
-The tab is **off until you switch it on**. Turn on **WCB Management** in **Config → Features → Optional Features**. Until then the tab shows a **Turn on in Config** button. See [[Config-Tab]].
+The tab is **off until you switch it on**. Turn on **WCB Management** in **Config → Features → Optional Features**. Until then the WCB tab is hidden from the navigation bar; if you open it from a link, it shows a **Turn on in Config** button. See [[Config-Tab]].
 
 ## What you need
 
@@ -37,10 +37,10 @@ The tab is **off until you switch it on**. Turn on **WCB Management** in **Confi
 
 1. Turn on **WCB Management** in **Config → Features → Optional Features**.
 2. On the **WCB Boards** card in **Config → Features**, tick each USB device that is a WCB. Only ticked devices appear in this tab's **WCB Device** list. If none is ticked, the tab shows **Mark a board in Config**.
-3. For a board that other DroidNet features use (stream triggers, Victron answers, Comlink), switch on **Always-on** for it on the same card. Always-on keeps the board's serial link open in the background, so the tab, the triggers and Comlink can share it. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]].
+3. Switch on **Always-on** for each board you want backed up, checked by the setup check, or used by stream triggers, the Victron responder or the SHADOW button map. Always-on keeps the board's serial link open in the background so they can share it. Without it, **Backup Now** and scheduled backups do not work for that board. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]].
 4. In the tab, pick the board in the **WCB Device** list. The tab connects to it.
 
-Always-on is tied to the USB port the board is plugged into. Keep each WCB in the same port; if you move one, turn always-on on again for its new port.
+Always-on is tied to the USB port the board is plugged into. Keep each WCB in the same port; if you move one, turn always-on on again for its new port and Forget the old one.
 
 ## Everyday use
 
@@ -66,7 +66,7 @@ The **Live Output** card shows everything the board sends.
 - **Copy** copies the output, and **Clear** empties it.
 - Drag the handle under the output to change its height.
 
-To send a command, type it in the box under the output and press **Enter** or click **Send**. Let a command finish before you send the next: a **BACKUP** can take 10 to 30 seconds.
+To send a command, type it in the box under the output and press **Enter** or click **Send**. Let a command finish before you send the next: a **BACKUP** can take up to 30 seconds.
 
 ### Preset buttons
 
@@ -88,7 +88,7 @@ Each row has these buttons:
 At the top and bottom of the card:
 
 - **Add** adds an empty row. Start a value with `***` to make it a comment; comments are coloured.
-- **Update All** stores every row, one after another. A message at the end says how many the board saved, which it refused and why, and which got no answer. Rows the board did not save stay highlighted.
+- **Update All** stores every row, one after another. If the board stops answering after three rows in a row, it stops and says the rest weren't sent. A message at the end says how many the board saved, which it refused and why, and which got no answer. Rows the board did not save stay highlighted.
 - **Clear All** deletes every stored command from the board, after you confirm. Export first to keep a copy.
 - **Delimiter parsing** shows the board's command delimiter (`^` unless you changed it on the board) as line breaks. The stored value is unchanged.
 - **Delay between commands (Update All)** is a slider from 100 to 1000 ms, 250 by default. Raise it if some commands do not stick.
@@ -98,15 +98,15 @@ At the top and bottom of the card:
 
 A value counter turns amber above 250 characters and red above 500. A value that contains the board's command start text (`^?` by default) cannot be stored, because the firmware reads it as the start of a new command. The tab keeps that row highlighted, does not send it, and says why.
 
-<!-- screenshot:wcb-stored-commands - Stored Commands table with filters, Update Delay slider, Export/Import, and Configuration Backups history -->
+<!-- screenshot:wcb-stored-commands - Stored Commands table with filters, Delay between commands (Update All) slider, Export/Import, and Configuration Backups history -->
 ![Stored Commands interface with backup history and restore options](images/wcb-stored-commands.png)
 
 ## Configuration backups
 
 The **Configuration Backups** card keeps backups of the whole board configuration on the Booster, not in your browser. Each board has its own list.
 
-- **Backup Now** asks the selected board for its configuration and adds an entry (10 to 30 seconds).
-- The **Auto** badge shows whether scheduled backups are on and how often. The gear opens **Backup Settings**.
+- **Backup Now** asks the selected board for its configuration and adds an entry (up to 30 seconds). It needs the board to have **Always-on** switched on; without it the tab reports that backups require an always-on listener.
+- The **Auto** badge shows whether scheduled backups are on and how often. Scheduled backups also run only for boards with **Always-on**. The gear opens **Backup Settings**.
 - **Delete Board's Backups** deletes every backup of the selected board and keeps other boards' backups.
 
 **Backup Settings**:
@@ -115,7 +115,7 @@ The **Configuration Backups** card keeps backups of the whole board configuratio
 | --- | --- | --- |
 | Enable automatic backups | On or off | On |
 | Backup Interval (hours) | 0.5 to 24 | 1 |
-| Max Backups to Keep (for each WCB) | 5 to 500 | 50 |
+| Max Backups to Keep | 5 to 500, kept for each WCB | 50 |
 | Save all backups | On or off | Off: only a changed configuration is saved |
 
 The **Danger zone** in the same dialog has **Delete all backups (every board)**. After deleting backups, Comlink's stored-command list for a board stays empty until that board's next backup.
@@ -133,7 +133,8 @@ Each backup row shows the date and time, the board's WCB number and MAC, a check
    - **Board is already set up** restores the exact backed-up state. Use it when the board still uses this backup's command delimiter.
    - **Board was just factory-reset** starts from the default `^` delimiter and applies the backed-up settings, including a custom delimiter.
 3. Optionally click **Preview** to read the commands first.
-4. Click **Restore**.
+4. Click **Restore**. The tab scrolls to Live Output so you can watch it.
+5. If the backup changes the hardware version, MAC octets, WCB number, mesh channel, Kyber or Maestro remote mode or WiFi, the tab asks **Reboot the WCB?** Click **Reboot WCB**: those settings take effect only after the reboot.
 
 Restoring overwrites the board's current configuration. If the backup came from a different board, the dialog says so and asks you to tick **I understand. Restore this backup onto this board.** The restore replaces that board's settings, including its WCB number and MAC octets.
 
@@ -171,7 +172,7 @@ DroidNet's own triggers (`@A`, `@D`, `@F`, `@LOCK`, the Victron answer and `;M`)
 
 A WCB runs a Maestro through the Booster with a `;M` command. That command is explained only on [[Automating-with-WCB-Commands]]. The WCB side is set up like this:
 
-1. Wire the WCB S-port's TX to the Maestro's RX pin, and set the Maestro to **USB Dual Port** mode in the Maestro Control Center.
+1. Wire the WCB S-port's TX to the Maestro's RX pin. To read a reply from the Maestro (the get-queries in [[Automating-with-WCB-Commands]]), also wire the Maestro's TX to the same S-port's RX. The Maestro must be in USB Dual Port mode; if it isn't, the [[Maestro-Tab]] shows a **Serial Mode Issue** with a **Fix Now** button.
 2. Register the wiring on the WCB: `?MAESTRO,M<id>:W<wcb>S<port>:<baud>`. For example, `?MAESTRO,M1:W2S1:57600` puts Maestro 1 on WCB 2, S-port 1. The `<id>` is a slot from 1 to 8, and S3 to S5 do not accept more than 57600.
 3. Use the **MAESTRO LIST** preset to confirm the routing is stored.
 
@@ -183,15 +184,17 @@ The baud you register must be the **WCB link baud** of that Maestro in the [[Mae
 
 **The badge says Paused (WCB Wizard).** The Wizard is connected to this board. Disconnect in the [[WCB-Wizard]].
 
-**The tab lost the board after I moved the cable.** Always-on is tied to the USB port. Plug the board back where it was, or turn always-on on again for the new port in Config.
+**The tab lost the board after I moved the cable.** Always-on is tied to the USB port. Plug the board back where it was, or turn always-on on again for the new port in Config and Forget the old one.
 
 **Rows stay highlighted after Update All.** The board refused them, did not answer, or the value cannot be stored (see Stored commands above). The message at the end of Update All names the keys and the reason. Raise the delay slider if the board did not answer.
 
+**Backup Now says backups require an always-on listener.** Switch on **Always-on** for the board on the **WCB Boards** card in Config, then try again.
+
 **A backup shows ERROR.** Click **Retry**. If it keeps failing, check that the board answers `?BACKUP` in the Live Output box.
 
-**A `;M` command does nothing.** The most common cause is a baud mismatch between the WCB S-port and the Maestro's **WCB link baud**. See Wiring a Maestro for `;M` above and [[Troubleshooting]].
+**A `;M` command does nothing.** The most common cause is a baud mismatch between the WCB S-port and the Maestro's **WCB link baud**. See Wiring a Maestro for `;M` above, and [[Automating-with-WCB-Commands]] and the [[Maestro-Tab]] for more.
 
-**Garbled or missing output.** Never open a separate serial connection (for example in the [[Serial-Tab]]) to a port that has an always-on listener. Both fight for the data. Use this tab, which shares the connection.
+**Garbled or missing output.** The [[Serial-Tab]] will not open a port that has an always-on listener; it offers **Open in WCB tab** instead. A raw connection from your own tools (a terminal program over SSH, a script) would compete with the listener and garble both. Use this tab, which shares the connection.
 
 ## Related pages
 
@@ -202,4 +205,4 @@ The baud you register must be the **WCB link baud** of that Maestro in the [[Mae
 - [[USB-Devices-Tab]]: see connected USB devices
 - [[Serial-Tab]]: the general serial monitor
 - [[Comlink-Tab]]: send WCB commands from the phone app
-- [[Troubleshooting]]: WCB connection errors and `;M` failures
+- [[Troubleshooting]]: WCB connection and flashing problems
