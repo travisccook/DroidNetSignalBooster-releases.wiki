@@ -126,9 +126,9 @@ The list of every command, with a search box and category filter.
 - **History:** **Clear history**.
 - **About:** the version and a link back to the console.
 
-<!-- screenshot:comlink-view-settings - Comlink View Settings tab with grid layout, sort defaults, categories and the Sync with Comlink section -->
+<!-- screenshot:comlink-view-settings - Comlink View Settings tab scrolled to the end of Sort defaults, Categories and the Sync with Comlink section -->
 
-![Comlink View Settings tab with Sort defaults, Categories and the Sync with Comlink section](images/comlink-view-settings.png)
+![Comlink View Settings tab with the end of Sort defaults, Categories and the Sync with Comlink section](images/comlink-view-settings.png)
 
 ## Command sync with the Comlink app
 

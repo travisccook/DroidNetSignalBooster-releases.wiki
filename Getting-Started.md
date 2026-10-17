@@ -46,7 +46,7 @@ Imager, balenaEtcher and the command line.
 
 You should see the Signal Booster's Dashboard.
 
-<!-- screenshot:dashboard-first-connection - Dashboard on first connection over the Booster's own hotspot: Access Point mode at 192.168.4.1, the default name droidnet and no optional features on yet -->
+<!-- screenshot:dashboard-first-connection - Dashboard on first connection over the Booster's own hotspot: Access Point mode at 192.168.4.1, the default name droidnet and no optional feature switched on yet (only the always-offered Display and WCB Wizard) -->
 
 ![DroidNet dashboard showing system health metrics and service status](images/dashboard-first-connection.png)
 
@@ -97,9 +97,9 @@ down.
 Each feature starts off, and a feature that is off hides its tab. The one exception is HCR Vocalizer: its switch turns itself on once, the first time the Booster sees an HCR on USB. Open **Config → Features** and use
 the **Optional Features** switches:
 
-<!-- screenshot:config-feature-management - Optional Features card with a switch for each optional feature -->
+<!-- screenshot:config-feature-switches - Optional Features card, first row of switches: WCB Management, Comlink Remote Control, Maestro Servo Controller, Victron Smart Shunt and CHiRP Audio Trigger -->
 
-![Optional Features card with the feature switches](images/config-feature-management.png)
+![The first row of the Optional Features switches](images/config-feature-switches.png)
 
 | Switch                       | Tab it shows                 | What it is for                                                                  |
 | ---------------------------- | ---------------------------- | ------------------------------------------------------------------------------- |

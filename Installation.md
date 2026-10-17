@@ -33,7 +33,8 @@ Raspberry Pi Imager opens `.img.zip` files directly — no manual unzip required
 3. Click **Choose Storage** → Select your SD card.
 4. Click **Write**.
 
-<!-- screenshot:rpi-imager-custom-image - DEFERRED: third-party Raspberry Pi Imager desktop app; no local dev source. Capture manually from the real app if desired. -->
+Raspberry Pi's own guide, [Install using Imager](https://www.raspberrypi.com/documentation/computers/getting-started.html#imager-install),
+shows each Imager screen.
 
 ### Using balenaEtcher
 
@@ -85,7 +86,7 @@ The first boot takes longer than normal because the device:
 3. Open **`http://192.168.4.1`** in a browser.
 4. You should see the DroidNet Signal Booster dashboard.
 
-<!-- screenshot:dashboard-first-connection - Dashboard on first connection over the Booster's own hotspot: Access Point mode at 192.168.4.1, the default name droidnet and no optional features on yet -->
+<!-- screenshot:dashboard-first-connection - Dashboard on first connection over the Booster's own hotspot: Access Point mode at 192.168.4.1, the default name droidnet and no optional feature switched on yet (only the always-offered Display and WCB Wizard) -->
 ![DroidNet dashboard after first connection showing AP mode and system health](images/dashboard-first-connection.png)
 
 ## Multiple Devices and Names
