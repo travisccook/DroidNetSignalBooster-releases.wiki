@@ -37,7 +37,7 @@ See [[Network-Modes]] for when to use each mode.
 | Control           | Notes                                                                                                                        |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Name              | Letters, numbers and hyphens only. The Booster answers at `name.local`, and the Droid tab and the Comlink app show this name |
-| **Update Name**   | Applies the name                                                                                                             |
+| **Update Name** | Asks you to confirm the new address and warns that the old one stops working, so other Boosters in the droid may need updating. If another device on the network already answers to that name, the Booster adds a number (for example `c2-body-02`); the message after renaming shows the address it took. Leaving the field empty resets to the automatic name |
 | **Reset Default** | Goes back to the automatic name: `droidnet`, or `droidnet-02`, `droidnet-03` and so on when another device on the network already has it |
 
 Give each Booster in your droid its own name.
@@ -60,14 +60,14 @@ A line under the description, **Hotspot program**, says whether the Booster runs
 For a droid with more than one Booster. One Booster is the **lead**: it saves its hotspot on the other Boosters you pick and sets their fallback timeouts, so in the field they all join its hotspot.
 
 - A Booster on its own shows **Make this booster the droid's lead**. The button is disabled until the Droid tab has found other Boosters to choose from.
-- The lead shows its hotspot name and each member with its state (**Synced**, **Waiting to reach it**, or why it cannot sync), plus **Sync now**, **Change members** and **Stop being the lead**.
+- The lead shows its hotspot name and each member with its state (**Synced**, **Waiting to reach it**, **Left the droid**, or why it cannot sync), plus **Sync now**, **Change members** and **Stop being the lead**.
 - A member shows its lead and the lead's hotspot, and a **Leave** button.
 
 The lead uses a 30 second fallback timeout and its members 120 seconds; a note under the timeout field says so. See [[Multi-Booster-Droids]].
 
 ### Wi-Fi Networks
 
-- **Remembered Networks**: the Booster tries these in order, top first, in Client mode. Each shows whether it is **Connected**, **In range** or **Not in range**. Use the arrows (**Try earlier**, **Try later**) to reorder them, **Connect** to join one now, or **Forget** to remove it (after a confirmation).
+- **Remembered Networks**: the Booster tries these in order, top first, in Client mode. Each shows whether it is **Connected**, **In range** or **Not in range** (in AP mode every row shows **Saved** instead and there is no **Connect** button). Use the arrows (**Try earlier**, **Try later**) to reorder them, **Connect** to join one now, or **Forget** to remove it (after a confirmation).
 - **Available Networks**: click **Scan**, pick a network, enter its password under **Connect to Network** (with a **Show** button) and click **Connect**. **Cancel** closes the form.
 - **Fallback to Access Point**: **Connection timeout** (10 to 300 seconds, default 60). If no remembered network connects in this time, the Booster starts its own hotspot so you can still reach it. Click **Save Timeout**.
 
@@ -109,7 +109,7 @@ If Tailscale is not installed, the card says so. You can share the Booster with 
 
 ### Optional Features
 
-Turn on the hardware this Booster works with. A feature that is off hides its tab. Each switch below opens its tab when on.
+Turn on the hardware this Booster works with. A feature that is off hides its tab. Most switches open a tab when on.
 
 <!-- screenshot:config-feature-management - Optional Features card showing WCB, Comlink, Maestro, and Victron toggles -->
 
@@ -136,7 +136,7 @@ Shown while **WCB Management** is on.
 Tick each USB device that is a WCB: it then shows in the WCB tab and in the Maestro tab's serial-command targets. Everything saves as you change it.
 
 - **Always-on** keeps a WCB's serial link open in the background. Stream triggers, the Victron responder and the SHADOW button map need it. Once on, a baud rate selector appears for that board.
-- Each board shows its state: **Running** (with uptime and traffic), **Paused: WCB Wizard connected**, **Listener not connected**, or **Starts after a restart** when a change waits for the next restart.
+- Each board shows its state: **Running** (with uptime and traffic), **Paused: WCB Wizard connected**, **Listener not connected**, **Starts after a restart** or **Stops after a restart** when a change waits for the next restart, and "Running at N baud · M after a restart" when only the baud rate waits. Listeners only start and stop at boot.
 - The badge at the top shows how many listeners are running; **Reload** refreshes the list.
 - Always-on is tied to the USB port. Keep each WCB in the same port; if you move one, turn always-on on again for its new port and **Forget** the old one.
 
@@ -183,7 +183,7 @@ Shows how much space is free and a bar of what is using it: **Revert copies**, *
 
 ### System Reboot
 
-**Reboot Device** restarts the Booster after a confirmation. Everyone is disconnected; wait 30 to 60 seconds before reconnecting. You may need to rejoin the DroidNet Wi-Fi network.
+**Reboot Device** restarts the Booster after a confirmation. Everyone is disconnected; wait 30 to 60 seconds, then refresh the page.
 
 ## Related pages
 

@@ -7,7 +7,7 @@ The Firmware tab flashes firmware to an Arduino or an ESP32 board plugged into t
 - **Arduino** boards take a `.hex` file: Uno, Nano, Mega, Leonardo and Micro.
 - **ESP32** boards take a `.bin` file: ESP32, ESP32-S2, ESP32-S3 and ESP32-C3.
 
-> **Flashing a WCB?** Use **WCB Wizard → Update FW** (see [[WCB-Wizard]]) instead. It keeps the board's settings and firmware channel; flashing from this tab does not. The Firmware tab warns you if you try (see [A WCB target](#a-wcb-target) below).
+> **Flashing a WCB?** Use **WCB Wizard → Update FW** (see [[WCB-Wizard]]) instead. It keeps the board's configuration and firmware channel; this tab does not look after them, and a merged ESP32 image erases the board's stored settings. The Firmware tab warns you if you try (see [A WCB target](#a-wcb-target) below).
 
 <!-- screenshot:firmware-overview - Firmware tab showing device dropdown, file selector, board type, and flash button -->
 
@@ -16,8 +16,8 @@ The Firmware tab flashes firmware to an Arduino or an ESP32 board plugged into t
 ## Flash a board
 
 1. Plug the board into the Booster's USB port.
-2. Choose it under **Target Device**. Each entry shows the device name and its port, for example `Arduino Uno (/dev/ttyUSB0)`. When several identical boards are plugged in, each name carries its USB port, for example `CH340 (port 1-1.3)` (see [[USB-Devices-Tab]]). A device that a VirtualHere client is using shows **(in use remotely)**.
-3. Click **Choose File** and pick the `.hex` or `.bin` file.
+2. Choose it under **Target Device**. Each entry shows the device's name with its USB port, then its serial port, for example `CH340 (port 1-1.3) (/dev/ttyUSB0)`. A name you gave it on the [[USB-Devices-Tab]] replaces the first part. A device that a VirtualHere client is using shows **(in use remotely)**.
+3. Under **Firmware File**, pick the `.hex` or `.bin` file.
 4. Set **Board Type** (see below).
 5. For an ESP32 `.bin`, read the **ESP32 Binary Analysis** card. If it shows a warning, tick **I understand the risks and want to proceed**.
 6. Click **Flash Firmware**.
@@ -32,21 +32,21 @@ While it flashes, the page disconnects the Serial tab (and the WCB tab, if it is
 | **Arduino Uno**, **Arduino Nano**, **Arduino Mega**, **Arduino Leonardo**, **Arduino Micro** | The matching Arduino               |
 | **ESP32**, **ESP32-S2**, **ESP32-S3**, **ESP32-C3**                                          | The matching ESP32 chip            |
 
-**Choose the board type yourself when you know it.** Auto-detect only ever talks to the board you selected, but for an Arduino it tries several baud rates, and if it cannot read the board's signature it falls back to trying Uno, Nano, Mega and Leonardo in turn. That is slower and partly a guess; choosing the type skips it. Auto-detect is fine for an ESP32.
+**Choose the board type yourself when you know it, and do not use Auto-detect for an Arduino.** For an Arduino, Auto-detect can also open the USB port of another board on the Booster, which restarts that board (SHADOW's Mega, for example), and if it cannot read the board's signature it falls back to guessing Uno, Nano, Mega and Leonardo in turn. Choosing the type skips all of that. For flashing an ESP32, Auto-detect is fine.
 
 For example, flash the Mega on SHADOW with **Arduino Mega** chosen (see [[SHADOW-Tab]]).
 
 ### Detect Board Only
 
-**Detect Board Only** identifies the selected board without flashing it, and fills **Board Type** with the result. Run it first when you are not sure what is plugged in. The console shows an Arduino's board type, chip, programmer and baud rate, or an ESP32's chip, flash size and flash mode.
+**Detect Board Only** identifies the selected board without flashing it, and fills **Board Type** with the result. Use it only when you are not sure what is plugged in, and with the same care as Auto-detect: for an Arduino it can open another board's port and restart that board, and it starts with the Arduino check even for an ESP32. The console shows an Arduino's board type, chip, programmer and baud rate, or an ESP32's chip, flash size and flash mode.
 
 ### A WCB target
 
-When WCB Management is on and you have ticked a board as a WCB in Config → Features → WCB Boards (see [[Config-Tab]]), its entry in **Target Device** ends with **(WCB)** and a warning appears: "This board is a WCB. Use WCB Wizard → Update FW instead." If you click **Flash Firmware** anyway, the Booster asks "Flash a WCB from the Firmware tab?"; choose **Flash anyway** to continue.
+When WCB Management is on and you have ticked a board as a WCB in Config → Features → WCB Boards (see [[Config-Tab]]), its entry in **Target Device** ends with **(WCB)** and a warning appears: "This board is a WCB. Use WCB Wizard → Update FW instead: it keeps the board's configuration and firmware channel." If you click **Flash Firmware** anyway, the Booster asks "Flash a WCB from the Firmware tab?"; choose **Flash anyway** to continue.
 
 ### The HCR's USB port
 
-The HCR vocalizer's USB port cannot be flashed from this tab. The Booster refuses and says the port is managed from the HCR tab (see [[HCR-Tab]]).
+The HCR vocalizer's USB port cannot be flashed from this tab. The Booster refuses to flash it; the HCR is managed from the HCR tab (see [[HCR-Tab]]).
 
 ## ESP32 binary analysis
 
@@ -82,6 +82,7 @@ A **Binary Analysis** list names each file's type. When the main file is not a m
 - Try a different USB cable; some are charge-only.
 - Try a different USB port, or a powered USB hub for boards that draw a lot of power.
 - Check the board is powered, then look for it on the [[USB-Devices-Tab]].
+- **Target Device** lists only Arduino-type devices: boards on an Arduino, CH340, FTDI, CP210x or Prolific USB chip, or with "Arduino" in the product name. A board on another USB chip shows on the USB Devices tab but not here.
 
 ### Flash fails
 

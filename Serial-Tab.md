@@ -14,11 +14,11 @@ The Serial tab is a serial monitor for the USB devices plugged into the Signal B
 2. Check the **Baud Rate**: 9600, 19200, 38400, 57600 or 115200 (115200 is the default).
 3. Click **Connect**.
 
-The button becomes a red **Disconnect**. A badge above the output shows the state: **Connected** (green), **Disconnected** (grey) or **Error** (red). A device that a VirtualHere client is using shows **(in use remotely)** in the list.
+The button becomes a red **Disconnect**. A badge above the output shows the state: **Connected** (green), **Disconnected** (grey) or **Error** (red). Connecting also closes the WCB tab's live connection. A device that a VirtualHere client is using shows **(in use remotely)** in the list.
 
 ### Saved baud rate
 
-The Booster remembers the last baud rate that worked for each device. The device list shows it, for example `Arduino Uno (/dev/ttyUSB0) - 115200 baud`, and choosing that device sets **Baud Rate** to match. You can still change it before you connect. The rate is saved per physical USB port (or per serial number, when the board has one), so a board moved to another port may need its rate set again.
+The Booster remembers the baud rate you last connected at for each device, by the USB port it is plugged into. The device list shows it after the name, for example `Arduino Uno (/dev/ttyUSB0) - 115200 baud` (a device you have not renamed shows its USB port in the name too), and choosing that device sets **Baud Rate** to match. You can still change it before you connect. A board moved to another port may need its rate set again.
 
 ### Ports an always-on WCB listener owns
 
@@ -37,12 +37,11 @@ While the [[WCB-Wizard]] is connected to a board it has exclusive control of the
 - Lines arrive as the device sends them. Your own commands are shown with a `> ` prefix, in blue; received data has no prefix.
 - Commands that arrive through Comlink are shown with a green `⚡ ` prefix (see [[Comlink-Tab]]).
 - Warnings, such as lost or corrupted data, appear in amber.
-- When you connect, the Booster first replays the recent history it has kept, then prints `--- End of history, live output follows ---`.
 - The window keeps the newest 500 lines.
 
 ### Timestamps
 
-Tick **Timestamps** to show the time before each line, like `[10:32:14]`. It is on by default and your choice is remembered in your browser. The times come from the Booster, not from your computer, so they show when the Booster received the line. If the Booster's clock and your computer's clock differ by more than 5 seconds, an amber badge appears, for example "device clock 2h behind — times shown are device time".
+Tick **Timestamps** to show the time before each line, like `[10:32:14.123]`. It is on by default and your choice is remembered in your browser. The times come from the Booster, not from your computer, so they show when the Booster received the line. If the Booster's clock and your computer's clock differ by more than 5 seconds, an amber badge appears, for example "device clock 2h behind — times shown are device time".
 
 ### Auto-scroll and size
 
