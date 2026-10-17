@@ -1,136 +1,123 @@
-# Cantina Studio: Sessions, Panels, and the Library
+# Cantina Studio: Sessions, Setup and the Library
 
-This page covers where your Cantina Studio work lives: the panel layout, sessions on the
-device, and the three different ways to keep an animation — saving a session, saving to
-the Maestro's Sequence Library, and exporting a file.
+This page covers where your Cantina Studio work lives: the panel setup, sessions on the Booster, and the ways to keep an animation: saving the session, saving to the Maestro's Sequence Library, or exporting a file.
 
 For the editing tools themselves, see [[Cantina-Studio-Timeline-and-Editing]].
 
-## Panel configuration and groups
+## Setup
 
-The **Panel Configuration** section (at the top of Cantina Studio) is a one-time setup
-that decides which panels get animated and how they move together. Each panel maps
-to a Maestro channel, numbered starting at **CH0**.
+**⚙ Setup** in the top bar holds the settings you change rarely. It opens by itself the first time, until you click **Accept Configuration**.
 
-<!-- screenshot:studio-panel-config - The Panel Configuration section showing panels grouped with color indicators -->
-![Panel Configuration showing panels assigned to groups with color indicators](images/studio-panel-config.png)
+<!-- screenshot:studio-panel-config - The Setup dialog: the Panel Configuration list grouped by panel group with the 6 of 8 enabled summary and Accept Configuration, the Beat detection engine, and Refresh config from device -->
 
-Each panel can be assigned to one of five groups: **Pie Panels**, **Dome Panels**,
-**Group A**, **Group B**, or **Group C**. Each group has its own color indicator in the
-panel grid.
+![The Setup dialog with the panel list, beat detection engine and Refresh config button](images/studio-panel-config.png)
 
-Panels in the same group move together, which is what makes coordinated effects like
-waves and chases look right.
+**Panel Configuration** lists the panels Cantina Studio can animate, grouped by panel group, with an "enabled" count such as "6 of 8 enabled". Each panel is a Maestro channel, numbered from CH0. Each group has **All** and **None** buttons, and **Select All** and **Clear All** below the list work on every panel (Select All only ticks panels that have a group).
 
-> **Note:** You must **assign a group before enabling a panel**. If you try to enable a
-> panel that has no group, Cantina Studio blocks it and shows a reminder
-> ("Assign a group (Pie, Dome, or Group A/B/C) before enabling this panel"), and
-> highlights the group dropdown.
+- The groups are **Pie Panels**, **Dome Panels**, **Group A**, **Group B** and **Group C**. Panels in the same group move together, which is what makes waves and chases look right.
+- A panel needs a group before you can enable it. If you try without one, Cantina Studio reminds you to assign a group and highlights the group menu.
+- A channel set to Output or Input on the Maestro tab is marked **non-servo** and is skipped.
+- **Accept Configuration** closes the dialog and remembers that you have set up. It checks that at least one panel is enabled and that every enabled panel has a group.
 
-Use **Select All** / **Clear All** to toggle panels in bulk (Select All only enables
-panels that already have a group), and **Accept Configuration** to collapse the section.
-The summary (for example "6 of 8 enabled") reflects your current selection. You can
-expand the section again at any time to make changes.
+Cantina Studio takes the panel list, each channel's servo travel and its group from the Maestro, and re-reads them every time it generates an animation. Make lasting changes on the Maestro tab: set a channel's **Studio Group** to **Not a panel** to leave it out. A change you make to a panel in Setup lasts only until Cantina Studio next re-reads the Maestro.
 
-The same panel groups are configured per channel on the **Maestro** tab (in the channel
-configuration), so Cantina Studio and the Maestro tab share one layout for a device.
+**Beat detection** picks the engine: **On-Device**, **Signal Booster** or **Auto**. See [[Cantina-Studio-Generating-Animations]].
+
+**Refresh config from device** pulls the Maestro's current servo travel and groups straight away and reports what changed.
 
 ## Sessions
 
-A **session** is your whole Cantina Studio project — the uploaded audio, detected beats,
-sections, generated frames, and your edits. Sessions are stored **on the device**, and
-they include the audio file, so you can reopen a project later and keep working.
+A **session** is a whole Cantina Studio project: the song, the detected beats, the sections, the generated frames and your edits. Sessions are stored on the Booster, song included, so you can reopen one later and keep working. Cantina Studio also reopens the session you were last in when you come back.
 
-<!-- screenshot:studio-sessions - The Sessions list with Load/Rename/Delete rows and the save controls -->
-![The Sessions list with Load, Rename, and Delete actions and the unsaved-changes indicator](images/studio-sessions.png)
+<!-- screenshot:studio-sessions - The session menu open under the session name in the top bar, with New session, Open…, Save as… and Rename… -->
 
-The **Sessions** section lists your saved projects, each with **Load**, **Rename**, and
-**Delete**. A small indicator next to the "Sessions" heading appears when you have
-unsaved changes.
+![The session name in the top bar with its menu](images/studio-sessions.png)
 
-The buttons below the list manage the current project:
+The session controls sit at the top of the page:
 
-- **New Session** — start a fresh project.
-- **Save** — save the current session. (Available once a session exists.)
-- **Save As** — save the current work as a new, separate session, leaving the original
-  untouched. (`Ctrl`+`Shift`+`S`.)
-- **Export** — download the session as a `.json` file (for backup or moving it to
-  another device).
-- **Import** — load a session from a `.json` file.
+- **The session name** (or **Untitled**) opens a menu: **New session**, **Open…**, **Save as…** and **Rename…**.
+- A dot beside it shows you have unsaved changes.
+- **Save** saves the session (`Ctrl`+`S`). It is greyed out until a song is loaded, and again once there is nothing new to save.
 
-> **Note:** Save (`Ctrl`+`S`) updates the existing session in place. Save As creates a
-> copy under a new name — use it when you want to branch off without overwriting the
-> original.
+The first **Save** of a new session asks for a name, with the song's file name suggested, and stores a copy of the song with it. After that, **Save** updates the session in place. **Save as…** (`Ctrl`+`Shift`+`S`) saves a new, separate session and leaves the original alone. If the name is taken it asks before overwriting.
 
-### Auto-save and recovery
+Cantina Studio also saves an already-saved session by itself about every 30 seconds while it has unsaved changes.
 
-Cantina Studio auto-saves a session that has unsaved changes roughly every 30 seconds
-(once the project has been saved at least once and has audio loaded). When you reopen
-Cantina Studio it can restore your last session, so an interrupted edit is not lost.
+**New session** starts an empty project, and asks first if you have unsaved changes.
 
-## Three ways to keep an animation
+### Open a session
 
-It helps to understand that **Save to Library** and **Export** are two different
-destinations:
+**Open…** shows your saved sessions. Each row gives the name, the length, the BPM, the number of sections and when it was saved. The session you are in carries an **Open now** badge.
 
-| Action | Where it goes | Use it to... |
-| --- | --- | --- |
-| **Save** / **Save As** (Sessions) | Session storage on the device | Keep working on the project later (audio + edits) |
-| **Save to Library** | The Maestro's Sequence Library on the device | Make the animation a sequence you can sync to the Maestro and play standalone |
-| **Export** | A file downloaded to your computer | Back up, share, or import the animation elsewhere |
+- Type in the filter box to narrow the list by name.
+- Click a row to select it, then **Open**, **Rename** or **Delete**. Double-click a row, or press `Enter`, to open it. **Delete** asks you to confirm.
+
+If the Maestro's servo settings have changed since the song was generated, opening a session tells you which channels differ and suggests regenerating.
+
+## Keeping an animation
+
+**Save**, **Save to Library** and **Export** go to three different places.
+
+| Action                  | Where it goes                      | Use it to                                                                             |
+| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------- |
+| **Save** / **Save as…** | Session storage on the Booster     | Keep working on the project later (song and edits)                                    |
+| **Save to Library**     | The Maestro tab's Sequence Library | Make the animation a sequence you can run, trigger from a WCB, or sync to the Maestro |
+| **Export ▾**            | A file downloaded to your computer | Back up, share or move it                                                             |
 
 ### Save to Library
 
-The header's **Save to Library** button saves the generated animation as a named
-sequence in the device's Sequence Library (the same library the Maestro tab uses). If a
-sequence with that name already exists, Cantina Studio asks what to do:
+**Save to Library** in the top bar appears once a Maestro is selected. It asks for a **Sequence Name** (the session's name is suggested) and saves the animation as a sequence in the Sequence Library. Cantina Studio keeps the session's song and beats with it. If a sequence with that name already exists, it asks:
 
-- **Cancel** — do nothing.
-- **Save as New** — keep both; save under the chosen name as a separate sequence.
-- **Overwrite** — replace the existing sequence's frames.
+- **Cancel**: do nothing.
+- **Save as New**: save it as a separate sequence.
+- **Overwrite**: replace the existing sequence's frames.
 
-### Export formats
+If the song was cropped and the beats are out of date, it warns you first but doesn't stop you.
 
-The **Export** section (at the bottom) downloads the *animation* as a file. Choose a
-format, then click **Download** (or **Preview** to see it first):
+Find the sequence on the Maestro tab, where you can run it, give it a **Trigger** name for the WCB, tick **Sync** and press **Sync to Device** to put it on the Maestro for standalone playback, or open its version history to restore an earlier version. Syncing overwrites the Maestro's onboard memory with the library's synced sequences. All of that is covered in [[Maestro-Tab]]. The sequence's **Studio** button there opens it back in Cantina Studio.
 
-| Format | File | What it is |
-| --- | --- | --- |
-| **JSON (for Signal Booster import)** | `.json` | The animation in Signal Booster's own format — import it back into a booster |
-| **Maestro Script (.txt)** | `.txt` | A Maestro script you can use directly |
-| **CSV Spreadsheet** | `.csv` | One row per frame with each channel's position — for inspection or external tools |
+Saving to the library and syncing are separate steps, and a Maestro must be connected for both.
 
-## Syncing a sequence to the device
+### Export
 
-Once an animation is in the Sequence Library (via **Save to Library**), you sync it to
-the Maestro from the **Maestro** tab's Sequence Library. Syncing writes the sequence into
-the Maestro's onboard memory so it can play standalone (triggered without the web
-interface).
+The **Export ▾** menu has two groups of items.
 
-- Mark a sequence's **sync to device** toggle to include it; the library shows the
-  subroutine index each synced sequence will get on the device.
-- The Signal Booster warns you that syncing **overwrites the Maestro's onboard memory**,
-  and tells you how many already-synced sequences will be replaced, before it proceeds.
-- After a code or library change, the synced state can fall out of date — the booster
-  detects that the device no longer matches the library and prompts you to re-sync.
+**The animation as a file** (greyed out until an animation exists):
 
-> **New in 2.1:** richer multi-section songs now fit on the Maestro. Songs with several
-> sections, multiple panel groups, and smooth sine / breathing motion are stored on-device
-> **with their curves intact**, so they play standalone the way they look in the preview.
+| Item                                          | File                     | What it is                                                                    |
+| --------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------- |
+| **Download JSON (for Signal Booster import)** | `maestro-animation.json` | The animation in the Booster's own format                                     |
+| **Download Maestro script**                   | `maestro-animation.txt`  | A Maestro script                                                              |
+| **Download CSV**                              | `maestro-animation.csv`  | One row per frame with each channel's position, for inspection or other tools |
+| **View Maestro script**                       |                          | Shows the script in a window you can copy from (once a Maestro is selected)   |
 
-### Version history
+**The whole session as a file:**
 
-Each time a library sequence is updated, the previous version is kept. From the Sequence
-Library you can open a sequence's **Version History** and **Restore** an earlier version
-(each entry shows its version number, frame count, and when it was saved).
+- **Export session file…** downloads the session, song included, as a `.json` file for backup or to move it to another Booster.
+- **Import session file…** loads such a file as a new session named after the original with "(imported)" added. Find it under **Open…**.
 
-> **Note:** Saving to the library and syncing are not the same step. Saving puts the
-> animation in the library; syncing pushes the library's flagged sequences into the
-> Maestro's memory. A device must be connected for both.
+## Sounds from the droid
 
-## Related Pages
+**Load song ▾ → From HCR or CHiRP…** loads a sound that is already on your droid's HCR or CHiRP as the song. See [[Cantina-Studio-Generating-Animations]].
 
-- [[Cantina-Studio]] - Overview and getting started
-- [[Cantina-Studio-Generating-Animations]] - Audio, beat detection, and patterns
-- [[Cantina-Studio-Timeline-and-Editing]] - The timeline, frame editor, and live preview
-- [[Maestro-Tab]] - The simple frame-and-delay sequence recorder
+Going the other way, **✂ Crop** opens the crop editor, which can send a cropped song to the HCR's sound list or to the CHiRP's card as well as save it back. See [[Media-Editor]].
+
+## Troubleshooting
+
+**Save is greyed out.** It needs a loaded song, and it stays greyed while there is nothing new to save.
+
+**Crop is missing.** It appears only for a saved session whose song is on the Booster. Save first.
+
+**"Audio file missing" when opening a session.** The session opens without its song. Load the song again.
+
+**Opening a session warns that servo settings changed.** The animation still holds the old travel and groups. Press **🎲 Re-roll…** or use a section tool to rebuild it with the Maestro's current settings.
+
+**Save to Library says the sequence exists.** Choose **Save as New** to keep both, or **Overwrite** to replace the old one.
+
+## Related pages
+
+- [[Cantina-Studio]]: overview and getting started
+- [[Cantina-Studio-Generating-Animations]]: loading a song, beat detection, sections, patterns and Re-roll
+- [[Cantina-Studio-Timeline-and-Editing]]: the timeline, frame editor and serial commands
+- [[Maestro-Tab]]: the Sequence Library, Sync and Triggers
+- [[Media-Editor]]: cropping a song

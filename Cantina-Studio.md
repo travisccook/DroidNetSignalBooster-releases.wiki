@@ -1,15 +1,14 @@
 # Cantina Studio
 
-Cantina Studio is an offline, music-synced servo animation studio. Load a song, let
-it detect the beat, and Cantina Studio automatically builds a panel animation that
-moves your servos in time with the music. You can then fine-tune the animation, save it
-on the device, and sync it to your Maestro for standalone playback.
+## What it does
 
-Everything runs locally on your Signal Booster (or fully in your browser) — no internet
-and no cloud service are required.
+Cantina Studio builds music-synced servo animations for your Maestro. Load a song and it finds the beats, splits the song into sections, picks a movement pattern for each and generates an animation that opens and closes your panels in time with the music. You can then fine-tune it, play it on the real servos, save it to the Maestro's Sequence Library, or export it as a file. It can also fire WCB commands on chosen beats.
 
-<!-- screenshot:studio-overview - Cantina Studio editor with audio loaded, beats detected, and an animation generated -->
-![Cantina Studio with an audio file loaded, beats detected, and an animation generated](images/studio-overview.png)
+Cantina Studio runs from your Signal Booster, so it needs no internet connection. The song plays in your browser.
+
+<!-- screenshot:studio-overview - Cantina Studio with a song loaded, beats detected and an animation generated: top bar, song strip, timeline with the Beats, waveform, Animation and Serial lanes, and the Full Animation Overview -->
+
+![Cantina Studio with a song loaded, beats detected and an animation generated](images/studio-overview.png)
 
 ## What you need
 
@@ -23,114 +22,82 @@ and no cloud service are required.
 - **Pololu Maestro:** see [[Maestro-Tab]].
 - **Phone or computer:** opens Cantina Studio; this page.
 
-**Already have WCBs?** Cantina Studio doesn't use them. It talks to the Maestro over USB.
+**Already have WCBs?** Cantina Studio doesn't need them. It talks to the Maestro over USB. WCBs only come in if you attach WCB commands to beats (see [WCB commands](#wcb-commands)).
 
-## Cantina Studio vs. the Maestro tab
+## Set it up
 
-The Signal Booster has two places to build servo animations, and they are meant for
-different jobs:
+1. Connect the Maestro to the Booster and open the [[Maestro-Tab]]. If the tab is missing, turn it on in Config → Features → Optional Features.
+2. In the Maestro tab's channel settings, set each panel servo's **Studio Group**: **Pie Panels**, **Dome Panels**, **Group A**, **Group B** or **Group C**. Channels in the same group move together. A channel left on **Not a panel** is never animated. Cantina Studio reads its panel list, servo travel and groups from the Maestro, so this is where you set them. Channels are numbered from CH0.
+3. Click **Open Studio** at the top of the Maestro tab. Cantina Studio opens at `http://[device].local/studio`. The **← Back to Signal Booster** link in its top bar takes you back.
+4. The first time, **Setup** opens by itself. Check the list of panels, then click **Accept Configuration**. You can reopen it any time with **⚙ Setup**. See [[Cantina-Studio-Sessions-and-Library]].
+5. Optional: in Setup, pick the **Beat detection** engine. The default, **Auto**, suits most songs. See [[Cantina-Studio-Generating-Animations]].
 
-| | Maestro tab | Cantina Studio |
-| --- | --- | --- |
-| Best for | Simple, hand-built sequences | Full beat-aligned animations set to music |
-| How you build | Pose the servos and capture frames, set a delay between each | Upload audio; patterns are generated to the beat |
-| Timing | You set the delay (in milliseconds) per frame | Frames land on detected beats |
-| Audio | None | Drives the whole animation |
+Cantina Studio picks the first Maestro it finds. If you have several, choose one in the device selector next to the title; its dot is green while it is connected.
 
-Use the **Maestro tab** when you just want a few frames with delays between them. Use
-**Cantina Studio** when you want an animation that dances to a track. See
-[[Maestro-Tab]] for the simple frame recorder.
+Cantina Studio needs a Maestro with at least one panel set up. It takes its panels from the Maestro, so with none connected there is nothing to animate.
 
-> **Note:** Cantina Studio works fully standalone. You can build and export an entire
-> animation without ever connecting a device — connect one only when you want Live
-> Preview or want to sync a sequence to the Maestro.
+## The Cantina Studio screen
 
-## Opening Cantina Studio
+| Where                   | What is there                                                                                                                                                                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top bar                 | The device selector, the session menu and **Save**, **Save to Library** (once a Maestro is selected), **Export ▾**, **⚙ Setup**, the **?** help menu and the light/dark button.                                                                            |
+| Song strip              | The song's name and length, its **BPM** with **Tap** and **Set**, the time signature, the beat and frame counts, and an **ⓘ** with the detection details. On the right: **Load song ▾**, **✂ Crop**, **🎲 Re-roll…** and a **⋯** menu with **Start over**. |
+| Play row                | Skip back, Play/Pause, **Stop**, skip forward, the time, **Live Preview**, a progress bar, **Undo** and **Redo**.                                                                                                                                          |
+| Timeline                | The **Beats** track, the waveform, the **Animation** track with one row per panel group, and the **Serial** lane. Zoom buttons, a minimap and **Follow** sit above it.                                                                                     |
+| Tools row               | Under the timeline: **Beats** (Detect, Tap beat, Clear), **Sections** (Add section at playhead, Detect, One pattern for whole song) and **Serial** (+ Command at playhead). **Regenerate** appears here after you edit sections or beats.                  |
+| Full Animation Overview | Every enabled panel across the whole song, with the playhead and the section markers, at the bottom. It appears once an animation exists.                                                                                                                  |
 
-1. Open the **Maestro** tab in the web interface.
-2. In the **Maestro Device** card, click the **Studio** button.
+## Everyday use
 
-This opens Cantina Studio at `http://[device].local/studio`. A **← Back to Signal
-Booster** link in the header returns you to the main interface.
+1. **Load a song.** Click **Load song ▾** and choose **From this computer…**, or drop an MP3, WAV or OGG file on the timeline. Cantina Studio detects the beats, picks the sections and patterns and builds the animation for you.
+2. **Play it.** Press Play (or `Space`) to hear the song with the playhead running across the timeline. Turn on **Live Preview** to move the real servos as it plays. Press **Stop** to halt, rewind and de-energize the servos.
+3. **Change it.** Re-roll everything with **🎲 Re-roll…**, or click a section's label on the waveform to change just that section. See [[Cantina-Studio-Generating-Animations]].
+4. **Fine-tune.** Fix beats, split or merge sections, hand-edit single frames and attach serial commands. See [[Cantina-Studio-Timeline-and-Editing]].
+5. **Keep it.** **Save** the session to the Booster, **Save to Library** for the Maestro's Sequence Library, or use **Export ▾**. See [[Cantina-Studio-Sessions-and-Library]].
 
-## Selecting a device
+The sun/moon button in the top bar switches between light and dark. Cantina Studio follows your system setting the first time and remembers your choice afterward. The **?** menu has **Getting started** and **Keyboard shortcuts** (also the `?` key).
 
-The header has a device selector next to the title. Pick the Signal Booster / Maestro
-you want to work with. The status dot turns green when a device is connected.
+## Cantina Studio or the Maestro tab
 
-You do not have to choose a device to design an animation — Cantina Studio loads your
-panel layout and works offline. A device connection is only needed for:
+The Signal Booster has two places to build servo animations.
 
-- **Live Preview** — watch the animation play on your connected servos as the song plays.
-- **Save to Library** and **Refresh Config** — read and write sequences and servo
-  settings on the device.
+|               | Maestro tab                                                   | Cantina Studio                                  |
+| ------------- | ------------------------------------------------------------- | ----------------------------------------------- |
+| Best for      | Simple, hand-built sequences                                  | Full beat-aligned animations set to music       |
+| How you build | Pose the servos and capture frames, with a delay between each | Load a song; patterns are generated to the beat |
+| Timing        | You set the delay per frame                                   | Moves land on the detected beats                |
+| Audio         | None                                                          | Drives the whole animation                      |
 
-## The workflow at a glance
+Use the Maestro tab for a few frames with pauses between them. Use Cantina Studio for an animation that dances to a track. Both end up in the same Sequence Library. You can also open a library sequence in Cantina Studio from its **Studio** button on the Maestro tab: a sequence saved from Cantina Studio reopens with its song and beats, and any other opens with its frames only.
 
-1. **Configure Panels** (one-time) — choose which panels to animate and which
-   group each belongs to. See [[Cantina-Studio-Sessions-and-Library]].
-2. **Load Audio** — drop in an MP3, WAV, or OGG file.
-3. **Auto-Generate** — beats are detected and an animation is generated automatically
-   the moment audio loads. See [[Cantina-Studio-Generating-Animations]].
-4. **Edit** — tune beats, drag sections, lock channels, and hand-edit frames on the
-   zoomable timeline. See [[Cantina-Studio-Timeline-and-Editing]].
-5. **Save / Sync / Export** — save the project as a session on the device, save the
-   animation to the Maestro's Sequence Library, or export a file. See
-   [[Cantina-Studio-Sessions-and-Library]].
+## WCB commands
 
-## The 18 animation patterns
+Two things connect Cantina Studio to WCB commands:
 
-Cantina Studio ships with 18 movement patterns. Each one is a beat-aligned recipe — one
-position change per beat — so the moves stay physically achievable on real servos. Pick
-one from the **Animation Pattern** dropdown; a small preview animation is shown next to
-each name.
+- **Play a saved animation from a WCB.** Save the animation to the library, then give it a **Trigger** name in the Maestro tab's Sequence Library. Sending `@A` plus that name from a WCB, a controller button or the Serial tab plays it, and `@Astop` halts it. The setup is covered once in [[Automating-with-WCB-Commands]].
+- **Fire WCB commands on beats.** The Serial lane puts commands on beats of the song. **Send to WCB live** sends them to a WCB as the playhead passes, and **Copy WCB Timer String** copies them as one WCB timer string. See [[Cantina-Studio-Timeline-and-Editing]].
 
-<!-- screenshot:studio-pattern-catalog - Animation Pattern dropdown showing the icon, name, and description for all 18 patterns -->
-![The Animation Pattern picker showing all 18 patterns with previews](images/studio-pattern-catalog.png)
+## Troubleshooting
 
-A sample of the available patterns:
+**Cantina Studio opens with no panels, or says the device has no panel configuration.** No channel has a Studio Group yet. Set at least one on the Maestro tab (step 2 above), then press **Refresh config from device** in **⚙ Setup**.
 
-| Pattern | What it does |
-| --- | --- |
-| Buildup | One panel opens, then two, then three... until all are open, then close |
-| Burst | All panels pop open at once, hold, then all close at once |
-| Chase | Panels chase in sequence (1–4 at a time) |
-| Breathe | Smooth sine wave — all panels rise and fall together |
-| Wave | Continuous oscillation — all panels smoothly up and down in sync |
-| Scatter | Chaotic — each panel runs on its own rhythm |
+**Live Preview is greyed out.** It needs a Maestro selected in the device selector with its panels loaded. If the Maestro's channel settings can't be read, Cantina Studio shows an error and the selector goes back to **Select Device…**.
 
-See [[Cantina-Studio-Generating-Animations]] for the full 18-pattern catalog with descriptions.
+**A panel is marked "non-servo" and doesn't move.** Its channel is set to Output or Input on the Maestro tab. Cantina Studio skips those channels.
 
-> **Note:** Channels are numbered starting at **CH0** (CH0, CH1, ... CH7), matching the
-> Maestro's physical channel numbers. Cantina Studio never renumbers them.
+**The servos don't move during playback.** Check **Live Preview** is on and that the Maestro is in USB Dual Port mode. The Maestro tab warns you if it isn't. See [[Maestro-Tab]].
 
-## Mood, energy, and variety
+**Save to Library is missing.** It appears once a Maestro is selected.
 
-Beyond the base pattern, three controls shape the feel of the animation:
+**The first load takes a moment.** Cantina Studio shows a loading cover while it connects to the Booster, finds the Maestros, loads your panel setup and reopens your last session.
 
-- **Mood Modifier** — *None*, *Excited* (faster, wider openings), *Calm* (slower,
-  subtler), *Dramatic* (snaps to full open/close), or *Playful* (irregular timing).
-- **Apply energy modulation from beat intensity** — when checked (the default), louder
-  beats produce larger movements and quieter beats produce smaller ones.
-- **Regenerate** — re-roll the patterns, moods, and parameters with an adjustable
-  **Variety Level** (Minimal, Balanced, High, Chaotic).
+Fixes for beats, patterns and saving are on the sub-pages below.
 
-These are covered in detail in [[Cantina-Studio-Generating-Animations]].
+## Related pages
 
-## Light and dark theme
-
-Use the sun/moon button in the header to toggle between light and dark mode. Cantina
-Studio follows your system preference the first time you open it and remembers your
-choice afterward.
-
-## Getting help
-
-- **Help** opens a short *Welcome to Cantina Studio* guide with the four basic steps.
-- **Shortcuts** (or pressing `?`) opens the keyboard shortcut reference.
-
-## Related Pages
-
-- [[Cantina-Studio-Generating-Animations]] - Audio upload, beat detection, and patterns
-- [[Cantina-Studio-Timeline-and-Editing]] - The timeline, frame editor, and live preview
-- [[Cantina-Studio-Sessions-and-Library]] - Sessions, panel groups, saving, and syncing
-- [[Maestro-Tab]] - The simple frame-and-delay sequence recorder
+- [[Cantina-Studio-Generating-Animations]]: loading a song, beat detection, patterns, moods, sections and Re-roll
+- [[Cantina-Studio-Timeline-and-Editing]]: the timeline, beats, frames, serial commands and playback
+- [[Cantina-Studio-Sessions-and-Library]]: Setup, sessions, Save to Library and export
+- [[Maestro-Tab]]: the simple frame-and-delay recorder and the Sequence Library
+- [[Automating-with-WCB-Commands]]: triggering a saved animation from a WCB
+- [[Media-Editor]]: cropping a song

@@ -1,137 +1,119 @@
 # Cantina Studio: Timeline and Editing
 
-Once an animation is generated, Cantina Studio gives you a zoomable timeline for fine
-editing — tweaking individual beats, dragging section boundaries, locking channels,
-and hand-editing the position of every panel. This page covers those editing tools and
-the live playback.
+Once an animation is generated, Cantina Studio gives you a zoomable timeline for fine editing: fixing beats, splitting sections, hand-editing frames, holding panels still and attaching WCB commands to beats. This page covers those tools and playback.
 
-For how animations get generated in the first place, see
-[[Cantina-Studio-Generating-Animations]].
+For how animations get generated in the first place, see [[Cantina-Studio-Generating-Animations]].
 
-## The Waveform & Beats area
+## The timeline
 
-The **Waveform & Beats** section stacks three aligned tracks so you can see the music
-and the animation together:
+The tracks stack under one playhead, so you can see which move lands on which beat.
 
-<!-- screenshot:studio-overview-timeline - The Waveform & Beats area showing the beat track, waveform, and animation sparklines -->
-![The waveform, beat track, and animation sparklines aligned on one timeline](images/studio-overview-timeline.png)
+<!-- screenshot:studio-overview-timeline - The timeline: Beats track, waveform with the playhead, Animation track with one row per panel group and the Preview meters, the Serial lane, and the tools row underneath -->
 
-- **Beats** (top) — every detected beat. Orange marks are downbeats (beat 1 of a bar);
-  blue marks are regular beats, sized by their energy.
-- **Waveform** (middle) — the audio itself, with beat markers and a playhead.
-- **Animation** (bottom) — a per-channel sparkline for each enabled panel showing how
-  that channel moves over time, plus a compact live **Preview** meter strip on the
-  right.
+![The beat track, waveform, animation rows and Serial lane aligned on one timeline](images/studio-overview-timeline.png)
 
-A playhead runs across all three tracks during playback so you can see exactly which
-move lands on which beat.
+- **Beats** (top): every detected beat. Orange marks are downbeats (beat 1 of a bar). Blue marks are regular beats, sized by their energy.
+- **Waveform**: the song, with the playhead. Click it to move the playhead. Each section's label sits on it.
+- **Animation**: a row for each panel group showing how its panels move over time, with a compact **Preview** meter strip on the right.
+- **Serial**: the WCB commands attached to beats (see below).
 
-## Zooming and navigating
+The **Full Animation Overview** at the bottom of the page shows every enabled panel across the whole song, with the playhead and the section markers. It appears once an animation exists.
 
-When audio is loaded, a row of zoom controls appears:
+### Zoom and follow
 
-- **−** / **+** — zoom out and in.
-- **Fit** — fit the whole song in view.
-- The **minimap** below the buttons shows the whole song; click or drag it to jump to a
-  spot. Colored bands on the minimap mark sections (in Multi-Section mode).
-- **Follow** — toggle whether the view auto-scrolls to keep the playhead in view during
-  playback.
+When a song is loaded, a row of zoom controls appears above the timeline:
 
-The zoom info readout (for example `0:00 - 0:30`) shows the time window currently in
-view.
+- **−**, **+** and **Fit** zoom out, zoom in and fit the whole song in view. The readout next to them (for example `0:00 - 0:30`) is the time window in view, and a badge names the section under the playhead.
+- The **minimap** shows the whole song with the sections as coloured bands. Click or drag it to jump.
+- **Follow** keeps the view scrolled to the playhead during playback.
+
+## Playback
+
+The play row holds the transport:
+
+- Skip to the start, skip back 10 seconds, **Play/Pause** (`Space`), **Stop**, skip forward 10 seconds, the time, and a progress bar you can click to scrub.
+- **Stop** halts playback, rewinds to the start and de-energizes the servos.
+- **Live Preview** moves the real servos as the song plays, so you can check the animation on the hardware. It needs a Maestro selected in the device selector. Turn it on before Play, or while the song is playing.
+- **Undo** and **Redo** (`Ctrl`+`Z` and `Ctrl`+`Shift`+`Z`) reverse beat, section, frame and lock edits.
+
+Pressing `Esc` while the song plays stops it. Leaving Cantina Studio also stops a running Live Preview.
+
+If you change a servo's travel or Studio Group on the Maestro tab, an animation you already generated keeps the old values. Cantina Studio pulls the current settings every time it generates, and **⚙ Setup → Refresh config from device** pulls them without generating. When you reopen a session whose servo settings have changed, a message names the channels that differ and tells you to regenerate.
 
 ## Editing beats
 
-Click a beat in the **Beats** track to select it, then adjust it with the keyboard:
+Click a beat in the **Beats** track to select it. Then:
 
-| Action | Key |
-| --- | --- |
-| Nudge the beat earlier / later | `←` / `→` |
-| Large nudge | `Shift` + `←` / `→` |
-| Raise / lower the beat's energy | `↑` / `↓` |
-| Toggle downbeat on/off | `D` |
-| Delete the beat | `Delete` |
-| Deselect | `Esc` |
+| Action                           | Key                                   |
+| -------------------------------- | ------------------------------------- |
+| Nudge the beat earlier or later  | `←` / `→`                             |
+| Larger nudge                     | `Shift` + `←` / `→`                   |
+| Raise or lower the beat's energy | `↑` / `↓`                             |
+| Toggle downbeat                  | `D`                                   |
+| Delete the beat                  | `Delete`                              |
+| Edit the beat's frame            | `E`, or click the selected beat again |
+| Deselect                         | `Esc`                                 |
 
-You can also add a beat by tapping along with **Tap Beat** (or the `T` key), align all
-beats to the detected BPM with `G`, and clear all beats with **Clear Beats**. Every edit
-can be undone.
+Under **Beats** in the tools row:
 
-## Editing sections (Multi-Section mode)
+- **Detect** runs beat detection again. It warns you first if you have edited beats by hand.
+- **Tap beat** (`T`) adds a beat at the playhead.
+- **Clear** removes all beats.
 
-In Multi-Section mode you can drag a section boundary directly on the timeline to change
-where one section ends and the next begins. The colored bands on the minimap and the
-current-section badge in the zoom row keep you oriented. After editing sections, use the
-**Regenerate** button to rebuild only the animation for the edited sections.
+**Align beats to BPM** (`G`) opens a dialog that snaps every beat to an even grid. It shows the current average BPM, takes a **Target BPM** from 30 to 300 and has shortcut buttons for 60, 90, 120, 128 and 140.
+
+After beat edits, press **Regenerate** in the tools row to rebuild the animation.
+
+## Editing sections
+
+Section tools are under **Sections** in the tools row: **Add section at playhead**, **Detect** and **One pattern for whole song**. Drag a section's boundary on the waveform to move it, and click a section's label to change its pattern, mood, speed and range, re-roll or lock it, or delete it. All of these are covered in [[Cantina-Studio-Generating-Animations]].
 
 ## Editing a frame
 
-Each beat has a frame — the set of servo positions at that moment. To edit one, select a
-beat and press `E` (or click the beat after an animation is generated) to open the
-**Edit Frame** dialog.
+Each beat has a frame: the position of every enabled panel at that moment. Select a beat and press `E`, or click the selected beat again, to open **Edit Frame**.
 
-In the frame editor you can:
+<!-- screenshot:studio-frame-editor - The Edit Frame dialog showing the time, duration and beat, the four presets, a slider and lock button for each channel grouped by panel group, and Reset to Auto-Generated -->
 
-- **Drag a slider** per channel to set that panel's position. A live preview updates as
-  you drag.
-- Apply a quick **preset** to all channels: **All Open**, **All Closed**, **Alternate**,
-  or **Center (50%)**.
-- **Reset to Auto-Generated** to throw away your edits to that frame and restore the
-  values Cantina Studio originally generated.
-- **Save** your changes, or **Cancel** to discard them.
+In the dialog you can:
 
-Frames you have hand-edited are marked so a later regeneration can warn you before
-overwriting them (you can choose to keep or discard your edits).
+- Drag a slider for each channel (CH0, CH1, …) to set that panel's position. The value is in microseconds, and the little bars at the bottom preview the frame as you drag.
+- Apply a preset to every channel: **All Open**, **All Closed**, **Alternate** or **Center (50%)**.
+- Click **Reset to Auto-Generated** to restore the generated positions. It appears once a frame has been edited.
+- Click **Save**, or **Cancel** to discard.
 
-## Channel locks
+Edited frames are remembered. When you regenerate, Cantina Studio stops with **Edited Frames Detected** and lets you **Preserve Edits**, **Discard Edits** or **Cancel**.
 
-A channel lock pins one panel to a fixed position from a chosen frame onward, so the
-auto-generated motion does not move it. This is useful when you want one panel to hold
-steady (for example, held open) while the rest keep dancing.
+### Channel locks
 
-In the frame editor, each channel row has a lock button:
+Each channel row has a lock button. **Lock** holds that channel at its current value from this frame to the end of the animation, so the pattern no longer moves it. **Unlock** at a later frame releases it, and the generated motion resumes from there. Unlocking at the frame where the lock began removes it entirely. While a channel is locked, its slider is disabled.
 
-- **Lock** (open padlock → closed) — holds the channel's current value through all
-  future frames from this point on.
-- **Unlock** (closed padlock → open) — releases the channel so the animation resumes
-  from this frame. The original generated motion is restored for the now-unlocked range.
+Lock a channel at one frame and unlock it at another to hold a panel open for just part of the song.
 
-While a channel is locked, its slider is disabled and its row is highlighted as locked.
-You can lock or unlock at different frames to create a hold that starts and stops where
-you want it. To clear a lock entirely and let the pattern drive a panel again, unlock it
-at the frame where the lock began; you can also use **Reset to Auto-Generated** on a
-frame to restore the generated positions.
+## Serial commands on beats
 
-> **Note:** When you regenerate, you can choose to respect locks so your locked panels
-> are preserved. See [[Cantina-Studio-Generating-Animations]].
+The **Serial** lane under the Animation track attaches WCB commands to beats, so a song can trigger anything a WCB command controls. It is separate from the servo animation.
 
-## Live Preview and playback
+<!-- screenshot:studio-serial-lane - The Serial lane with command chips on three beats, the Send to WCB live control with its WCB picker, and the Timer readout with Copy WCB Timer String -->
 
-The playback controls under the waveform let you hear the song and watch the animation:
+**Add a command:**
 
-- **Play / Pause** (or `Space`), skip to start, and skip back / forward 10 seconds.
-- A time readout (`0:00 / 0:00`) and a clickable progress bar for scrubbing.
+1. Click a beat in the Serial lane, or press **+ Command at playhead** to use the beat nearest the playhead. (It needs a loaded song with beats.)
+2. In **Add command**, build the command with the command builder. To type it yourself instead, fill in **Raw command** (for example `<CA0010>` or `;A5`). If that field has text, it is saved instead of the builder's command.
+3. Click **Save**.
 
-Two buttons connect playback to a real device:
+Each command shows as a chip on its beat, with a dashed line down to the beat. Click a chip to edit it, or its **×** to delete it. Several commands on one beat stack. A chip marked **!** holds a `;M` Maestro command that could stop the animation while it plays, if it reaches the Maestro that is playing it. Hover over the chip to read the warning.
 
-- **🔊 Live Preview** — plays the animation on the connected servos in time with the music
-  so you can preview it on the real hardware. This requires a device connection and is
-  disabled until one is selected.
-- **↻ Refresh Config** — pulls the latest servo configuration (min/max travel and panel
-  groups) from the device. If the device's servo settings changed since you generated
-  the animation, Cantina Studio warns you so you can refresh and regenerate against the
-  current configuration.
+**Use the commands:**
 
-## Undo and redo
+- **Send to WCB live** sends each command to a WCB as the playhead passes its beat. Pick the WCB in the box beside it. If there is only one, it is picked for you, and **No WCB detected** shows when there are none. Timing is best-effort, so for an exact run at a show use the timer string instead.
+- The **Timer** readout shows every command as one WCB timer string: each group of commands is preceded by `;t` and the milliseconds since the previous group, and the parts are joined with `^`.
+- **Copy WCB Timer String** copies it. You can paste it into a stored command on a WCB, and the WCB then plays the commands at the right times without the Booster. Cantina Studio warns you if a gap is longer than the WCB's 30-minute timer limit, or the string is longer than a WCB stored command can hold.
 
-Most edits — beat changes, frame edits, channel locks, and more — can be reversed:
+See [[WCB-Tab]] for stored commands and [[Automating-with-WCB-Commands]] for the commands themselves.
 
-- **Undo** — the `↶` button or `Ctrl`+`Z`.
-- **Redo** — the `↷` button or `Ctrl`+`Shift`+`Z`.
+## Related pages
 
-## Related Pages
-
-- [[Cantina-Studio]] - Overview and getting started
-- [[Cantina-Studio-Generating-Animations]] - Audio, beat detection, and patterns
-- [[Cantina-Studio-Sessions-and-Library]] - Sessions, panel groups, saving, and syncing
-- [[Maestro-Tab]] - The simple frame-and-delay sequence recorder
+- [[Cantina-Studio]]: overview and getting started
+- [[Cantina-Studio-Generating-Animations]]: loading a song, beat detection, sections, patterns and Re-roll
+- [[Cantina-Studio-Sessions-and-Library]]: Setup, sessions, saving and syncing
+- [[Maestro-Tab]]: the simple frame-and-delay sequence recorder

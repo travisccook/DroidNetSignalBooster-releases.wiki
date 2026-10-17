@@ -1,163 +1,183 @@
 # Cantina Studio: Generating Animations
 
-This page covers how Cantina Studio turns a song into a servo animation: loading audio,
-detecting beats, choosing the engine, and shaping the result with patterns, moods,
-energy, and variety.
+This page covers how Cantina Studio turns a song into a servo animation: loading the song, detecting beats, and shaping the result with sections, patterns, moods and Re-roll.
 
 For an overview of Cantina Studio and how to open it, see [[Cantina-Studio]].
 
-## Loading audio
+## Loading a song
 
-In the **Audio File** section, click **Choose audio file** (or drop a file onto the
-waveform area). Cantina Studio accepts **MP3, WAV, and OGG** files.
+Click **Load song ▾** in the song strip. It offers two sources:
 
-As soon as the audio finishes loading, Cantina Studio runs the full pipeline
-automatically:
+- **From this computer…** opens your file picker. You can also drop a file on the timeline. Cantina Studio takes **MP3, WAV and OGG** files.
+- **From HCR or CHiRP…** opens **Load from HCR / CHiRP**, described below.
 
-1. Detects the beats.
-2. Picks a starting pattern (or sections, for longer songs).
-3. Generates a complete animation.
+If a song is already loaded, Cantina Studio asks **Replace Audio?** first. **Cancel** keeps the song, **Save as New Session** starts a new session for the new song, and **Replace Audio** clears the beats, sections and animation of the current one. If the new file can't be decoded, your current work is left as it was.
 
-You do not need to press anything to get a first result — this is the "auto-magic" load
-behavior. Once it finishes, the **Regenerate** and **Start Over** buttons appear so you
-can re-roll or reset.
+As soon as the song loads, Cantina Studio builds the animation without you pressing anything:
 
-The info bar above the waveform reports what was detected:
+1. It detects the beats.
+2. It chooses the sections and a pattern for each. A song **under 60 seconds** gets one section for the whole song, with a pattern chosen from the song's energy. A song of **60 seconds or longer** is split into sections automatically.
+3. It generates the animation.
 
-- **Duration** of the clip
-- **Beats** — the number of detected beats
-- **BPM** — the detected tempo
-- **Time Sig** — the detected time signature
-- **Confidence** — how sure the detector is
-- **Beats** (detection source) and **Energy** (energy analysis method)
+If no panel is enabled yet, it opens **⚙ Setup** instead so you can enable some (see [[Cantina-Studio-Sessions-and-Library]]).
 
-## Beat detection engine
+The song strip then shows the song's length, **BPM**, time signature, **beats** and **frames**. The **ⓘ** button next to them lists **Confidence**, **Beats found by**, **Energy measured by** and **Animation length**.
 
-Cantina Studio can detect beats two different ways, selected from the **Engine**
-dropdown in the Audio info bar. Your choice is saved and reused the next time you open
-Cantina Studio.
+### Load from HCR / CHiRP
 
-<!-- screenshot:studio-overview - The Audio info bar showing the Engine selector with On-Device, Signal Booster, and Auto -->
-![The audio info bar with the beat-detection engine selector](images/studio-overview.png)
+This lets you use a sound that is already on your droid as the song. It lists every Booster in the droid and, for each, the HCR's card files (with their earlier versions), any sounds staged for the HCR, and the CHiRP's card. Pick a source on the left and a file on the right.
 
-| Engine | Where it runs | Notes |
-| --- | --- | --- |
-| **On-Device** | In your browser | Full-quality analysis, no server needed. Best when the Signal Booster is busy or you are working offline. |
-| **Signal Booster** | On the Pi | Uses the Signal Booster's audio analysis. |
-| **Auto** (default) | Browser first, then Pi | Tries On-Device first; if that fails it falls back to the Signal Booster, and finally to a basic in-browser detection. |
+- Use the filter box and the **Sort** menu to find a file, and the play button on a row to hear it first.
+- A card that is closed shows a **closed** note and an **Open card** button. Opening a card has side effects (for example the HCR goes silent while its card is open), so Cantina Studio asks you to confirm first. It only closes cards it opened itself, and it offers **Close card** for those.
+- **Look for other Boosters** searches your network for Boosters that are not listed yet.
+- **Load into Cantina** loads the chosen file exactly as if you had picked it from your computer.
 
-> **Note:** The detection gracefully degrades — if your chosen engine cannot run, Cantina
-> Studio falls back to another method rather than failing. On a memory-constrained device
-> (such as a phone connected to the droid AP), *Auto* will prefer the Signal Booster to
-> avoid overloading the browser tab.
+See [[HCR-Tab]] and [[CHiRP-Tab]] for the cards themselves.
 
-### Tap tempo and manual BPM
+### Cropping the song
 
-If the automatic tempo is wrong, you can set it by hand:
+Once the session is saved, **✂ Crop** appears next to the song's length. It opens the crop editor, where you can trim the start and end, fade, change the volume or split the song. See [[Media-Editor]]. The editor can also send the cropped sound to the HCR or CHiRP.
 
-- **Tap** — tap the button in time with the music (a few taps) to set the BPM.
-- **Set** — type an exact BPM.
+A crop leaves the beats and sections as they were for the old song. Cantina Studio shows **The song was cropped. Beats and sections are from the old song.** with a **Re-analyze** button. Nothing is shifted for you, and **Save to Library** warns you before it saves out-of-date beats.
 
-You can also re-run detection at any time with the **Detect Beats** button, add a beat
-manually with **Tap Beat** (or the `T` key), or remove all detected beats with **Clear
-Beats**.
+## Beat detection
 
-## Single Pattern vs. Multi-Section
+Detection runs automatically when a song loads. To run it again, press **Detect** under **Beats** in the tools row. If you have edited the beats by hand, Cantina Studio warns you first, because re-detecting replaces your edits.
 
-The **Animation Mode** toggle controls how the animation is structured:
+Choose how beats are detected in **⚙ Setup → Beat detection**. Your choice is remembered in the browser.
 
-- **Single Pattern** — one pattern plays for the whole song.
-- **Multi-Section** — the song is split into sections (for example Intro / Verse /
-  Chorus), each with its own pattern.
+| Engine             | Where it runs                   | Notes                                                                                                 |
+| ------------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **On-Device**      | In your browser                 | No Booster processing needed. If it fails, Cantina Studio falls back to a basic in-browser detection. |
+| **Signal Booster** | On the Booster                  | Uses the Booster's audio analysis. If it fails, Cantina Studio falls back to the basic detection.     |
+| **Auto** (default) | Browser first, then the Booster | Tries On-Device, then the Signal Booster, then the basic detection.                                   |
 
-When audio loads, Cantina Studio chooses automatically:
+On a device that looks short of memory, such as a phone, a long song is risky to analyse in the browser. **Auto** then uses the Booster instead when it can, and **On-Device** warns you and tries anyway.
 
-- Songs **under 60 seconds** use **Single Pattern** with an intelligently chosen
-  pattern.
-- Songs **60 seconds or longer** switch to **Multi-Section** and auto-detect sections.
+### When the tempo is wrong
 
-You can switch modes at any time. In Multi-Section mode, use **Add Section**, **Detect
-Sections**, and **Clear** to manage the section list, then **Generate Animation from
-Sections**. Each section has its own pattern and mood.
+- **Tap** in the song strip: tap in time with the music three or more times. The tempo applies when you stop tapping.
+- **Set** in the song strip: type an exact BPM from 30 to 300.
+- Either one re-times the beats you already have to the new tempo.
+- **Align beats to BPM** (the `G` key) snaps every beat to an even grid. See [[Cantina-Studio-Timeline-and-Editing]].
 
-## Choosing a pattern
+## Sections
 
-Open the **Animation Pattern** dropdown to pick from the 18 built-in patterns. Each
-option shows a tiny preview animation so you can see roughly how it moves before
-committing.
+A song is always made of sections that cover it from the first beat to the last. A short song starts with one. In the tools row, under **Sections**:
 
-<!-- screenshot:studio-pattern-catalog - The Animation Pattern dropdown gallery with all 18 patterns -->
-![The pattern picker showing preview animations for each pattern](images/studio-pattern-catalog.png)
+- **Add section at playhead** splits the section under the playhead in two. Move the playhead past a section's first beat first.
+- **Detect** finds verse and chorus sections in the music and rebuilds the animation. It needs at least 8 beats.
+- **One pattern for whole song** replaces every section with a single section for the whole song.
 
-| Pattern | What it does |
-| --- | --- |
-| Buildup | One panel opens, then two, then three... until all are open, then close |
-| Cascade | Like Buildup, but closes one panel at a time too |
-| Burst | All panels pop open at once, hold, then all close at once |
-| Alternating | Half open, half closed — then they swap |
-| Chase | Panels chase in sequence (1–4 at a time) |
-| Flutter | Rapid small jitters (about 30% open) across all panels |
-| Heartbeat | Pulse-pulse-rest, pulse-pulse-rest (a "lub-dub" rhythm) |
-| Random Walk | Random positions each beat, all panels |
-| Breathe | Smooth sine wave — all panels rise and fall together |
-| Staggered Breathe | The same breathe, with staggered timing per panel |
-| Wave | Continuous oscillation — all panels smoothly up and down in sync |
-| Staggered Wave | A rolling wave — smooth oscillation with a per-panel offset |
-| Crest Wave | A smooth peak that travels across the panels |
-| Bounce | Elastic snap — open, overshoot, rebound, settle |
-| Swell | A slow build over several beats, then a snap closed |
-| Scatter | Chaotic — each panel runs on its own rhythm |
-| Twitch | Nervous jitters — quick, small movements |
-| Focus | A random spotlight — one panel pops, then another at random |
+You can also drag a section's boundary on the waveform. The three buttons above rebuild the animation straight away. Edits made in the section editor, boundary drags and beat edits instead make **Regenerate** appear in the tools row: press it to rebuild the animation for the sections you edited.
 
-Some patterns expose extra options below the dropdown (for example **Direction** for
-Buildup, **Panels Open** for Chase, or **Wave Size** for Staggered Wave).
+### The section editor
 
-## Mood modifier
+Click a section's label on the waveform to open its editor.
 
-The **Mood Modifier** dropdown layers a feeling on top of the chosen pattern:
+| Field                               | What it does                                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name, Beats                         | The section's name and the first and last beat it covers. The beat range of a single whole-song section is fixed.                                                         |
+| **🎲 Re-roll section**              | Picks a new pattern, mood and settings for this section only.                                                                                                             |
+| **🔓 Lock section** / **🔒 Locked** | Keeps the section's pattern, mood and settings when you re-roll.                                                                                                          |
+| **Delete section**                  | Removes the section by giving its beats to the section before it, or after it for the first section. A song needs at least one section, so the last one can't be deleted. |
+| **Pattern**, **Mood**               | Choose from the lists below.                                                                                                                                              |
+| **Speed**                           | Five steps from slowest to fastest, labelled against the pattern's own default (Default, Faster, Slower, Much slower, Very slow, Slowest).                                |
+| **Range**                           | How far the panels open, 20% to 100%.                                                                                                                                     |
 
-| Mood | Effect |
-| --- | --- |
-| None | The pattern plays as designed |
-| Excited | Faster movement and wider panel openings |
-| Calm | Slower, more subtle panel motion |
-| Dramatic | Panels snap to full open/close |
-| Playful | Irregular panel timing |
+<!-- screenshot:studio-section-editor - The section editor opened from a section label on the waveform, showing Name, Beats, Re-roll section, Lock section, Delete section, Pattern, Mood, Speed and Range -->
 
-## Energy modulation
+### Per-group settings
 
-The **Apply energy modulation from beat intensity** checkbox (on by default) ties
-movement size to how loud each beat is — louder beats open the panels further, quieter
-beats less. Uncheck it for uniform movement regardless of the music's dynamics.
+The Animation track has one row per panel group, with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
 
-## Regenerate (re-rolling for variety)
+The group editor has **Pattern**, **Mood**, **Speed** and **Range**, plus:
 
-After an animation is generated, click **🎲 Regenerate** to open the **Regenerate
-Options** dialog and produce a fresh take.
+- **Follow beat energy.** On by default: the group's panels open further on strong beats. Turn it off to hold the group at a fixed **Energy** from 0% to 100%, starting from the section's average.
+- The pattern's own options, where it has any (see the table below).
+- **Coordination**, when another group in the section runs the same pattern: **Unified** (all groups animate together as one), **Sequential** (groups animate one after another), **Parallel** (each group runs its own cycle) or **Counter** (alternating groups have opposite phase).
 
-- **Variety Level** — a slider from **Minimal** through **Balanced**, **High**, to
-  **Chaotic**. Higher levels produce more dramatic differences between runs.
-- Checkboxes let you choose what gets re-rolled: **patterns**, **moods**, and
-  **parameters**.
-- There is also an option to respect channel locks, so any panels you have locked are
-  left untouched when you regenerate.
+**Apply & Regenerate** rebuilds the section with your group settings.
 
-Use **Start Over** to clear the generated animation and begin again from the loaded
-audio.
+<!-- screenshot:studio-group-editor - The group editor for the Pie Panels group, showing Pattern, Mood, Speed, Range, Follow beat energy and Coordination -->
 
-## Generating the animation
+## Patterns
 
-When you have your pattern, mood, and options set, click **Generate Animation** (or
-**Generate Animation from Sections** in Multi-Section mode). The **Frames** and
-**Duration** badges update to reflect the generated animation, and the waveform,
-beats, and per-channel sparklines fill in.
+The **Pattern** list in the section and group editors has 19 choices: **None**, which keeps the panels closed, and 18 movement patterns. Each choice shows a small preview of its motion. Every pattern makes one position change per beat, so the moves stay possible on real servos. Automatic selection never picks None.
 
-Next, fine-tune the result on the timeline — see [[Cantina-Studio-Timeline-and-Editing]].
+<!-- screenshot:studio-pattern-catalog - The Pattern list open on a section, showing a preview, name and description for None and the 18 patterns -->
 
-## Related Pages
+![The Pattern list with a preview of each pattern](images/studio-pattern-catalog.png)
 
-- [[Cantina-Studio]] - Overview and getting started
-- [[Cantina-Studio-Timeline-and-Editing]] - Editing beats, sections, frames, and channels
-- [[Cantina-Studio-Sessions-and-Library]] - Saving, syncing, and exporting your work
-- [[Maestro-Tab]] - The simple frame-and-delay sequence recorder
+| Pattern           | What it does                                                               |
+| ----------------- | -------------------------------------------------------------------------- |
+| None              | Panels stay closed                                                         |
+| Buildup           | One panel opens, then two, then three, until all are open, then they close |
+| Cascade           | Like Buildup, but closes one at a time too                                 |
+| Burst             | All pop open at once, hold, then all close at once                         |
+| Alternating       | Half open, half closed, then they swap                                     |
+| Chase             | Panels chase around, 1 to 4 at a time                                      |
+| Flutter           | Rapid small jitters (about 30% open) on all panels                         |
+| Heartbeat         | Pulse, pulse, rest (a "lub-dub" rhythm)                                    |
+| Random Walk       | Random positions each beat, all panels                                     |
+| Breathe           | A smooth sine wave: all panels rise and fall together                      |
+| Staggered Breathe | The same sine wave with staggered timing per panel                         |
+| Wave              | Continuous smooth oscillation, all panels up and down in sync              |
+| Staggered Wave    | A rolling wave: smooth oscillation with a per-panel offset                 |
+| Crest Wave        | A smooth peak that chases around the dome                                  |
+| Bounce            | Elastic snap: open, overshoot, rebound, settle                             |
+| Swell             | A slow build over several beats, then a snap closed                        |
+| Scatter           | Chaotic: each panel on its own rhythm                                      |
+| Twitch            | Nervous jitters: quick, small movements                                    |
+| Focus             | A random spotlight: one panel pops, then another random one                |
+
+Some patterns add options to the group editor:
+
+| Pattern        | Options                                                                                |
+| -------------- | -------------------------------------------------------------------------------------- |
+| Buildup        | **Direction**: Clockwise, Counter-clockwise, Inward or Outward                         |
+| Cascade        | **Direction**: Down, Up, Left or Right                                                 |
+| Burst          | **Hold Time** (100 to 5000 ms) and **Close Pattern** (Simultaneous, Reverse or Random) |
+| Chase          | **Panels Open** (1 to 4) and **Reverse**                                               |
+| Heartbeat      | **Double Beat**                                                                        |
+| Staggered Wave | **Wave Size** (1 to 3)                                                                 |
+| Crest Wave     | **Crests** (1 to 4)                                                                    |
+
+## Moods
+
+A mood changes how far the panels open on top of the pattern.
+
+| Mood     | Effect                               |
+| -------- | ------------------------------------ |
+| None     | The pattern plays as designed        |
+| Excited  | Panels open wider                    |
+| Calm     | Panels open less, for subtler motion |
+| Dramatic | Panels open the widest               |
+
+## Re-roll
+
+**🎲 Re-roll…** in the song strip opens **Re-roll options** and generates a fresh take on the whole song.
+
+<!-- screenshot:studio-reroll-dialog - The Re-roll options dialog with the Variety Level slider, the Patterns, Moods and Parameters checkboxes, and Skip locked sections -->
+
+- **Variety Level:** a slider from **Minimal** (predictable, energy-driven) through **Balanced** (natural variation) and **High** (lots of variety) to **Chaotic** (maximum randomness).
+- **Regenerate:** tick **Patterns**, **Moods** and **Parameters** to choose what is re-rolled.
+- **Skip locked sections:** on by default. Sections you locked are left as they are, and the dialog says how many are locked.
+
+Click **🎲 Re-roll** to go. Cantina Studio remembers your choices in the browser.
+
+If you have hand-edited any frames, Cantina Studio stops with **Edited Frames Detected** before it rebuilds the animation. **Preserve Edits** puts them back on the same beats, **Discard Edits** throws them away, and **Cancel** stops.
+
+## Start over
+
+The **⋯** menu next to Re-roll has **Start over**. It clears the song, beats, sections and animation and detaches from the session, but keeps your panel setup. If you have unsaved changes it asks first.
+
+Next, fine-tune the result on the timeline: see [[Cantina-Studio-Timeline-and-Editing]].
+
+## Related pages
+
+- [[Cantina-Studio]]: overview and getting started
+- [[Cantina-Studio-Timeline-and-Editing]]: editing beats, sections, frames and serial commands
+- [[Cantina-Studio-Sessions-and-Library]]: Setup, sessions, saving, syncing and exporting
+- [[Media-Editor]]: cropping a song
+- [[Maestro-Tab]]: the simple frame-and-delay sequence recorder
