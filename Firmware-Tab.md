@@ -32,7 +32,7 @@ While it flashes, the page disconnects the Serial tab (and the WCB tab, if it is
 | **Arduino Uno**, **Arduino Nano**, **Arduino Mega**, **Arduino Leonardo**, **Arduino Micro** | The matching Arduino               |
 | **ESP32**, **ESP32-S2**, **ESP32-S3**, **ESP32-C3**                                          | The matching ESP32 chip            |
 
-**Choose the board type yourself when you know it, and do not use Auto-detect for an Arduino.** For an Arduino, Auto-detect can also open the USB port of another board on the Booster, which restarts that board (SHADOW's Mega, for example), and if it cannot read the board's signature it falls back to guessing Uno, Nano, Mega and Leonardo in turn. Choosing the type skips all of that. For flashing an ESP32, Auto-detect is fine.
+**Choose the board type yourself when you know it, and do not use Auto-detect for an Arduino.** For an Arduino, Auto-detect can also open the USB port of another board on the Booster, which restarts that board (SHADOW's Mega, for example), and if it cannot read the board's signature it falls back to guessing Uno, Nano, Mega and Leonardo in turn. Choosing Uno, Nano or Mega skips all of that. Leonardo and Micro are the exception: flashing one still resets it through the first USB serial port on the Booster, which may not be the board you selected, so unplug other Arduino-type boards first. For flashing an ESP32, Auto-detect is fine.
 
 For example, flash the Mega on SHADOW with **Arduino Mega** chosen (see [[SHADOW-Tab]]).
 
