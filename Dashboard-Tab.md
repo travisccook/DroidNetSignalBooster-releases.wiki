@@ -126,7 +126,7 @@ A service has one of three looks:
 
 ## Features
 
-The Features card has one row for each optional feature that is switched on, with its current state (SHADOW is the one feature with no row). Press a row to open that feature's tab. A row for the [[Droid-Tab]] is there too, unless you have hidden that tab in Settings.
+The Features card has one row for each optional feature that is switched on, with its current state (SHADOW is the one feature with no row). Display has no switch: its row is there on any Pi that supports it. Press a row to open that feature's tab. A row for the [[Droid-Tab]] is there too, unless you have hidden that tab in Settings.
 
 | Row                                          | What the state tells you                                                                                                                                       |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |

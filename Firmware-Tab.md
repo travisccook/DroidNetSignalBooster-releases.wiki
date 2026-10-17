@@ -82,7 +82,7 @@ A **Binary Analysis** list names each file's type. When the main file is not a m
 - Try a different USB cable; some are charge-only.
 - Try a different USB port, or a powered USB hub for boards that draw a lot of power.
 - Check the board is powered, then look for it on the [[USB-Devices-Tab]].
-- **Target Device** lists only Arduino-type devices: boards on an Arduino, CH340, FTDI, CP210x or Prolific USB chip, or with "Arduino" in the product name. A board on another USB chip shows on the USB Devices tab but not here.
+- **Target Device** lists only Arduino-type devices: boards on an Arduino, CH340, FTDI, CP210x or Prolific USB chip, or with "Arduino" in the product name. A board on another USB chip shows on the USB Devices tab but not here, unless no Arduino-type board is plugged in. The list then shows every USB serial port except those of the HCR, a Maestro, or a Raspberry Pi Pico or CHiRP, each named **Serial Device** with its port, for example `Serial Device (/dev/ttyACM0)`.
 
 ### Flash fails
 
