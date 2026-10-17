@@ -88,7 +88,7 @@ Each row has these buttons:
 At the top and bottom of the card:
 
 - **Add** adds an empty row. Start a value with `***` to make it a comment; comments are coloured.
-- **Update All** stores every row, one after another. If the board stops answering after three rows in a row, it stops and says the rest weren't sent. A message at the end says how many the board saved, which it refused and why, and which got no answer. Rows the board did not save stay highlighted.
+- **Update All** stores every row, one after another. If three rows in a row get no answer from the board, it stops there and says the rest weren't sent. A message at the end says how many the board saved, which it refused and why, and which got no answer. Rows the board did not save stay highlighted.
 - **Clear All** deletes every stored command from the board, after you confirm. Export first to keep a copy.
 - **Delimiter parsing** shows the board's command delimiter (`^` unless you changed it on the board) as line breaks. The stored value is unchanged.
 - **Delay between commands (Update All)** is a slider from 100 to 1000 ms, 250 by default. Raise it if some commands do not stick.
