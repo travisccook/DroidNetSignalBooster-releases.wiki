@@ -128,6 +128,8 @@ and the path from a WCB to the Booster are in [[Automating-with-WCB-Commands]].
 
 <!-- screenshot:display-serial-triggers - Display tab Serial Triggers card and a Video Library row with its Trigger and Time limit fields -->
 
+![Serial Triggers card above the Video Library, each video with its Trigger and Time limit fields](images/display-serial-triggers.png)
+
 ## Diagnostics
 
 The **System Diagnostics** card at the bottom of the tab has three buttons: **Check video**, **Check images** and

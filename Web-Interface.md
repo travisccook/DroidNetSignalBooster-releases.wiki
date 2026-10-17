@@ -6,7 +6,7 @@ The Signal Booster's web interface gives you every feature in a browser, so ther
 
 Every page has the same layout: a **header** across the top, a row of **warning banners** that appear only when something needs attention, a **navigation bar** of tabs, and the tab you are on.
 
-<!-- screenshot:home-hero-overview - Full app showing the header with device selector and status pills, and the navigation bar with its tabs -->
+<!-- screenshot:home-hero-overview - Full app: the header with the device selector and status pills, and the navigation bar with every optional feature's tab on and Dashboard active -->
 
 ![DroidNet Signal Booster web interface showing the header and navigation tabs](images/home-hero-overview.png)
 

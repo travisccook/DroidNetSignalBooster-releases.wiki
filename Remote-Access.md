@@ -8,7 +8,7 @@ any time.
 > connect, and the card warns that it usually only works there if Ethernet is connected. That is expected, not a
 > fault.
 
-<!-- screenshot:config-remote-access-tailscale - Config Remote Access section showing the Status badge and Connect button (not connected) -->
+<!-- screenshot:config-remote-access-tailscale - Config Remote Access section, Tailscale card not connected: the Status badge and the Connect button -->
 
 ![Config tab Remote Access (Tailscale) section showing Status: Not connected and the Connect button](images/config-remote-access-tailscale.png)
 

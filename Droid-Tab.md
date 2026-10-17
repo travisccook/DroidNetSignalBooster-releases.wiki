@@ -106,6 +106,8 @@ The card **WDP: the droid's boards** shows the droid's WCBs and what is plugged 
 
 <!-- screenshot:droid-wdp-card - WDP card with three WCBs, their serial ports, the devices announced on them and a Mesh clients strip -->
 
+![WDP card with three WCBs, the boards announced on their serial ports and one mesh client](images/droid-wdp-card.png)
+
 It reads one WCB that is plugged into this Booster, only when you open the Droid tab or press the card's **Refresh**. It never asks in the background. The line under the heading says which WCB answered and how long ago ("As heard by WCB 1 (c2-body) · 12 s ago").
 
 What it needs:

@@ -6,9 +6,9 @@ The Dashboard is the first thing you see when you open a Signal Booster. It show
 
 The page is a set of cards. Together they answer "is this Booster healthy, and is everything it should be doing running?"
 
-<!-- screenshot:dashboard-overview - Full dashboard showing System Health, This booster, Network, Services, Features and USB Devices cards -->
+<!-- screenshot:dashboard-overview - Dashboard tab scrolled past the header: the System Health, This booster, Network, Services and Features cards -->
 
-![Dashboard overview showing the System Health, This booster, Network, Services, Features and USB Devices cards](images/dashboard-overview.png)
+![Dashboard overview showing the System Health, This booster, Network, Services and Features cards](images/dashboard-overview.png)
 
 The cards, in order:
 
@@ -140,6 +140,8 @@ The Features card has one row for each optional feature that is switched on, wit
 When no optional feature is on, the card says "No optional features enabled — turn them on in Config."
 
 <!-- screenshot:dashboard-features-card - Features card with several features switched on and one WCB warning row -->
+
+![Features card with a row for each feature that is on, the WCB row saying a listener needs attention](images/dashboard-features-card.png)
 
 ## USB Devices
 

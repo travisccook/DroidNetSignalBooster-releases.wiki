@@ -93,6 +93,8 @@ or the phone-app service is stopped, because it sends through the Booster's web 
 
 <!-- screenshot:comlink-view-control - Comlink View on a phone, Control tab with category chips, command buttons and the HCR Volume card -->
 
+![Comlink View on a phone: the HCR Volume card, category chips and command buttons](images/comlink-view-control.png)
+
 The header shows the Booster's name and address, a dot for the Comlink service (it turns amber when the last command
 sent from the page failed), the battery chip when a SmartShunt reports, and the controller batteries. Two buttons open
 the Signal Booster console and the command history. A bar at the bottom switches between three tabs.
@@ -125,6 +127,8 @@ The list of every command, with a search box and category filter.
 - **About:** the version and a link back to the console.
 
 <!-- screenshot:comlink-view-settings - Comlink View Settings tab with grid layout, sort defaults, categories and the Sync with Comlink section -->
+
+![Comlink View Settings tab with Sort defaults, Categories and the Sync with Comlink section](images/comlink-view-settings.png)
 
 ## Command sync with the Comlink app
 

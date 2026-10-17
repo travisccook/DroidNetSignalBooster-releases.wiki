@@ -7,9 +7,9 @@ moves between them, and how remembered networks work. If your droid has more tha
 
 You manage everything here in the **Config** tab, in the **Network** section.
 
-<!-- screenshot:config-overview - Config tab Network section: Current Status card with the Mode badge, address, IP address and the mode-switch button -->
+<!-- screenshot:config-network-status - Config tab Network section: Current Status card with the Mode badge, address, IP address and the mode-switch button -->
 
-![Config tab Network section showing the Current Status card with the mode and the button that switches it](images/config-overview.png)
+![Config tab Network section showing the Current Status card with the mode and the button that switches it](images/config-network-status.png)
 
 ## AP mode (access point)
 

@@ -11,7 +11,7 @@ A row of links at the top jumps between the four sections:
 - **Features**: the switches for optional hardware, with the one-time setup for WCB boards, Comlink and the HoloFan.
 - **System**: updates, storage and reboot.
 
-<!-- screenshot:config-overview - Config tab showing network configuration, AP settings, and WiFi networks -->
+<!-- screenshot:config-overview - Config tab Network section: the Current Status, Device Name, Access Point Settings and Droid WiFi role cards -->
 
 ![Config tab showing network configuration and access point settings](images/config-overview.png)
 
@@ -79,7 +79,7 @@ The lead uses a 30 second fallback timeout and its members 120 seconds; a note u
 
 Tailscale lets you reach the Booster securely over the internet. It needs an internet connection, so use it in Client Mode; in AP mode a warning explains it usually only works if Ethernet is connected. It does not change AP mode or mode switching.
 
-<!-- screenshot:config-remote-access-tailscale - Remote Access (Tailscale) card, disconnected state showing Connect button -->
+<!-- screenshot:config-remote-access-tailscale - Config Remote Access section, Tailscale card not connected: the Status badge and the Connect button -->
 
 ![Remote Access Tailscale card showing disconnected state with Connect button](images/config-remote-access-tailscale.png)
 
@@ -87,11 +87,11 @@ Tailscale lets you reach the Booster securely over the internet. It needs an int
 2. On a phone or computer signed in to Tailscale, open the link (or scan the code) and approve the device.
 3. The card updates by itself. **Status** becomes **Connected** and the card shows the **Tailscale IP** and **Tailscale Name**.
 
-<!-- screenshot:config-tailscale-connected - Remote Access card in connected state showing IP, name, and Disconnect/Forget buttons -->
+<!-- screenshot:config-tailscale-connected - Tailscale card in the Connected state: Tailscale IP, Tailscale Name, Disconnect and Forget buttons -->
 
 ![Remote Access Tailscale card in connected state with Tailscale IP and Name](images/config-tailscale-connected.png)
 
-<!-- screenshot:tailscale-connect-qr - Login panel showing QR code and auth URL after clicking Connect -->
+<!-- screenshot:tailscale-connect-qr - Approve this device panel after clicking Connect: QR code, login link, Copy button and Open login page link -->
 
 ![Tailscale login panel with QR code and copyable auth URL](images/tailscale-connect-qr.png)
 
@@ -111,7 +111,7 @@ If Tailscale is not installed, the card says so. You can share the Booster with 
 
 Turn on the hardware this Booster works with. A feature that is off hides its tab. Most switches open a tab when on.
 
-<!-- screenshot:config-feature-management - Optional Features card showing WCB, Comlink, Maestro, and Victron toggles -->
+<!-- screenshot:config-feature-management - Optional Features card with a switch for each optional feature -->
 
 ![Optional Features card with a switch for each optional feature](images/config-feature-management.png)
 
