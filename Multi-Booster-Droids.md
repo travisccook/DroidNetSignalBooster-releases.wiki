@@ -22,6 +22,10 @@ So that the scan works:
 
 A Booster that was seen before but is not reachable now stays in the list as an offline row, with a Remove button.
 
+### Names
+
+Give each Booster its own name. A Booster still called `droidnet` that finds another device using that name takes the next free one (`droidnet-02`, `droidnet-03`, and so on). A name you type in **Config → Network → Device Name** that is already taken becomes `<name>-02` when you rename. A Booster with a name of its own is never renumbered later: if another device then answers to its name, its Droid tab card shows **Name in use** instead. If a Booster's network software renames it to `<name>-2.local`, DroidNet puts the name back by itself. [[Installation]] has the details.
+
 ## The Droid WiFi role
 
 Away from home, each Booster would otherwise make its own hotspot, and your phone would have to join one hotspot per Booster. The Droid WiFi role fixes that: one Booster makes the hotspot for the whole droid, and the others join it.
@@ -71,6 +75,7 @@ The lead shows each member's state:
 
 - **Set up at home first.** The lead can only reach the members while they are on the same network.
 - **Switch to AP Mode** and **Stay in AP mode permanently** both stay in effect after the power is cycled. **Retry WiFi**, in the banner shown when a Booster has fallen back to its hotspot, tries your WiFi again and also ends a permanent AP choice.
+- **Updates need internet.** Each Booster checks for and downloads its own updates, and the lead's hotspot has no internet, so an update fails there. Update while the Boosters are on a WiFi network with internet, or upload the update package to each Booster under **Config → System → System Update → Manual Update**, which works on the hotspot too. See [[Updating]].
 - **WiFi crashed.** If a Booster says its WiFi driver has crashed, its WiFi hardware has stopped and cannot restart itself. Power-cycle the droid. The Droid tab shows a **WiFi crashed** badge on the affected Booster.
 
 [[Network-Modes]] has the full AP and client mode story.

@@ -91,6 +91,12 @@ Two things connect Cantina Studio to WCB commands:
 
 **The first load takes a moment.** Cantina Studio shows a loading cover while it connects to the Booster, finds the Maestros, loads your panel setup and reopens your last session.
 
+**Beat detection fails or is slow.** If **Signal Booster** detection fails, Cantina Studio says so and falls back to basic in-browser detection. On a device with little memory, a large song can make **On-Device** detection slow or fail, and Cantina Studio warns you first. Try a shorter song, or choose **Signal Booster**. See [[Cantina-Studio-Generating-Animations]].
+
+**Beats look the same for every beat.** Cantina Studio warns "Energy analysis unavailable. Beat energies will be uniform." when the Booster's analysis can't measure the song's energy. The animation still builds, with less variation.
+
+**A session opens without its song.** Cantina Studio says "Audio file missing" and opens the session without audio. Load the song again. See [[Cantina-Studio-Sessions-and-Library]].
+
 Fixes for beats, patterns and saving are on the sub-pages below.
 
 ## Related pages

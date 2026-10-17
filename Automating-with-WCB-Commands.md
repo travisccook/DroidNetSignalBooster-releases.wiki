@@ -104,7 +104,7 @@ The codes follow the HCR's stimulus: `H` happy, `S` sad, `M` angry and `C` scare
 
 **What it does.** A lockout keeps a Maestro channel still against everything the Booster sends: flourishes, library sequences, `@A` triggers, [[Cantina Studio|Cantina-Studio]] shows, the Maestro tab, and servo commands that pass through the Booster. Use it for a door with a gadget deployed through it. Lockouts are saved per Maestro and survive a reboot.
 
-**Syntax.** The id is the Maestro's serial device number, the same id a `;M<id>` command uses (0 to 127). Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
+**Syntax.** The id is the Maestro's own Pololu serial device number (0 to 127), not the `?MAESTRO` slot a `;M<id>` command uses. Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
 
 | Line                         | Result                                |
 | ---------------------------- | ------------------------------------- |
@@ -193,17 +193,9 @@ A subroutine trigger in the `;M<id><subroutine>` form works on WCB firmware 6.1 
 ;M1,1
 ```
 
-**Baud rate.** The speed the Booster reads the Maestro's serial wire at must equal the baud of the WCB S-port wired to it, or every command is garbled and silently does nothing. The Booster's default is 57600. Register the wiring on the WCB with the same number:
+**Wiring and baud rate.** The WCB wiring, the `?MAESTRO` routing and the baud rate that must match on both ends are set up from the [[WCB-Tab]] (Wiring a Maestro for `;M`), and the Maestro's serial mode and link baud in the [[Maestro-Tab]]. A baud mismatch garbles every command and nothing happens.
 
-```text
-?MAESTRO,M<id>:W<wcb>S<port>:57600
-```
-
-For example, `?MAESTRO,M1:W2S1:57600` puts Maestro 1 on WCB 2, S-port 1. If you use another baud, change the **WCB link baud** control in the [[Maestro-Tab]] to match. The WCB refuses S3 to S5 above 57600.
-
-**Good to know.** Register one `?MAESTRO` slot per S-port. Don't set an always-on listener on the Maestro's TTL port, because the Booster reserves it. `;M` frames ignore channel lockouts.
-
-**Configure it.** The wiring and the `?MAESTRO` routing are set up from the [[WCB-Tab]], and the Maestro's serial mode and link baud in the [[Maestro-Tab]].
+**Good to know.** `;M` frames ignore channel lockouts. To keep a lockout, start the sequence with `@A` instead.
 
 ## Related pages
 
