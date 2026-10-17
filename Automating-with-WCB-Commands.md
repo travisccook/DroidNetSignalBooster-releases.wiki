@@ -104,7 +104,7 @@ The codes follow the HCR's stimulus: `H` happy, `S` sad, `M` angry and `C` scare
 
 **What it does.** A lockout keeps a Maestro channel still against everything the Booster sends: flourishes, library sequences, `@A` triggers, [[Cantina Studio|Cantina-Studio]] shows, the Maestro tab, and servo commands that pass through the Booster. Use it for a door with a gadget deployed through it. Lockouts are saved per Maestro and survive a reboot.
 
-**Syntax.** The id is the serial device number stored on the Maestro itself (0 to 127). It is a separate setting from the `?MAESTRO` slot a `;M<id>` command uses, and the two can differ. Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
+**Syntax.** The id is the serial device number stored on the Maestro itself (0 to 127). It is a separate setting from the `?MAESTRO` slot a `;M<id>` command uses, and the two can differ. The [[Maestro-Tab]] shows it under Servo Control as "Device number for @LOCK / @UNLOCK tokens", once the Booster knows that Maestro's lockouts. Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
 
 | Line                         | Result                                |
 | ---------------------------- | ------------------------------------- |

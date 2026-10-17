@@ -32,13 +32,13 @@ While it flashes, the page disconnects the Serial tab (and the WCB tab, if it is
 | **Arduino Uno**, **Arduino Nano**, **Arduino Mega**, **Arduino Leonardo**, **Arduino Micro** | The matching Arduino               |
 | **ESP32**, **ESP32-S2**, **ESP32-S3**, **ESP32-C3**                                          | The matching ESP32 chip            |
 
-**Choose the board type yourself when you know it.** Choosing Uno, Nano or Mega skips the probing. Auto-detect talks only to the selected board, but it restarts that board while it checks, and it is slower: it tries to read the board's signature (on a `/dev/ttyUSB` port at several baud rates) and, failing that, tries Uno, Nano, Mega and Leonardo in turn. A Leonardo or Micro needs its board type chosen; with Auto-detect the flash is expected to fail. For flashing an ESP32, Auto-detect is fine.
+**Choose the board type yourself when you know it.** Choosing Uno, Nano or Mega skips the probing. Auto-detect talks only to the selected board, but it restarts that board while it checks, and it is slower: it tries to read the board's signature (an Uno and a Nano are told apart, a Nano with the old bootloader by its 57600 baud bootloader) (on a `/dev/ttyUSB` port at several baud rates) and, failing that, tries Uno, Nano, Mega and Leonardo in turn. A Leonardo or Micro needs its board type chosen; with Auto-detect the flash is expected to fail. For flashing an ESP32, Auto-detect is fine.
 
 For example, flash the Mega on SHADOW with **Arduino Mega** chosen (see [[SHADOW-Tab]]).
 
 ### Detect Board Only
 
-**Detect Board Only** identifies the selected board without flashing it, and fills **Board Type** with the result. Use it only when you are not sure what is plugged in, and bear in mind that it restarts the selected board while it checks, and that it starts with the Arduino check even for an ESP32. The console shows an Arduino's board type, chip, programmer and baud rate, or an ESP32's chip, flash size and flash mode.
+**Detect Board Only** identifies the selected board without flashing it, and fills **Board Type** with the result. Use it only when you are not sure what is plugged in, and bear in mind that it restarts the selected board while it checks, and that it starts with the Arduino check even for an ESP32. The console shows an Arduino's board type, chip, programmer and baud rate, or an ESP32's chip, flash size and flash mode. On the HCR's port, Detect Board Only is refused with "<port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." Any other refusal or error shows the text the Booster sent back.
 
 ### A WCB target
 
@@ -46,7 +46,7 @@ When WCB Management is on and you have ticked a board as a WCB in Config → Fea
 
 ### The HCR's USB port
 
-The HCR vocalizer's USB port cannot be flashed from this tab. It does not normally show up as an Arduino board, but **Target Device** falls back to every USB serial port when it finds no Arduino-type board, so it can appear there. If you pick it, the Booster refuses to flash it and the progress card and console show "Flash failed: <port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." The HCR is managed from the HCR tab (see [[HCR-Tab]]).
+The HCR vocalizer's USB port cannot be flashed from this tab. **Target Device** does not list it: the Booster leaves out ports it knows belong to the HCR, to a Maestro (both of its ports) or to a Raspberry Pi Pico or CHiRP, in the main list and in the fallback list of every USB serial port. If the HCR's port is somehow chosen anyway, the Booster refuses to flash it and the progress card and console show "Flash failed: <port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." The HCR is managed from the HCR tab (see [[HCR-Tab]]).
 
 ## ESP32 binary analysis
 
