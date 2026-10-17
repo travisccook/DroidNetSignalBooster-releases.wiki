@@ -1,144 +1,113 @@
 # Firmware Tab
 
-The Firmware tab allows you to upload and flash firmware to Arduino and ESP32 microcontroller boards.
+## What it does
 
-> **Flashing a WCB?** Use the [[WCB-Wizard]] tab instead. The WCB Wizard handles hardware-version selection and the offline firmware store automatically. The Firmware tab is for Arduinos and generic ESP32 boards.
+The Firmware tab flashes firmware to an Arduino or an ESP32 board plugged into the Signal Booster's USB port. Pick the board, pick a firmware file, and click **Flash Firmware**. The console below shows what the flasher is doing.
+
+- **Arduino** boards take a `.hex` file: Uno, Nano, Mega, Leonardo and Micro.
+- **ESP32** boards take a `.bin` file: ESP32, ESP32-S2, ESP32-S3 and ESP32-C3.
+
+> **Flashing a WCB?** Use **WCB Wizard → Update FW** (see [[WCB-Wizard]]) instead. It keeps the board's settings and firmware channel; flashing from this tab does not. The Firmware tab warns you if you try (see [A WCB target](#a-wcb-target) below).
 
 <!-- screenshot:firmware-overview - Firmware tab showing device dropdown, file selector, board type, and flash button -->
+
 ![Firmware flashing interface with device selection and board type options](images/firmware-overview.png)
 
-## Overview
+## Flash a board
 
-Use this tab to:
+1. Plug the board into the Booster's USB port.
+2. Choose it under **Target Device**. Each entry shows the device name and its port, for example `Arduino Uno (/dev/ttyUSB0)`. When several identical boards are plugged in, each name carries its USB port, for example `CH340 (port 1-1.3)` (see [[USB-Devices-Tab]]). A device that a VirtualHere client is using shows **(in use remotely)**.
+3. Click **Choose File** and pick the `.hex` or `.bin` file.
+4. Set **Board Type** (see below).
+5. For an ESP32 `.bin`, read the **ESP32 Binary Analysis** card. If it shows a warning, tick **I understand the risks and want to proceed**.
+6. Click **Flash Firmware**.
 
-- Flash `.hex` files to Arduino boards (Uno, Nano, Mega, Leonardo, Micro)
-- Flash `.bin` files to ESP32 boards (ESP32, ESP32-S2, ESP32-S3, ESP32-C3)
-- Auto-detect board types
-- Analyze ESP32 binary files before flashing
-
-## Flash Configuration
-
-### Target Device
-
-Select the USB device to flash from the dropdown. The list shows all connected devices with their port paths and detected board types. When multiple identical boards are connected at the same time, each entry includes a port-based suffix (for example, `CH340 (port 1-1.3)`) to tell them apart — see [[USB-Devices-Tab]] for details.
-
-### Firmware File
-
-Click **Choose File** to select your firmware:
-
-- **Arduino**: `.hex` files (compiled sketches)
-- **ESP32**: `.bin` files (compiled binaries)
+While it flashes, the page disconnects the Serial tab (and the WCB tab, if it is on the same board) so the flasher can use the port, and locks this tab's controls until the flash ends. **Flash Progress** shows "Flashing firmware… Don't unplug the board." with the seconds elapsed (an ESP32 can take up to a minute), then **Flash complete** or the failure message, and the time taken. **Flash Output** holds the full log: **Copy** copies it and **Clear** empties it.
 
 ### Board Type
 
-Choose how to identify the board:
+| Option                                                                                       | Use for                            |
+| -------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **Auto-detect**                                                                              | Let the Booster identify the board |
+| **Arduino Uno**, **Arduino Nano**, **Arduino Mega**, **Arduino Leonardo**, **Arduino Micro** | The matching Arduino               |
+| **ESP32**, **ESP32-S2**, **ESP32-S3**, **ESP32-C3**                                          | The matching ESP32 chip            |
 
-| Option | Description |
-|--------|-------------|
-| **Auto-detect** | Automatically identify the board (recommended) |
-| **Arduino Uno** | ATmega328P boards |
-| **Arduino Nano** | ATmega328P (CH340 or FT232) |
-| **Arduino Mega** | ATmega2560 boards |
-| **Arduino Leonardo** | ATmega32U4 boards |
-| **Arduino Micro** | ATmega32U4 boards |
-| **ESP32** | Standard ESP32 |
-| **ESP32-S2** | ESP32-S2 variant |
-| **ESP32-S3** | ESP32-S3 variant |
-| **ESP32-C3** | ESP32-C3 RISC-V variant |
+**Choose the board type yourself when you know it.** Auto-detect only ever talks to the board you selected, but for an Arduino it tries several baud rates, and if it cannot read the board's signature it falls back to trying Uno, Nano, Mega and Leonardo in turn. That is slower and partly a guess; choosing the type skips it. Auto-detect is fine for an ESP32.
 
-## Flashing Firmware
+For example, flash the Mega on SHADOW with **Arduino Mega** chosen (see [[SHADOW-Tab]]).
 
-1. Connect your board via USB
-2. Select the device from the dropdown
-3. Choose your firmware file
-4. Select board type (or use Auto-detect)
-5. Click **Flash Firmware**
-6. Wait for the process to complete
+### Detect Board Only
 
-The progress bar shows flashing status, and detailed output appears in the console below.
+**Detect Board Only** identifies the selected board without flashing it, and fills **Board Type** with the result. Run it first when you are not sure what is plugged in. The console shows an Arduino's board type, chip, programmer and baud rate, or an ESP32's chip, flash size and flash mode.
 
-## Detect Board Only
+### A WCB target
 
-Click **Detect Board Only** to identify a connected board without flashing. Useful for:
+When WCB Management is on and you have ticked a board as a WCB in Config → Features → WCB Boards (see [[Config-Tab]]), its entry in **Target Device** ends with **(WCB)** and a warning appears: "This board is a WCB. Use WCB Wizard → Update FW instead." If you click **Flash Firmware** anyway, the Booster asks "Flash a WCB from the Firmware tab?"; choose **Flash anyway** to continue.
 
-- Verifying board detection before flashing
-- Checking communication with the board
-- Troubleshooting connection issues
+### The HCR's USB port
 
-## ESP32 Binary Analysis
+The HCR vocalizer's USB port cannot be flashed from this tab. The Booster refuses and says the port is managed from the HCR tab (see [[HCR-Tab]]).
 
-When you select an ESP32 `.bin` file, the system analyzes it and displays:
+## ESP32 binary analysis
 
-- **Binary Type** - Application, bootloader, or partition table
-- **Flash Address** - Where the binary should be written
-- **Partition Info** - Partition table details (if detected)
+When you pick a `.bin` file, the **ESP32 Binary Analysis** card shows:
 
-### Warning Alerts
+- **Binary Type**: Application, Bootloader, Partition Table, OTA Data, Merged Binary or Unknown.
+- **Flash Address**: where the file will be written.
+- **Partitions**: the partition table, when the file is one.
 
-If the analysis detects potential issues, a warning is shown. You must check the confirmation checkbox before flashing:
+Some types carry a warning, and **Flash Firmware** will not start until you tick **I understand the risks and want to proceed**:
 
-- Unusual flash addresses
-- Missing partition information
-- Binary type mismatches
-- Merged binaries (single file containing bootloader + app) may show different warnings than separate binaries
+- **Bootloader**: a wrong bootloader can brick the board. It is written at the connected chip's bootloader address: 0x1000 on ESP32 and S2, 0x0 on S3 and C3.
+- **Partition Table**: a wrong table stops the board booting.
+- **OTA Data**: only needed for firmware that updates itself over the air.
+- **Merged Binary**: a full-flash image written at 0x0. It replaces the bootloader, the partition table and the settings area, so **the board's stored configuration is erased**. You must acknowledge this before it flashes.
 
-## ESP32 Advanced Options
+An ordinary **Application** image is written at 0x10000. The Booster refuses to write an application anywhere lower, because that would overwrite the bootloader, partition table and saved settings.
 
-For complex ESP32 projects requiring multiple binary files:
+### Advanced ESP32 Options
 
-### Bootloader
+Tick **Advanced ESP32 Options (Multi-file flashing)** to flash several files in one go. Each is optional:
 
-Upload a custom bootloader binary if your project requires one different from the default.
+- **Bootloader**: written at 0x1000 on ESP32 and S2, 0x0 on S3 and C3, chosen from the connected chip.
+- **Partition Table**: usually at 0x8000.
+- **OTA Data**: `boot_app0.bin`, for OTA-enabled apps, usually at 0xE000.
 
-### Partition Table
-
-Upload a custom partition table (`.bin`) for non-standard partition layouts.
-
-### OTA Data
-
-Upload OTA data binary for over-the-air update configurations.
-
-## Flash Console Output
-
-The console shows detailed output during flashing:
-
-- Device detection results
-- Flash progress percentage
-- Verification status
-- Error messages if something fails
-
-Use **Copy** to copy the log for troubleshooting, and **Clear** to reset the console.
+A **Binary Analysis** list names each file's type. When the main file is not a merged image, a note appears if the bootloader or partition table is missing, saying the Booster will try to use a system default.
 
 ## Troubleshooting
 
-### Board Not Detected
+### Board not in the list
 
-- Try a different USB cable (some cables are charge-only)
-- Try a different USB port
-- Use a powered USB hub for power-hungry boards
-- Ensure the board is powered on
+- Try a different USB cable; some are charge-only.
+- Try a different USB port, or a powered USB hub for boards that draw a lot of power.
+- Check the board is powered, then look for it on the [[USB-Devices-Tab]].
 
-### Flash Fails
+### Flash fails
 
-- The serial connection auto-disconnects when flashing starts
-- Check that the correct board type is selected
-- For ESP32, ensure the board is in bootloader mode (hold BOOT button while pressing RESET)
-- Check the console output for specific error messages
+- Read the Flash Output for the error message.
+- If you chose a board type by hand, check it is the right one.
+- Do not unplug the board while it flashes.
+- For an ESP32, put the board in bootloader mode (hold BOOT while pressing RESET) and try again.
 
-### Wrong Firmware Uploaded
+### Auto-detect could not identify the board
 
-- Arduino boards can be re-flashed immediately
-- ESP32 boards may need bootloader mode to recover
-- If board becomes unresponsive, try holding BOOT while connecting USB
+Choose the board type by hand, or run **Detect Board Only** and read the console. For a Leonardo or Micro, press the board's reset button and try again.
 
-### Garbled Output After Flash
+### Garbled output after a flash
 
-- Baud rate mismatch - check your firmware's Serial.begin() rate
-- Use [[Serial-Tab]] to test different baud rates
+The baud rate in your firmware does not match the one the Serial tab is using. Open the [[Serial-Tab]] and try other baud rates.
 
-## Related Pages
+### The board is unresponsive after a flash
 
-- [[WCB-Wizard]] - Guided WCB board configuration and flashing
-- [[USB-Devices-Tab]] - View connected devices
+An Arduino can be flashed again straight away. An ESP32 may need bootloader mode: hold BOOT while connecting the USB cable.
+
+## Related pages
+
+- [[WCB-Wizard]] - Update a WCB's firmware without losing its settings
+- [[USB-Devices-Tab]] - See and rename connected devices
 - [[Serial-Tab]] - Test communication after flashing
+- [[Config-Tab]] - Mark a board as a WCB
+- [[SHADOW-Tab]] - Flashing SHADOW's Mega
+- [[HCR-Tab]] - The HCR's own USB port
 - [[Troubleshooting]] - General troubleshooting

@@ -1,176 +1,164 @@
 # Config Tab
 
-The Config tab contains all device, network, and system settings. It is organised into five
-sections: **Network Configuration**, **Remote Access (Tailscale)**, **Device Settings**,
-**Feature Management**, and **System**.
+## What it does
+
+The Config tab is where you set up this Signal Booster: its network, remote access, the features it runs and their boards, and software updates. It holds settings you make once; day-to-day controls live in each feature's own tab.
+
+A row of links at the top jumps between the four sections:
+
+- **Network**: its name, hotspot, Wi-Fi networks and the droid Wi-Fi role.
+- **Remote Access**: Tailscale.
+- **Features**: the switches for optional hardware, with the one-time setup for WCB boards, Comlink and the HoloFan.
+- **System**: updates, storage and reboot.
 
 <!-- screenshot:config-overview - Config tab showing network configuration, AP settings, and WiFi networks -->
+
 ![Config tab showing network configuration and access point settings](images/config-overview.png)
 
 ---
 
-## Network Configuration
+## Network
 
 ### Current Status
 
-Shows your current network state:
+| Field      | Meaning                                                        |
+| ---------- | -------------------------------------------------------------- |
+| Network    | The Wi-Fi network the Booster is on, or its own hotspot's name |
+| Address    | The Booster's `.local` name                                    |
+| IP Address | Its current IP address                                         |
+| Mode       | **Access Point Mode** or **Client Mode**                       |
 
-| Field | Description |
-|-------|-------------|
-| Network | SSID of the connected or hosted network |
-| IP Address | Device's current IP address |
-| Mode | Access Point Mode or Client Mode badge |
+A line beside the buttons explains the mode you are in. **Switch to AP Mode** or **Switch to Client Mode** changes it, after a confirmation that says what will happen. A Booster switched to AP mode stays there, even after a power cycle, until you switch it back. Switching to Client Mode needs at least one remembered network; without one, the Booster tells you to add a network first.
 
-Use **Switch to AP Mode** or **Switch to Client Mode** to change modes.
+See [[Network-Modes]] for when to use each mode.
 
-See [[Network-Modes]] for a full explanation of when to use each mode.
+### Device Name
+
+| Control           | Notes                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Name              | Letters, numbers and hyphens only. The Booster answers at `name.local`, and the Droid tab and the Comlink app show this name |
+| **Update Name**   | Applies the name                                                                                                             |
+| **Reset Default** | Goes back to the automatic name                                                                                              |
+
+Give each Booster in your droid its own name.
 
 ### Access Point Settings
 
-Configure the network your Signal Booster broadcasts when in AP mode.
+The Booster's own hotspot, used when it cannot join your Wi-Fi. It is how you get back in, so write the details down.
 
-| Setting | Default | Notes |
-|---------|---------|-------|
-| Network Name (SSID) | DroidNet-XXXX | XXXX is derived from the device MAC address |
-| Password | droidnet123 | Minimum 8 characters (WPA2 requirement) |
+| Setting             | Notes                                                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Network Name (SSID) | Tick **Use the default name** for `DroidNet-XXXX` (the XXXX is different on every Booster), or type your own (up to 32 bytes) |
+| Password            | 8 to 63 letters, numbers and symbols, with no accents or emoji. **Show** reveals it. A new Booster's password is `droidnet123`   |
 
-Click **Update AP Settings** to save. Changes take effect after a device restart.
+Click **Save AP Settings**. A dialog repeats the new name and password and warns you to note them down, because a wrong password locks you out of the hotspot. The change takes effect after a restart; the message that follows has a **Reboot now** button. Change the default password before using the droid where others can reach the hotspot.
 
-> **Note:** The default password `droidnet123` is the same on every new device. Change it
-> before deploying in a shared space.
+A line under the description, **Hotspot program**, says whether the Booster runs the **patched (iPhone-safe)** hotspot, which ignores the phone queries that crash the Pi's Wi-Fi driver, or the **standard** one.
+
+### Droid WiFi role
+
+For a droid with more than one Booster. One Booster is the **lead**: it saves its hotspot on the other Boosters you pick and sets their fallback timeouts, so in the field they all join its hotspot.
+
+- A Booster on its own shows **Make this booster the droid's lead**. The button is disabled until the Droid tab has found other Boosters to choose from.
+- The lead shows its hotspot name and each member with its state (**Synced**, **Waiting to reach it**, or why it cannot sync), plus **Sync now**, **Change members** and **Stop being the lead**.
+- A member shows its lead and the lead's hotspot, and a **Leave** button.
+
+The lead uses a 30 second fallback timeout and its members 120 seconds; a note under the timeout field says so. See [[Multi-Booster-Droids]].
 
 ### Wi-Fi Networks
 
-Use this card to connect the device to an existing Wi-Fi network (Client Mode).
-
-**Remembered Networks** lists networks the device already knows, with their priority (1–999).
-Higher numbers are preferred when multiple remembered networks are in range.
-
-Click **Forget** to remove a network, or **Connect** to connect to it immediately.
-
-**Available Networks** is populated after you click **Scan**. Select a network from the list
-to open the **Connect to Network** form, enter the password, and click **Connect**.
-
-### Network Behavior
-
-**Connection Timeout** (10–300 seconds, default 60) sets how long the device waits to join a
-remembered network before falling back to AP mode. Increase this value on networks that are
-slow to respond.
-
-Click **Update Settings** to save.
+- **Remembered Networks**: the Booster tries these in order, top first, in Client mode. Each shows whether it is **Connected**, **In range** or **Not in range**. Use the arrows (**Try earlier**, **Try later**) to reorder them, **Connect** to join one now, or **Forget** to remove it (after a confirmation).
+- **Available Networks**: click **Scan**, pick a network, enter its password under **Connect to Network** (with a **Show** button) and click **Connect**. **Cancel** closes the form.
+- **Fallback to Access Point**: **Connection timeout** (10 to 300 seconds, default 60). If no remembered network connects in this time, the Booster starts its own hotspot so you can still reach it. Click **Save Timeout**.
 
 ---
 
-## Remote Access (Tailscale)
+## Remote Access
 
-Tailscale lets you reach your Signal Booster securely over the internet without port
-forwarding. You can also optionally share it with someone else (for example, for remote
-support) directly from your Tailscale app — sharing is optional and revocable at any time.
+### Tailscale
+
+Tailscale lets you reach the Booster securely over the internet. It needs an internet connection, so use it in Client Mode; in AP mode a warning explains it usually only works if Ethernet is connected. It does not change AP mode or mode switching.
 
 <!-- screenshot:config-remote-access-tailscale - Remote Access (Tailscale) card, disconnected state showing Connect button -->
+
 ![Remote Access Tailscale card showing disconnected state with Connect button](images/config-remote-access-tailscale.png)
 
-### Connecting
-
-1. Make sure the device is in **Client Mode** with a working internet connection. Tailscale
-   requires internet access; it shows "Not connected" in AP mode, which is expected.
-2. Go to **Config** → **Remote Access (Tailscale)**.
-3. Click **Connect**. A QR code and auth URL appear under "Approve this device".
-4. On a phone or computer where you are signed in to Tailscale (free account at
-   tailscale.com), open the link or scan the QR code and approve the device.
-5. The page updates automatically once approved. The **Status** badge changes to
-   **Connected** and the card shows the device's **Tailscale IP** (`100.x.y.z`) and
-   **Tailscale Name**.
+1. Click **Connect**. A QR code and a login link appear under **Approve this device**.
+2. On a phone or computer signed in to Tailscale, open the link (or scan the code) and approve the device.
+3. The card updates by itself. **Status** becomes **Connected** and the card shows the **Tailscale IP** and **Tailscale Name**.
 
 <!-- screenshot:config-tailscale-connected - Remote Access card in connected state showing IP, name, and Disconnect/Forget buttons -->
+
 ![Remote Access Tailscale card in connected state with Tailscale IP and Name](images/config-tailscale-connected.png)
 
 <!-- screenshot:tailscale-connect-qr - Login panel showing QR code and auth URL after clicking Connect -->
+
 ![Tailscale login panel with QR code and copyable auth URL](images/tailscale-connect-qr.png)
 
-### Disconnecting and Removing
+| Button         | Effect                                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Disconnect** | Pauses remote access and keeps the Booster in your tailnet. Status then reads **Disconnected (signed in)** and only **Forget** is offered |
+| **Forget**     | Removes the Booster from your tailnet. You must approve it again to reconnect                                                             |
+| **Refresh**    | Reads the status again                                                                                                                    |
 
-| Button | Effect |
-|--------|--------|
-| **Disconnect** | Temporarily drops off the tailnet but keeps the signed-in identity on the device (`tailscale down`). After disconnecting, only the **Forget** button is shown — to reconnect you must click Forget then Connect, which requires approving the device again. |
-| **Forget** | Signs the device out completely and removes it from your tailnet (`tailscale logout`). You will need to approve it again to reconnect. |
-
-> **Note:** Tailscale does not affect AP mode, the fallback AP at `192.168.4.1`, or
-> Client/AP mode switching. It runs alongside your existing network configuration.
-
-For a full walkthrough, see [[Remote Access]].
+If Tailscale is not installed, the card says so. You can share the Booster with someone else from your Tailscale app, for example for support; sharing is optional and you can end it any time. See [[Remote-Access]] for a full walkthrough.
 
 ---
 
-## Device Settings
+## Features
 
-### Device Identity
+### Optional Features
 
-| Setting | Notes |
-|---------|-------|
-| Device Name | Appears in the header and sets the mDNS hostname |
-| .local suffix | Added automatically — for example, a name of `c2-body` is reachable at `c2-body.local` |
+Turn on the hardware this Booster works with. A feature that is off hides its tab. Each switch below opens its tab when on.
 
-Click **Update Name** to apply. Click **Reset Default** to revert to the device's original
-auto-generated name.
+<!-- screenshot:config-feature-management - Optional Features card showing WCB, Comlink, Maestro, and Victron toggles -->
 
-> **Note:** If two devices share the same name on the same network, the second one
-> automatically appends a number (for example, `droidnet-02.local`). Give each device a
-> unique name to avoid this.
+![Optional Features card with a switch for each optional feature](images/config-feature-management.png)
 
----
+| Switch                       | What it turns on                                                                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **WCB Management**           | Live output, stored commands and backups for your WCBs ([[WCB-Tab]])                                                                                          |
+| **Comlink Remote Control**   | Take commands from the Comlink phone app over Wi-Fi ([[Comlink-Tab]])                                                                                         |
+| **Maestro Servo Controller** | Pololu Maestro servo boards and their sequences ([[Maestro-Tab]])                                                                                             |
+| **Victron Smart Shunt**      | Battery monitoring over Bluetooth ([[Victron-Tab]])                                                                                                           |
+| **CHiRP Audio Trigger**      | Manage the CHiRP sound card over USB ([[CHiRP-Tab]])                                                                                                          |
+| **HCR Vocalizer**            | Back up and browse the HCR vocalizer's SD card over USB ([[HCR-Tab]])                                                                                         |
+| **SHADOW Button Map**        | Remap the droid's controller buttons from this Booster. It needs DroidNet's SHADOW firmware; KnightShade's original cannot be remapped ([[SHADOW-Tab]])       |
+| **HoloFan**                  | Keep the dome HoloFan's clips here, with previews and the command that plays each one. Turn it on for the Booster whose WCB reaches the fan ([[HoloFan-Tab]]) |
+| **Sabé Remote Batteries**    | Send the drive and dome remote battery levels of Sabé, Todd Word's drive controller, to Comlink. There is no tab for it                                       |
 
-## Feature Management
+Three switches show a setup card below them while they are on, with a link beside the switch (**Set up boards**, **Set up output**, **Set up the fan**).
 
-Enable or disable optional hardware integrations. When a feature is disabled its
-corresponding tab is hidden from the interface.
+### WCB Boards
 
-<!-- screenshot:config-feature-management - Feature Management card showing WCB, Comlink, Maestro, and Victron toggles -->
-![Feature Management section with four optional feature toggles](images/config-feature-management.png)
+Shown while **WCB Management** is on.
 
-| Toggle | Feature |
-|--------|---------|
-| **WCB Management** | Wireless Communication Board monitoring |
-| **Comlink Remote Control** | UDP remote commands via mobile app |
-| **Maestro Servo Controller** | Pololu Maestro servo board |
-| **Victron Smart Shunt** | Battery monitoring via BLE |
+Tick each USB device that is a WCB: it then shows in the WCB tab and in the Maestro tab's serial-command targets. Everything saves as you change it.
 
-> **Note:** The Display tab does not have a toggle here. It appears automatically when the
-> Pi model supports HDMI output and an HDMI display is connected.
+- **Always-on** keeps a WCB's serial link open in the background. Stream triggers, the Victron responder and the SHADOW button map need it. Once on, a baud rate selector appears for that board.
+- Each board shows its state: **Running** (with uptime and traffic), **Paused: WCB Wizard connected**, **Listener not connected**, or **Starts after a restart** when a change waits for the next restart.
+- The badge at the top shows how many listeners are running; **Reload** refreshes the list.
+- Always-on is tied to the USB port. Keep each WCB in the same port; if you move one, turn always-on on again for its new port and **Forget** the old one.
 
-### WCB Always-On Monitoring
+A listener that cannot attach to its device (unplugged, moved to another port, or a port the Maestro or HCR now uses) raises a **WCB always-on attention needed** banner at the top of every page. **Fix always-on settings** jumps here, where the problem entries are listed first with a **Forget** button.
 
-Visible when **WCB Management** is enabled. Use this card to configure WCB devices that
-should be monitored continuously in the background, even when you are viewing other tabs.
+### Comlink Output
 
-- The **N Active** badge shows how many listeners are currently running.
-- Each device entry has a baud-rate selector and an enable toggle.
-- Click **Save Configuration** to apply. The device must be restarted for changes to take
-  effect.
+Shown while **Comlink Remote Control** is on. It sets where Comlink sends the commands it receives from the phone app, usually the WCB plugged into this Booster.
 
-> **Warning:** If a configured WCB device cannot be found (unplugged, moved to a different
-> USB port, or reserved by the Maestro mediator), the **WCB Always-On Attention Needed**
-> banner appears at the top of the page. Use the **Forget** button on the problem entry to
-> clear it, then re-add the device once it is reconnected.
+| Setting                                      | Options                                                                                                                       |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Send Commands To                             | **A USB serial device** or **A GPIO pin (software serial)**                                                                   |
+| USB Device                                   | The connected USB devices (for a USB target)                                                                                  |
+| GPIO Pin                                     | GPIO 27 (pin 13, recommended), 22 (pin 15), 23 (pin 16), 24 (pin 18), 25 (pin 22), 5 (pin 29), 6 (pin 31) (for a GPIO target) |
+| Fallback Baud Rate                           | 9600 to 115200, default 115200. Used only when the device has no always-on listener and no baud rate it last worked at        |
+| End each command with a carriage return (CR) | On by default. WCBs need it on                                                                                                |
 
-### WCB Devices
+Click **Save Settings**.
 
-When WCB Management is enabled, a **WCB Devices** card also appears below Always-On
-Monitoring, listing the currently detected WCB boards available for use in the WCB tab.
+### HoloFan
 
-### Comlink Settings
-
-Visible when **Comlink Remote Control** is enabled.
-
-| Setting | Options | Notes |
-|---------|---------|-------|
-| Output Target | USB Serial Device, GPIO Pin | Where Comlink commands are forwarded |
-| USB Serial Port | Dropdown of connected USB devices | Shown when Output Target is USB Serial |
-| GPIO Pin | GPIO 27 (physical pin 13, recommended), 22, 23, 24, 25, 5, 6 | Shown when Output Target is GPIO Pin |
-| Default Baud Rate | 9600 – 115200 (default 115200) | Must match the receiving device |
-| Add CR termination | Checkbox (default on) | Appends a carriage return for WCB compatibility |
-
-Click **Save Settings** to apply.
+Shown while **HoloFan** is on. It sets the **WCB that reaches the fan**, the **Fan's mesh name** and the **Fan node ID** (1 to 19). Play commands, checks and Sync go through that WCB. Sync puts the fan on this Booster's Wi-Fi network by itself, so there is nothing to set up for it here. Click **Save**.
 
 ---
 
@@ -178,63 +166,33 @@ Click **Save Settings** to apply.
 
 ### System Update
 
-The **System Update** card shows the current installed version and provides two update paths.
+The card shows the installed version. Click **Check for Updates**; if a newer version exists, an **Update Available** banner shows its version, size and release date, a **What's new** list, and a link to update every Booster in the droid from the Droid tab. **Update Now** downloads and installs it (after a confirmation) with a progress bar and an **Update Output** log you can **Copy** or **Clear**; the Booster restarts when it finishes. **Dismiss** hides the notice for that version. An amber badge in the page header also appears when an update is waiting.
 
-#### Online Update (recommended)
+**Check automatically** sets how often the Booster looks for updates: **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) or **Weekly**. It saves when you change it. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
 
-Click **Check for Updates**. If a newer version is available, an **Update Available** banner
-appears showing:
+**Manual Update** (expand it) takes an update `.zip` that you downloaded from the [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases): choose it under **Upload Package** and click **Upload Update**. Use it when the Booster has no internet.
 
-- The new version number and your current version
-- A **What's new** expandable list of changes in the update
-- An **Update Now** button to download and install immediately
-- A **Dismiss** button to skip the notification for this version
+See [[Updating]] for the full process.
 
-Clicking **Update Now** shows a progress bar and an **Update Output** console with live
-install log lines. The device restarts automatically when the update finishes.
+### Storage
 
-> **Note:** A dismissed update reappears if you manually click **Check for Updates** again.
+Shows how much space is free and a bar of what is using it: **Revert copies**, **Waiting for a card**, **Display videos and photos**, **Cantina songs**, **HCR backups** and **Everything else**.
 
-An amber badge in the page header also appears when an update is available. Clicking it
-jumps directly to the System Update card.
-
-#### Manual Update
-
-Click **Manual Update** (collapsible) to expand the file-upload section. Select a `.zip`
-update package downloaded from the
-[Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases) and
-click **Upload Update** to install it.
-
-Manual upload is useful when the device has no internet access.
-
-#### Update Settings
-
-Click **Update Settings** (collapsible) to configure automatic checking:
-
-| Setting | Options | Default |
-|---------|---------|---------|
-| Automatically check for updates | Checkbox | On |
-| Check Interval | Every 6 hours, Every 12 hours, Daily, Weekly | Daily |
-
-Click **Save Settings** to apply.
-
-See [[Updating]] for more detail on the update process.
+- **Revert copies**: when you replace a file with a cropped version in the crop editor, the original is kept here until you delete it. DroidNet never deletes one by itself. Each row has **Revert** and **Delete**; **Delete all revert copies** clears them (see [[Media-Editor]]).
+- **Waiting for a card**: sounds sent to CHiRP outside SD Mode, and sounds in the HCR tab's Sounds list, wait here until they go on the card. Put them on from the CHiRP tab or, in File Access mode, the HCR tab. Each row has a **Delete**.
 
 ### System Reboot
 
-Click **Reboot Device** to restart. All users are disconnected during the reboot. Wait
-approximately 30–60 seconds before reconnecting. You may need to rejoin the DroidNet Wi-Fi
-network after it restarts.
+**Reboot Device** restarts the Booster after a confirmation. Everyone is disconnected; wait 30 to 60 seconds before reconnecting. You may need to rejoin the DroidNet Wi-Fi network.
 
----
+## Related pages
 
-## Related Pages
-
-- [[Network-Modes]] — AP vs Client mode explained
-- [[Remote Access]] — Secure remote access setup
-- [[Updating]] — Software update process
-- [[USB-Devices-Tab]] — VirtualHere USB sharing settings
-- [[WCB-Tab]] — WCB device management and always-on configuration
-- [[Comlink-Tab]] — Remote command system
-- [[Victron-Tab]] — Battery monitoring setup
-- [[Maestro-Tab]] — Servo controller and Cantina Studio
+- [[Network-Modes]] - AP and Client mode explained
+- [[Remote-Access]] - Tailscale walkthrough
+- [[Updating]] - The software update process
+- [[Multi-Booster-Droids]] - The droid Wi-Fi role and several Boosters
+- [[USB-Devices-Tab]] - VirtualHere USB sharing
+- [[WCB-Tab]] - Work with the WCBs you set up here
+- [[Comlink-Tab]] - The Comlink app and its commands
+- [[HoloFan-Tab]] - The HoloFan
+- [[Media-Editor]] - Where revert copies come from
