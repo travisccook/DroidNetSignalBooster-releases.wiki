@@ -1,119 +1,114 @@
 # Remote Access (Tailscale)
 
-Tailscale lets you reach your Signal Booster securely over the internet from
-anywhere — even when you are not on the same WiFi network. You can also optionally
-share access with someone else (such as support) and revoke it at any time.
+Tailscale lets you reach your Signal Booster securely over the internet from anywhere, even when you are not on the same
+WiFi network. You can also share access with someone else, such as a helper who is supporting you, and take it back at
+any time.
 
-> **Note:** Remote access requires the device to be in **Client Mode** with an
-> active internet connection. In AP Mode the Status badge shows "Not connected" —
-> this is expected and is not a fault. Switch to Client Mode first, then connect.
+> **Note:** Tailscale needs internet access, so use it in **client mode** (see [[Network-Modes]]). In AP mode the Status
+> badge shows **Not connected**, and the card warns that Tailscale usually only works there if Ethernet is connected.
+> That is expected, not a fault.
 
-<!-- screenshot:config-remote-access-tailscale - Config Remote Access section showing Status badge and Connect button (disconnected state) -->
-![Config tab Remote Access (Tailscale) section showing Status: Not connected and Connect button](images/config-remote-access-tailscale.png)
+<!-- screenshot:config-remote-access-tailscale - Config Remote Access section showing the Status badge and Connect button (not connected) -->
+
+![Config tab Remote Access (Tailscale) section showing Status: Not connected and the Connect button](images/config-remote-access-tailscale.png)
 
 ## How it works
 
-Signal Booster joins your personal [Tailscale](https://tailscale.com) network
-(a "tailnet") as a plain node. Once connected, it gets a stable `100.x.y.z`
-IP address and a DNS name that you can use from any other device on your tailnet.
+The Booster joins your own [Tailscale](https://tailscale.com) network (a "tailnet") as a plain node. Once connected, it
+has a Tailscale IP address (`100.x.y.z`) and a Tailscale name you can use from any other device on your tailnet.
 
-Tailscale runs alongside the normal network — it does not change the device's
-WiFi or AP settings, and it cannot interfere with AP/Client mode switching or the
-AP fallback at `192.168.4.1`.
+Tailscale runs alongside the normal network. It does not change the Booster's WiFi or hotspot settings.
 
-## Connect your device
+## Connect your Booster
 
-1. Confirm the booster is in **Client Mode** with internet access (see [[Network-Modes]]).
-2. In the booster web interface, open the **Config** tab and scroll to
-   **Remote Access (Tailscale)**.
-3. Click **Connect**. The "Approve this device" panel opens with a QR code and a
-   copyable login link.
+1. Check the Booster is in client mode with internet access.
+2. Open **Config**, then the **Remote Access** section, to the **Tailscale** card.
+3. Click **Connect**. An **Approve this device** panel opens with a QR code, a copyable login link (**Copy**) and an
+   **Open login page** link.
 
-<!-- screenshot:tailscale-connect-qr - Login panel after clicking Connect showing QR code, auth URL, Copy button, and Open login page link -->
-![Approve this device panel showing QR code and auth URL after clicking Connect](images/tailscale-connect-qr.png)
+<!-- screenshot:tailscale-connect-qr - Approve this device panel after clicking Connect: QR code, login link, Copy button and Open login page link -->
 
-4. On a phone or computer where you are signed in to Tailscale, scan the QR code
-   or open the link and **approve** the device. (If you do not have a Tailscale
-   account, create one for free at [tailscale.com](https://tailscale.com).)
-5. The page updates automatically. Once approved, the Status badge turns green
-   (**Connected**) and the Tailscale IP and Tailscale Name rows appear.
+![Approve this device panel showing a QR code and login link after clicking Connect](images/tailscale-connect-qr.png)
 
-<!-- screenshot:config-tailscale-connected - Config Remote Access section in the Connected state showing Tailscale IP, Tailscale Name, and Disconnect / Forget buttons -->
-![Config tab Remote Access section showing Connected badge with Tailscale IP and name](images/config-tailscale-connected.png)
+4. On a phone or computer where you are signed in to Tailscale, scan the QR code or open the link, and approve the
+   device. If you do not have a Tailscale account, you can create one at [tailscale.com](https://tailscale.com).
+5. The card updates by itself. Once the device is approved, the Status badge turns green (**Connected**) and the
+   **Tailscale IP** and **Tailscale Name** rows appear.
 
-You can now reach the booster web interface from any device on your tailnet by
-navigating to the Tailscale IP (`http://100.x.y.z`) or the Tailscale Name shown
-in the Status display.
+<!-- screenshot:config-tailscale-connected - Tailscale card in the Connected state: Tailscale IP, Tailscale Name, Disconnect and Forget buttons -->
+
+![Tailscale card in the Connected state with the Tailscale IP and name](images/config-tailscale-connected.png)
+
+You can now open the Booster's web interface from any device on your tailnet, at its Tailscale IP
+(`http://100.x.y.z`) or its Tailscale name.
+
+**Refresh** at the top of the card reads the status again.
 
 ## Status badges
 
-| Badge | Meaning |
-|-------|---------|
-| **Not connected** | Not signed in to Tailscale; click Connect to start |
-| **Connecting…** | Waiting for device approval |
-| **Connected** | Active on the tailnet; Tailscale IP and Name are shown |
-| **Disconnected (signed in)** | Signed in but not currently active; click Forget then Connect to re-join |
-| **Unavailable** | Tailscale is not installed on this image (see below) |
+| Badge                        | Meaning                                                 |
+| ---------------------------- | ------------------------------------------------------- |
+| **Not connected**            | Not signed in to Tailscale. Click **Connect** to start. |
+| **Connecting…**              | Waiting for you to approve the device.                  |
+| **Connected**                | On the tailnet. The Tailscale IP and name are shown.    |
+| **Disconnected (signed in)** | Signed in but not active. Only **Forget** is offered.   |
+| **Unavailable**              | Tailscale is not installed on this Booster.             |
 
 ## Share with someone (optional)
 
-You can give a trusted person (such as a support helper) temporary access to your
-booster without sharing your own account credentials.
+You can give someone, such as a helper, access to your Booster without sharing your account. In the Tailscale admin
+console or your Tailscale app, find this Booster and use **Share** to send an invite link. The person can reach the
+Booster only while the share is active, and you can stop sharing at any time.
 
-In the **Tailscale admin console** or Tailscale app on your phone, find this
-device's node and use **Share** to send an invite link. The recipient can reach
-the booster only while the share is active; you can revoke it at any time. The
-booster itself stores no third-party credentials.
+## Disconnect and Forget
 
-## Disconnect vs Forget
+| Button         | When it shows                                           | What it does                                                                                                             |
+| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Disconnect** | While connected or connecting                           | Pauses remote access and keeps the Booster signed in to your tailnet. The badge changes to **Disconnected (signed in)**. |
+| **Forget**     | While connected, connecting or disconnected (signed in) | Removes the Booster from your tailnet and signs it out. You must approve it again the next time you connect.             |
 
-| Button | When visible | What it does |
-|--------|-------------|--------------|
-| **Disconnect** | While connected or connecting | Temporarily drops off the tailnet but **keeps the saved login** (runs `tailscale down`). The Status badge changes to "Disconnected (signed in)". |
-| **Forget** | While connected, connecting, or disconnected (signed in) | Signs the device out completely, removes it from your tailnet, and **erases the saved login** (runs `tailscale logout`). You will need to approve it again the next time you connect. |
+Both ask you to confirm first.
 
-> **Note:** Once you click Disconnect, the device enters "Disconnected (signed in)" state where only
-> the **Forget** button is shown. To reconnect, click Forget and then Connect — this requires
-> approving the device again in Tailscale.
+- **Disconnect** opens a **Disconnect Tailscale** dialog.
+- **Forget** opens a **Forget this device** dialog: _Removes this device from your Tailscale network. To use Tailscale
+  again you must sign in and approve it again._
 
-Use **Disconnect** if you want to temporarily take the device offline (for
-example, before a public demo) and plan to Forget and re-approve shortly after.
-Use **Forget** if you are decommissioning the device or handing it to someone else.
+If you are using the Booster over Tailscale at that moment, the dialog adds a bold warning that this page will stop
+responding.
+
+After **Disconnect**, only **Forget** is offered. To bring the Booster back, use **Forget**, then **Connect**, and approve
+it again. Use **Forget** whenever you are retiring the Booster or handing it to someone else.
 
 ## Troubleshooting
 
-**"Not connected" in AP Mode — is something wrong?**
+**"Not connected" in AP mode: is something wrong?**
 
-No. In AP Mode the device has no upstream internet connection, so Tailscale cannot
-reach its servers. The status showing "Not connected" is the correct and expected
-behavior. Switch to Client Mode (see [[Network-Modes]]) and click Connect again.
+No. In AP mode the Booster usually has no internet connection, so Tailscale cannot reach its servers. Switch to client
+mode (see [[Network-Modes]]) and click **Connect** again.
 
-**Connect button produces no QR code**
+**Connect shows no QR code**
 
-The device must have an active internet connection. Verify it is in Client Mode
-and that the network it joined has internet access before clicking Connect.
+The card shows the reason beneath the buttons. The most common cause is no internet access: check the Booster is in
+client mode and that the WiFi network it joined is online, then click **Connect** again.
 
-**"Unavailable" badge / Tailscale not installed**
+**The Unavailable badge**
 
-Tailscale ships pre-installed on Signal Booster 2.0 images. If you see
-"Unavailable", the device may be running an older image (pre-2.0). Update to 2.0
-via the System Update card in the Config tab, or re-flash from a 2.0 image (see
-[[Installation]]).
+Tailscale is not installed on this Booster. Update it from **Config → System** (see [[Updating]]). If it still says
+**Unavailable**, flash a fresh image (see [[Installation]]).
 
-**Page did not update after approving**
+**The card did not update after I approved the device**
 
-The page polls for approval automatically after you click Connect. If it stops
-polling (after approximately 3 minutes without approval), click **Connect** again
-to restart the process.
+After you click **Connect**, the card checks every few seconds for about 3 minutes. If you approved after that, click
+**Connect** again, or click **Refresh**.
 
-**Disconnect failed / Forget failed**
+**Disconnect or Forget failed**
 
-Check the device is reachable on the local network and not in the middle of a
-mode switch. Refresh the page and try again.
+The card says **Disconnect failed.** or **Sign-out failed.** Check the Booster is reachable and not in the middle of a
+mode switch, refresh the page and try again.
 
-## Related Pages
+## Related pages
 
-- [[Network-Modes]] — AP Mode vs Client Mode and how to switch
-- [[Config-Tab]] — Full Config tab reference including the Remote Access section
-- [[Getting-Started]] — First-time setup and WiFi connection
-- [[Troubleshooting]] — Common issues and solutions
+- [[Network-Modes]]: AP mode, client mode and how to switch
+- [[Config-Tab]]: the rest of the Config settings
+- [[Getting-Started]]: first-time setup and WiFi
+- [[Troubleshooting]]: common problems

@@ -1,300 +1,204 @@
 # Network Modes
 
-DroidNet Signal Booster operates in two network modes: **AP Mode** (Access Point) and
-**Client Mode**. Understanding which mode to use — and how the device moves between them —
-is the foundation of all multi-device and remote-access setups.
+A Signal Booster is always in one of two network modes: **AP mode** (access point), where it makes its own WiFi
+hotspot, or **client mode**, where it joins a WiFi network that already exists. This page explains both, how a Booster
+moves between them, and how remembered networks work. If your droid has more than one Booster, read
+[[Multi-Booster Droids|Multi-Booster-Droids]] as well.
 
-<!-- screenshot:network-config-overview - Config tab showing Network Configuration card with mode badge, SSID, IP, and mode-switch button -->
-![Config tab Network Configuration card showing current mode, SSID, IP address, and Switch to AP Mode button](images/config-overview.png)
+You manage everything here in the **Config** tab, in the **Network** section.
 
-## AP Mode (Access Point)
+<!-- screenshot:config-overview - Config tab Network section: Current Status card with the Mode badge, address, IP address and the mode-switch button -->
 
-**Default mode.** The device creates its own WiFi network. Any phone, laptop, or other
-Signal Booster can connect directly to it.
+![Config tab Network section showing the Current Status card with the mode and the button that switches it](images/config-overview.png)
 
-| Setting | Value |
-|---------|-------|
-| SSID | `DroidNet-XXXX` (XXXX = last 4 of MAC address) |
-| Default password | `droidnet123` |
-| IP address | `192.168.4.1` |
-| Web interface | `http://192.168.4.1` |
+## AP mode (access point)
 
-**When to use AP Mode:**
+A new Booster starts in AP mode. It makes its own WiFi network, and any phone, laptop or other Booster can join it.
+
+| Setting             | Value                                                         |
+| ------------------- | ------------------------------------------------------------- |
+| Network name (SSID) | `DroidNet-XXXX` (XXXX = last 4 characters of the MAC address) |
+| Default password    | `droidnet123`                                                 |
+| IP address          | `192.168.4.1`                                                 |
+| Web interface       | `http://192.168.4.1`                                          |
+
+**Use AP mode for:**
 
 - First-time setup
-- No WiFi network available
+- A place with no WiFi network
 - Portable or field use
-- Troubleshooting connectivity
+- Getting back in when something else has gone wrong
 
-### Customizing the AP SSID and Password
+### Change the hotspot name and password
 
-Go to **Config** → **Access Point Settings** to change the network name (SSID) and
-password. The password must be at least 8 characters (WPA2 requirement). Changes take
-effect after restarting the device.
+Open **Config → Network → Access Point Settings**.
 
-The SSID defaults to `DroidNet-XXXX` (where XXXX is derived from the MAC address) and
-is a useful identifier when you have multiple boosters. If you give your primary device a
-recognizable name here (for example `DroidNet-BODY`), secondary devices can be configured
-to connect to it by name.
+- **Network Name (SSID):** tick **Use the default name** to keep `DroidNet-XXXX`, or untick it and type a name of your
+  own (up to 32 characters).
+- **Password:** 8 to 63 characters, letters, numbers and symbols, but no accents or emoji. **Show** reveals what you
+  typed.
+- Click **Save AP Settings**. Changes apply after a restart.
 
-## Client Mode
+This hotspot is how you reach the Booster when it cannot join your WiFi, so write down the password you set.
 
-The device connects to your existing WiFi network via NetworkManager.
+The card also shows a **Hotspot program** line: **patched (iPhone-safe)**, **standard** or **unknown**. The patched
+program ignores the phone queries that can crash the Pi's WiFi driver. If yours says **standard**, avoid tapping the
+info button for the hotspot on an iPhone.
 
-| Setting | Value |
-|---------|-------|
-| IP address | Assigned by DHCP |
-| Default hostname | `droidnet` |
-| Web interface (mDNS) | `http://droidnet.local` |
+## Client mode
 
-**When to use Client Mode:**
+In client mode the Booster joins your WiFi, and you reach it by name on that network.
 
-- Permanent installation
-- Remote access needed (see [Remote Access (Tailscale)](#remote-access-tailscale) below)
-- Multiple devices sharing the same home network
-- Internet access required (for updates)
+| Setting       | Value                                                                    |
+| ------------- | ------------------------------------------------------------------------ |
+| IP address    | Assigned by your router (DHCP)                                           |
+| Default name  | `droidnet`                                                               |
+| Web interface | `http://droidnet.local`, or `http://<name>.local` once you have named it |
 
-### Hostname and mDNS
+**Use client mode for:**
 
-In Client Mode the device announces itself over mDNS (Bonjour/Avahi). You can reach it
-at `http://[device-name].local` in addition to its DHCP IP address.
+- A permanent installation
+- Remote access (see [[Remote Access|Remote-Access]])
+- Several Boosters on the same network
+- Internet access, which updates need
 
-- **macOS and iOS** — mDNS works out of the box.
-- **Linux** — requires Avahi (`avahi-daemon`).
-- **Windows** — requires [Bonjour Print Services](https://support.apple.com/kb/DL999) or
-  use the device's IP address directly.
+### Name your Booster
 
-### Auto-Renumbering with Multiple Devices
+Open **Config → Network → Device Name**, type a name (letters, numbers and hyphens, up to 32 characters), and click
+**Update Name**. A dialog tells you the new address and warns that the old one stops working, so bookmarks and other
+Boosters in the droid may need updating. **Reset Default** goes back to the automatic name.
 
-When two devices share the same hostname (both called `droidnet`, for example), the
-second device to appear on the network automatically renames itself to `droidnet-02`,
-the third to `droidnet-03`, and so on. The renamed hostname persists across reboots.
+The hotspot name does not change when you rename the Booster. It always stays the MAC-based `DroidNet-XXXX` unless you
+set your own under **Access Point Settings**.
 
-> **Tip:** To avoid any renaming, give each device a unique name in **Config** →
-> **Device Identity** before joining the same network. A device with a custom name is
-> never auto-renumbered.
+### Two Boosters with the same name
 
-Note that the AP SSID (`DroidNet-XXXX`) is always MAC-based and does not change when a
-hostname is renamed.
+A new Booster is called `droidnet`. If you put a second Booster on the same network, the one that arrives later
+renames itself to the next free number (`droidnet-02`, then `droidnet-03`) and keeps that name. This changes its address
+but not its hotspot name. [[Installation]] describes what happens on the first boot.
 
-## Switching Modes
+To avoid surprises, give every Booster a unique name before they share a network. The [[Droid-Tab]] lists every Booster
+by name, and marks a Booster **Name in use** when another device on the network answers to the same name.
 
-Network settings live in the **Config** tab → **Network Configuration** card.
+### If the name does not open
 
-### AP Mode → Client Mode
+Your computer or phone has to resolve `<name>.local` for the address to work. If it does not, open the Booster by its IP
+address instead. You can find it in your router's list of connected devices, or in **Config → Network → Current
+Status** (the **IP Address** row) when you can reach the Booster another way.
 
-1. Connect to the `DroidNet-XXXX` AP and open `http://192.168.4.1`.
-2. Go to **Config** tab.
-3. In the **Wi-Fi Networks** card, click **Scan**.
-4. Select a network from the **Available Networks** list and enter the password.
-5. Click **Connect** — the device switches to Client Mode and connects.
+One Booster also answers to `droidnet.local` as a shared address, which is useful when you only have one. The
+[[Droid-Tab]] marks the Booster that answers it with a **droidnet.local** badge. With several Boosters, use each one's
+own name.
 
-### Client Mode → AP Mode
+## Switching modes
 
-1. Open the web interface at `http://[device-name].local` or the device's IP.
-2. Go to **Config** tab.
-3. In the **Network Configuration** card, click **Switch to AP Mode**.
+The **Current Status** card shows the **Network** you are on, the **Address**, the **IP Address** and the **Mode**, and
+one button that switches to the other mode.
 
-## Temporary AP Mode (Automatic Fallback)
+### Client mode to AP mode
 
-If the device is set to Client Mode but cannot reach any saved WiFi network within the
-connection timeout, it automatically falls back to AP Mode so you can always get back in.
-When this happens, a yellow **Temporary AP Mode** banner appears at the top of the
-interface:
+1. Open the Booster's web interface.
+2. In **Config → Network → Current Status**, click **Switch to AP Mode**.
+3. Read the dialog and confirm. The Booster stays in AP mode, even after power cycles, until you switch it back.
 
-> *DroidNet is in AP mode because it couldn't connect to any saved WiFi networks.*
+The Booster drops off your WiFi, and the page sends you to `http://192.168.4.1`. Join the Booster's `DroidNet-XXXX`
+hotspot to keep using it.
 
-The banner offers two actions:
+### AP mode to client mode
 
-- **Make AP Mode Permanent** — saves AP Mode as the intended mode; removes the banner.
-- **Retry WiFi Connection** — triggers an immediate reconnect attempt to saved networks.
+There are two ways.
 
-This automatic fallback is the only AP recovery mechanism. There is no hardware button
-or power-cycle procedure.
+- **Join a new network.** In the **Wi-Fi Networks** card, click **Scan**, click a network under **Available Networks**,
+  enter its password under **Connect to Network** and click **Connect**. The Booster switches to client mode and
+  connects.
+- **Use a network it already remembers.** Click **Switch to Client Mode**. The dialog names the network the Booster will
+  try first and the address to open afterwards, and says that if no remembered network is in range the Booster returns
+  to AP mode after the connection timeout.
 
-### Connection Timeout
+**Switch to Client Mode** refuses to go if the Booster has no remembered networks. It tells you to add one under
+**Wi-Fi Networks** first, because otherwise it would only fall back to AP mode again.
 
-The **Network Behavior** card in Config sets how long (in seconds) the device waits for
-each saved network before giving up and falling back to AP Mode.
+When the Booster leaves AP mode, this page stops responding. Join your WiFi on your computer or phone, then open the
+Booster by its name.
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Connection Timeout | 60 s | 10 – 300 s |
+## When the Booster cannot join your WiFi
 
-A shorter timeout means faster AP fallback when away from home. A longer timeout is
-useful on slower or congested networks.
+If a Booster set to client mode cannot join any remembered network within the connection timeout, it falls back to AP
+mode so you can still reach it. A banner appears at the top of every page:
 
-## Remembered Networks
+> **Temporary access-point mode.** The reason the Booster could not join, then: _It is running its own access point
+> until you choose what to do._
 
-The device remembers WiFi networks you have connected to. View and manage them in **Config** → **Wi-Fi Networks** → **Remembered Networks**.
+The header also shows **Access Point (fallback)** in place of the usual **WiFi:** and your network's name.
 
-<!-- screenshot:wifi-remembered-networks - Wi-Fi Networks card showing Remembered Networks with priority values and Available Networks after a scan -->
-![Wi-Fi Networks card with Remembered Networks list showing priority values, Forget buttons, and Available Networks from a scan](images/config-wifi-flow.png)
+The banner offers two choices.
 
-- **Priority** — Controls the order of connection attempts (1 – 999). Higher numbers are
-  preferred. If two networks are in range, the one with the higher priority connects first.
-- **Forget** — Removes the network from the remembered list.
-- Click a network in **Available Networks** to open the Connect form.
+| Button                          | What it does                                                                                                                                                                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Stay in AP mode permanently** | After you confirm, the Booster stays in AP mode, even after power cycles, until you switch it back to client mode. It stops trying your remembered networks.                                                                                                                    |
+| **Retry WiFi**                  | After you confirm, the Booster stops its hotspot and tries your remembered networks now and after power cycles. This page disconnects; reconnect on your WiFi at the Booster's name, or rejoin its hotspot if it falls back again. It also ends an earlier permanent AP choice. |
 
-## Remote Access (Tailscale)
+If you chose **Stay in AP mode permanently** earlier and now want your WiFi back, use **Switch to Client Mode** in
+**Current Status** (the banner is gone by then).
 
-Tailscale lets you reach your Signal Booster securely over the internet from anywhere —
-no port forwarding required.
+### Connection timeout
 
-<!-- screenshot:config-remote-access-tailscale - Config Remote Access (Tailscale) section showing disconnected state with Connect button -->
-![Config tab Remote Access (Tailscale) section showing status badge, Tailscale IP and Name rows, and Connect/Disconnect/Forget buttons](images/config-remote-access-tailscale.png)
+The **Wi-Fi Networks** card ends with a **Fallback to Access Point** section. **Connection timeout (seconds)** sets how
+long the Booster tries before it starts its own hotspot. It is 60 by default and can be 10 to 300. Click **Save
+Timeout** after you change it.
 
-### Requirements
+A shorter timeout means a quicker fallback when you are away from home. A longer one helps on a slow or busy network.
+On a Booster with a Droid WiFi role, the role sets this value and a note under the field says so. See
+[[Multi-Booster Droids|Multi-Booster-Droids]] for the numbers.
 
-- The device must be in **Client Mode** with an active internet connection.
-- You need a free Tailscale account at [tailscale.com](https://tailscale.com).
-- Tailscale does not work in AP Mode (no internet upstream). The status shows
-  "Not connected" in that state, which is expected.
+### WiFi driver crashed
 
-### Connecting
+If a banner says **WiFi driver crashed**, the Booster's WiFi hardware has stopped and cannot restart itself. Power-cycle
+the droid to restore its hotspot. The [[Droid-Tab]] shows a **WiFi crashed** badge on that Booster.
 
-1. Make sure the device is in Client Mode.
-2. Open **Config** → **Remote Access (Tailscale)**.
-3. Click **Connect**. A QR code and a login URL appear.
-4. On your phone or computer (signed in to your Tailscale account), scan the QR code or
-   open the URL and **approve the device**.
-5. The page updates to show **Connected**, the device's Tailscale IP address (`100.x.y.z`),
-   and its Tailscale name.
+## Remembered networks
 
-The device is now reachable from anywhere on your tailnet via the displayed IP or name,
-even when it is on a different network from your phone or laptop.
+The **Wi-Fi Networks** card lists the networks the Booster remembers, under **Remembered Networks**. In client mode it
+tries them in order, top first.
 
-<!-- screenshot:tailscale-connect-qr - Config Remote Access section mid-connect showing login panel with QR code and copyable auth URL -->
-![Config Remote Access section showing the login panel with QR code and copyable Tailscale auth URL](images/tailscale-connect-qr.png)
+<!-- screenshot:config-wifi-flow - Wi-Fi Networks card showing Remembered Networks in order with the arrow buttons, and Available Networks after a scan -->
 
-### Sharing with Support (optional)
+![Wi-Fi Networks card with the Remembered Networks list in try order and Available Networks from a scan](images/config-wifi-flow.png)
 
-In your Tailscale admin console or app, use the **Share** option on this device's node
-to send an invite link. The recipient can reach the booster only while the share is
-active; you can revoke access at any time.
+- Each row shows its place in the order, the network name, and whether it is **Connected**, **In range** or **Not in
+  range** (**Saved** while the Booster is in AP mode).
+- Use the **Try earlier** and **Try later** arrows to change the order. They appear when you have more than one network.
+  A network you add later is tried after the ones you ordered.
+- **Connect** appears on a network that is in range and not already connected. It joins that network without asking
+  for the password again.
+- **Forget** removes the network, after a confirmation that says you will need to enter the password again to reconnect.
+- **Scan** lists the networks in range under **Available Networks**. Click one to open the **Connect to Network** form.
 
-### Disconnecting
+## Remote access
 
-In **Config** → **Remote Access (Tailscale)** you have two options:
+Tailscale lets you reach a Booster over the internet from anywhere. It needs client mode with a working internet
+connection. [[Remote Access|Remote-Access]] walks through it.
 
-| Button | What it does |
-|--------|-------------|
-| **Disconnect** | Drops off the tailnet but keeps the signed-in identity on the device (`tailscale down`). After disconnecting, only the **Forget** button is shown — to reconnect you must click Forget then Connect, which requires approving the device again. |
-| **Forget** | Signs the device out completely and removes it from your tailnet (`tailscale logout`). You will need to approve it again to reconnect. |
+## More than one Booster
 
-> **Note:** Tailscale runs as a plain node. It does not modify the device's routing or
-> DNS, and it cannot interfere with AP/Client mode switching or the AP fallback at
-> `192.168.4.1`.
-
-See [[Config-Tab]] for a full walkthrough of the Remote Access settings.
-
-## Multi-Device Network Strategy
-
-When your droid has multiple Signal Boosters, you can configure them to work seamlessly
-both at home (on your home WiFi) and in the field (one booster acting as an AP for the
-others).
-
-### The Concept
-
-1. **At home** — all devices connect to your home WiFi for easy access and internet
-   connectivity (updates, Tailscale).
-2. **Away from home** — one device creates the AP network, and all other devices connect
-   to it automatically, as a saved Remembered Network at lower priority.
-
-This happens automatically. No manual mode switching is required.
-
-### Setup Steps
-
-#### 1. Designate a Primary Device
-
-Choose one Signal Booster to act as the access point when away from home. This is
-typically the main body controller (for example, `c2-body`).
-
-#### 2. Configure the Primary Device
-
-On your primary device:
-
-1. Connect to your home WiFi and give it a high priority (e.g. `100`).
-2. Rename its AP SSID to a recognizable name (e.g. `DroidNet-BODY`) in **Config → Access Point Settings**, so secondary devices can save it by name as a Remembered Network.
-3. AP Mode is the automatic fallback — no extra configuration needed.
-
-#### 3. Configure Secondary Devices
-
-On each secondary device (for example, `c2-dome`):
-
-1. Connect to your home WiFi (high priority, e.g. `100`).
-2. Connect to your primary device's AP (`DroidNet-XXXX`) with a lower priority (e.g. `50`).
-
-Secondary devices will:
-
-- Connect to home WiFi when available.
-- Automatically connect to the primary device's AP when home WiFi is not in range.
-
-### Example Configuration
-
-| Device | Priority 100 | Priority 50 |
-|--------|-------------|-------------|
-| c2-body (primary) | Home WiFi | — |
-| c2-dome (secondary) | Home WiFi | DroidNet-BODY |
-
-### Behavior Summary
-
-| Location | Primary Device | Secondary Devices |
-|----------|---------------|-------------------|
-| Home | Connects to home WiFi | Connects to home WiFi |
-| Field | Falls back to AP Mode | Connects to primary's AP |
-
-### Tips
-
-- **Give each device a unique name** in **Config** → **Device Identity** before
-  deploying. This prevents hostname collisions and makes them easy to identify in the
-  [[Droid-Tab]].
-- **Shorter connection timeout** — if you frequently move between home and field, a
-  shorter timeout (for example, 30 s) means faster fallback to AP Mode when your home
-  WiFi is not in range.
-- **Test before events** — after initial setup, power-cycle your droid away from your
-  home WiFi to confirm the automatic failover works correctly.
-
-## mDNS / Bonjour
-
-In Client Mode, each Signal Booster advertises its hostname via mDNS:
-
-- **Device hostname** — `[device-name].local` (e.g. `c2-body.local`)
-- **Discovery alias** — `droidnet.local` always resolves to whichever device currently
-  claims it; useful as a predictable address when you only have one device.
-
-When multiple devices are on the same network, the discovery alias `droidnet.local` is
-claimed by the first device that joins. Use the [[Droid-Tab]] to discover and switch
-between all devices.
-
-> **Windows users:** If `droidnet.local` does not resolve, install
-> [Bonjour Print Services](https://support.apple.com/kb/DL999) or use the device's
-> DHCP IP address from your router's device list. You can also reach devices through the
-> [[Droid-Tab]] by their IP address.
+At home, every Booster in a droid joins your WiFi. Away from home, you do not want each Booster making its own hotspot
+and your phone joining one per Booster. The **Droid WiFi role** card (**Config → Network**) solves that: one Booster, the
+lead, makes the droid's hotspot and the others, the members, join it. [[Multi-Booster Droids|Multi-Booster-Droids]]
+explains how to set it up, what the lead and members wait for, and what each member status means.
 
 ## Troubleshooting
 
-- **Can't find the device in Client Mode** — Check your router's DHCP client list for
-  the device's IP address. Make sure it hasn't fallen back to AP Mode (look for the
-  `DroidNet-XXXX` network on your WiFi list).
-- **`droidnet.local` shows the wrong device** — Multiple devices are sharing the alias.
-  Use each device's own `[name].local` hostname instead, or open the [[Droid-Tab]] for
-  discovery. Assign unique names in **Config** → **Device Identity**.
-- **mDNS not resolving on Windows** — Install Bonjour Print Services or use the IP
-  address directly.
-- **Tailscale shows "Not connected" in AP Mode** — This is expected behavior. Tailscale
-  requires a Client Mode connection with internet access. Switch to Client Mode and
-  click **Connect** again.
-- **Mode switch fails** — Check that a WiFi network is in range and that the saved
-  network credentials are correct. Review the device logs via the **Logs** link in the
-  header.
+- **Can't find the Booster:** see [[Troubleshooting]], which covers a missing hotspot, a page that will not load, and
+  losing access after switching modes.
+- **Tailscale says "Not connected" in AP mode:** see [[Remote Access|Remote-Access]].
+- **Several Boosters flapping or unreachable:** see [[Troubleshooting]] and [[Multi-Booster Droids|Multi-Booster-Droids]].
 
-See [[Troubleshooting]] for additional help.
+## Related pages
 
-## Related Pages
-
-- [[Config-Tab]] — Full reference for network, AP, device identity, and Tailscale settings
-- [[Getting-Started]] — First-time setup walkthrough
-- [[Droid-Tab]] — Discovering and managing multiple Signal Boosters in one droid
-- [[Troubleshooting]] — Common connectivity issues and solutions
-- [[Updating]] — Keeping your device's software current (requires Client Mode with internet)
+- [[Config-Tab]]: the rest of the Config settings
+- [[Getting-Started]]: first-time setup
+- [[Droid-Tab]]: find and manage every Booster in a droid
+- [[Multi-Booster Droids|Multi-Booster-Droids]]: one hotspot for the whole droid
+- [[Remote Access|Remote-Access]]: Tailscale
+- [[Troubleshooting]]: common connection problems
+- [[Updating]]: software updates, which need client mode and internet
