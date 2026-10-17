@@ -25,7 +25,7 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 
 ## Firmware
 
-- Flashing is safer: Auto-detect and a Leonardo or Micro stay on the board you selected, a Leonardo or Micro needs its board type chosen, and the HCR's USB port is refused with a message. See [[Firmware|Firmware-Tab]].
+- Flashing is safer: Auto-detect talks only to the board you selected, a Leonardo or Micro needs its board type chosen, and the HCR's USB port is refused with a message. See [[Firmware|Firmware-Tab]].
 
 ## Config
 

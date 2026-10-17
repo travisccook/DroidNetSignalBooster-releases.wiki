@@ -32,7 +32,7 @@ While it flashes, the page disconnects the Serial tab (and the WCB tab, if it is
 | **Arduino Uno**, **Arduino Nano**, **Arduino Mega**, **Arduino Leonardo**, **Arduino Micro** | The matching Arduino               |
 | **ESP32**, **ESP32-S2**, **ESP32-S3**, **ESP32-C3**                                          | The matching ESP32 chip            |
 
-**Choose the board type yourself when you know it.** Choosing Uno, Nano or Mega skips the probing. Auto-detect talks only to the selected board, but it restarts that board while it checks, and it is slower: it tries several baud rates, then Uno, Nano, Mega and Leonardo in turn. A Leonardo or Micro needs its board type chosen; with Auto-detect the flash is expected to fail. For flashing an ESP32, Auto-detect is fine.
+**Choose the board type yourself when you know it.** Choosing Uno, Nano or Mega skips the probing. Auto-detect talks only to the selected board, but it restarts that board while it checks, and it is slower: it tries to read the board's signature (on a `/dev/ttyUSB` port at several baud rates) and, failing that, tries Uno, Nano, Mega and Leonardo in turn. A Leonardo or Micro needs its board type chosen; with Auto-detect the flash is expected to fail. For flashing an ESP32, Auto-detect is fine.
 
 For example, flash the Mega on SHADOW with **Arduino Mega** chosen (see [[SHADOW-Tab]]).
 
@@ -46,7 +46,7 @@ When WCB Management is on and you have ticked a board as a WCB in Config → Fea
 
 ### The HCR's USB port
 
-The HCR vocalizer's USB port cannot be flashed from this tab. The Booster refuses to flash it and the progress card and console show "Flash failed: <port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." The HCR is managed from the HCR tab (see [[HCR-Tab]]).
+The HCR vocalizer's USB port cannot be flashed from this tab. The port is also left out of **Target Device**, so you will rarely reach this, but if you do, the Booster refuses to flash it and the progress card and console show "Flash failed: <port> is the HCR vocalizer's USB port. It is managed from the HCR tab and cannot be flashed from here." The HCR is managed from the HCR tab (see [[HCR-Tab]]).
 
 ## ESP32 binary analysis
 
