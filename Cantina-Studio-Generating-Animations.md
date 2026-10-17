@@ -111,7 +111,7 @@ The **Pattern** list in the section and group editors has 19 choices: **None**, 
 
 <!-- screenshot:studio-pattern-catalog - The Pattern list open on a section, showing a preview, name and description for None and the first patterns (the list scrolls to the rest) -->
 
-![The Pattern list with a preview of each pattern](images/studio-pattern-catalog.png)
+![The Pattern list with the preview, name and description of its first patterns](images/studio-pattern-catalog.png)
 
 | Pattern           | What it does                                                               |
 | ----------------- | -------------------------------------------------------------------------- |
