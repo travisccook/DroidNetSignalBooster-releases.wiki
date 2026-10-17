@@ -23,7 +23,7 @@ With it you can:
 | [[Display-Tab]] | **Crop** on every video in the library, next to **Play** and **Delete**. |
 | [[Cantina-Studio]] | **Crop** (with a scissors icon) in the song bar. It appears once the session is saved and its song is on the Booster. |
 | [[CHiRP-Tab]] | **Crop** on each sound on the card, shown while the card is in SD Mode. |
-| [[HCR-Tab]] | **Crop** on each backed-up WAV sound in the SD card table (on a phone it sits in the **⋯** menu). It opens the Pi's backup copy read-only. |
+| [[HCR-Tab]] | **Crop** on each backed-up WAV sound in the SD card table (on a phone it sits in the **⋯** menu), and on an earlier version when **Show earlier versions** is on. It opens the Pi's backup copy read-only. |
 
 If **Crop** says the device needs a software update, install the latest update from **Config → System → System
 Update** and try again.
@@ -112,7 +112,7 @@ Cantina session holds one song, so Cantina has no split points. You can make up 
 **Save to** lists every place the result can go, one card each. Tick as many as you like: one Save can replace a
 Cantina song, add it to the HCR and put it on the CHiRP card. Each ticked card opens its own settings and says exactly
 what it changes. **When you press Save** lists what will happen, and the button names the one place (**Replace**,
-**Add to HCR Sounds**, **Send to CHiRP**) or counts them (**Save to 3 places**).
+**Add to HCR Sounds**, **Send to CHiRP**, **Start the session**) or counts them (**Save to 3 places**).
 
 | Opened from | The file itself | HCR | CHiRP | A new Cantina session |
 | --- | --- | --- | --- | --- |
@@ -147,7 +147,7 @@ them again (**Ticked like last time**). Names are never remembered.
   **HCR Sounds** is unavailable and the editor says why. See [[Multi-Booster-Droids]].
 - **The CHiRP card.** Takes a folder and a name. In SD Mode the file goes on the card straight away. Otherwise it
   is not written yet: it waits on the Pi and the [[CHiRP tab|CHiRP-Tab]] lists it under **Waiting for the card**. Enter SD Mode and
-  press **Put them on the card**. MP3, WAV, AAC, M4A and OGG stay as they are; anything else is sent as WAV.
+  press **Put them on the card** (greyed out until the board is in SD Mode). MP3, WAV, AAC, M4A and OGG stay as they are; anything else is sent as WAV.
 - **A new Cantina session.** Starts a session on this Booster with the sound as its song. Open it in
   [[Cantina-Studio]] and press **Re-analyze** to find the beats.
 

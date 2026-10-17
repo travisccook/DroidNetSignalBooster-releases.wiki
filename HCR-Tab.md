@@ -53,7 +53,7 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 
 <!-- screenshot:hcr-setup-card - HCR Setup card with the identified pitch, the stored firmware image and the backup settings -->
 
-**5. Set the backup policy (optional).** Under **Setup → Storage and backups → Backup settings**:
+**5. Set the backup policy (optional).** Under **Setup → Storage and backups**, open **Backup settings**, change what you want and press **Save backup settings**:
 
 | Setting                               | Default               | What it does                                                                                                                                                     |
 | ------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,12 +140,12 @@ Changing **Connection** asks first: a wrong value leaves the HCR on USB only and
 
 ### Earlier versions and backups
 
-DroidNet keeps a copy of each file its backup policy covers, and always copies a file before it changes or deletes it (unless you confirm **This can't be undone**). A file the policy skips (a WAV over the size limit, **No WAVs**, **Never**, or no space under the floor) has no copy and can't be put back.
+DroidNet keeps a copy of each file its backup policy covers. Whenever you replace or delete a file from this tab it copies that file first, whatever the policy says (unless you confirm **This can't be undone**). A file the policy skips (a WAV over the size limit, **No WAVs**, **Never**, or no space under the floor) has no copy until you replace or delete it here, so a file that goes missing any other way can't be put back. A file whose content the backup never reached keeps all its earlier versions, and they have no **Delete copy**.
 
 - Turn on **Show earlier versions** in the SD card toolbar. Each file lists its earlier versions, and a **Removed from the card** group lists files that are no longer there.
-- **Put back** restores a version in File Access mode. **Delete copy** frees its space.
-- The **Backup storage** card shows the copies' size and the Pi's free space. **Download .zip** saves the current version of every backed-up file (not earlier versions, and not files no longer on the card).
-- **Warning: Delete all earlier versions…** deletes every earlier version **and the copies of files no longer on the card**; only the copies of the files now on the card stay. Put back anything you want from **Removed from the card** first.
+- **Put back** restores a version in File Access mode; the card's own copy of that file goes to the Pi first. In **Removed from the card**, **Tick all** ticks the newest version of every removed file, and **Put back N files** restores the ticked ones. **Delete copy** frees one copy's space.
+- The **Backup storage** card shows the copies' size and the Pi's free space. **Download .zip** saves `hcr-card.zip`: the card as last seen, with each file the Booster has a copy of, plus a `MANIFEST.txt` that lists the files left out (not earlier versions, and not files no longer on the card).
+- **Delete all earlier versions…** deletes every earlier version **and the copies of files no longer on the card**; only the copies of the files now on the card stay. Its confirmation says only that current files are kept, so put back anything you want from **Removed from the card** first.
 - **Put everything back…** (File Access mode only) compares the card with the last known files and writes back what differs: files to add and files to replace. It never deletes, and only changes the settings files if you tick **Include Config.txt and AstromechVocalizer.txt**. Use it for a new or wiped card.
 
 Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the confirmation shows the card's `Connection` line, because a different saved value applies when the HCR next boots.
@@ -158,7 +158,7 @@ The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up 
 
 ### HCR volume
 
-Comlink's **HCR volume** card (in Comlink View) shows and sets the Vocalizer, WAV A and WAV B levels. It needs: (a) the HCR wired to this Booster's own WCB (**Local** in the [[WCB-Wizard]]); a WCB that only routes `;H` to another board gives **Control only: this Signal Booster cannot read the volume**; and (b) an always-on listener on that WCB's port ([[Adding-DroidNet-to-Your-Droid]]); without it the **HCR Volume** card doesn't appear in Comlink View, and setting the volume is refused. The Booster reads the levels every few seconds. During a session the card says **HCR in File Access mode: volume changes wait until it finishes**.
+Comlink View's **HCR Volume** card shows and sets the Vocalizer, WAV A and WAV B levels. It needs: (a) the HCR wired to this Booster's own WCB (**Local** in the [[WCB-Wizard]]); a WCB that only routes `;H` to another board gives **Control only: this Signal Booster cannot read the volume**; and (b) an always-on listener on that WCB's port ([[Adding-DroidNet-to-Your-Droid]]); without it the **HCR Volume** card doesn't appear in Comlink View, and setting the volume is refused. The Booster reads the levels every few seconds. During a session the card says **HCR in File Access mode: volume changes wait until it finishes**.
 
 ## WCB commands
 

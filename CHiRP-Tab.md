@@ -49,9 +49,9 @@ The port list starts on **Choose the CHiRP's port** and never picks a port for y
 5. Press **Eject & Return to Serial**. The Booster flushes your edits to the card and unmounts it before the board returns to normal. Always eject before you unplug or power off.
 6. Power-cycle the CHiRP so it reads the card.
 
-**Crop and fix sounds.** In SD mode each sound has a **Crop** button, and each folder has **Match loudness** and **Convert to WAV**. The [[crop editor|Media-Editor]] can also fade, change volume and split a sound. A sound you send to the CHiRP while the card is in the droid waits in a **Waiting for the card** list; **Put them on the card** copies them across the next time you are in SD mode.
+**Crop and fix sounds.** In SD mode each sound has a **Crop** button, and each folder has **Match loudness** and **Convert to WAV**. The [[crop editor|Media-Editor]] can also fade, change volume and split a sound. A sound you send to the CHiRP while the card is in the droid waits in a **Waiting for the card** list on this tab. The **Put them on the card** button stays greyed out until the board is in SD mode; press it then to copy them across. The trash button on a row removes a waiting sound without writing it. Power-cycle the CHiRP afterwards like any other card change.
 
-**Load a song into Cantina Studio.** In [[Cantina-Studio]], **From HCR or CHiRP…** lists the CHiRP's sounds; if the card is closed, use **Open card** there. Pick a sound to load it as a song.
+**Load a song into Cantina Studio.** In [[Cantina-Studio]], **Load song ▾ → From HCR or CHiRP…** lists the CHiRP's sounds; if the card is closed, use **Open card** there. Pick a sound to load it as a song.
 
 ### Board settings
 
