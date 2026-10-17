@@ -88,7 +88,7 @@ The column next to **Trim & split** holds the sound edits. You hear them when yo
   slightly different.
 - **Soften cut edges (stops clicks)** adds a tiny fade at each cut of a WAV file. It is on by default.
 
-Format is chosen per place, not here: see **Format** below.
+Format is chosen per place, not here: see **Save to** below.
 
 WAV songs are trimmed to the exact sample. MP3 and other compressed sounds are trimmed without re-encoding when you
 change nothing else, so they lose no quality. Any fade, volume or format change re-encodes the sound.
@@ -130,10 +130,10 @@ what it changes. **When you press Save** lists what will happen, and the button 
 The editor remembers, in your browser, which places you ticked the last time you saved the same kind of file and ticks
 them again (**Ticked like last time**). Names are never remembered.
 
-- **Format.** The file's own card has a **Format** row: keep the format, or save as **WAV**, **MP3** or **HCR WAV**
-  (16-bit, 44.1 kHz, the only WAV the HCR plays). The CHiRP card has its own **Format** row with **Keep the format**,
-  **WAV** and **MP3**. The HCR card has no choice: it always saves HCR WAV. When a destination needs one format, the
-  editor says which.
+- **Format.** When the file is a sound (not a video), its own card has a **Format** row: keep the format, or save as
+  **WAV**, **MP3** or **HCR WAV** (16-bit, 44.1 kHz, the only WAV the HCR plays). The CHiRP card has its own **Format**
+  row with **Keep the format**, **WAV** and **MP3**. The HCR card has no choice: it always saves HCR WAV, and the new
+  Cantina session card keeps the sound's format. When a destination needs one format, the editor says which.
 - **The file itself.**
   - **Replace** swaps the file in place. A Cantina song becomes the cropped song and needs **Re-analyze** afterwards. A
     Display video keeps its serial trigger. You cannot replace the video that is on the display right now; stop it
