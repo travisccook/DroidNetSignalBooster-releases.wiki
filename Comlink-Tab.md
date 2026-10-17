@@ -68,7 +68,7 @@ good. Columns:
 | Column      | What it shows                                                    |
 | ----------- | ---------------------------------------------------------------- |
 | **Time**    | When the command arrived                                         |
-| **Source**  | Where it came from (the phone app, Comlink View, or the console) |
+| **Source**  | Where it was sent from, for example `comlink_service` for the phone app and `web` for Comlink View |
 | **Command** | The command text                                                 |
 | **Target**  | Where the Booster sent it (`usb` or `gpio`)                      |
 | **Status**  | **success** or **error**                                         |
@@ -83,7 +83,7 @@ starts a fresh history.
 Every 5 seconds the Booster announces itself on the network so the app can find it. The announcement also carries
 what the app shows next to your droid: the Victron battery readings when a SmartShunt is connected and its reading is
 fresh (under 2 minutes old), the HCR volume, and the droid's controller batteries (SHADOW). The remote's battery chip
-reads from the same data.
+shows the same SmartShunt reading.
 
 ## Comlink View
 
@@ -143,7 +143,7 @@ the phone shows on the Booster's page.
 
 On Comlink View, the **Settings** tab shows the state:
 
-- While a sync keeps running, a **Sync with Comlink** section says where the list comes from and has a **Stop
+- While a sync keeps running, a **Sync with Comlink** section says which phone is syncing and in which direction, and has a **Stop
   syncing** button.
 - When it is not running, a line under **Categories** says when the list was last synced.
 

@@ -151,12 +151,12 @@ disk space. Read it when a video or image does not appear.
 ### A video won't play
 
 - **Video Player** must show **Available**. If it shows **Not Available**, run **Check video**.
-- Encode the video to H.264 at 720×576. A Pi Zero 2 W handles short, small videos best.
+- Encode the video to H.264 at 720×576. Larger videos play slowly.
 
 ### An image does not show
 
 - Check the format (`.jpg`, `.png`, `.gif`, `.bmp`, `.webp`) and run **Check images**.
-- Try a video first to see whether the HDMI output itself works.
+- Check **HDMI Power** in the status card: it shows whether the HDMI output is on.
 
 ### The screen goes dark after a video
 

@@ -14,7 +14,7 @@ serial request from your own board with the stats.
 
 - A Signal Booster (see [[What-You-Need]]). It reads the SmartShunt with the Pi's built-in Bluetooth, so no extra radio is needed.
 - A Victron SmartShunt, with Instant Readout via Bluetooth turned on.
-- Optional: your own board on a serial port of the Booster's own WCB, to ask for the stats with `?VSTATS`. Switch on **Answer requests on the WCB serial bus** in the **Serial Telemetry Responder** card below; [[Automating-with-WCB-Commands]] covers the wiring and the reply. See also [[WCB-Tab]].
+- Optional: your own board on a serial port of the Booster's own WCB, to ask for the stats with `?VSTATS`. Tick **Answer requests on the WCB serial bus** in the **Serial Telemetry Responder** card below; [[Automating-with-WCB-Commands]] covers the wiring and the reply. See also [[WCB-Tab]].
 
 ![What you need for the Victron tab: Booster, SmartShunt and an optional WCB with your own board](images/diagram-need-victron.png)
 
@@ -133,7 +133,7 @@ The **Serial Telemetry Responder** card lets a board on the WCB serial bus ask f
 Booster answers a request token with one line of JSON, for example
 `{"ok":true,"t":"vstats","v":13.24,"soc":87.5,"stale":false}`.
 
-- **Answer requests on the WCB serial bus:** the switch. It stays off until a shunt is configured.
+- **Answer requests on the WCB serial bus:** the checkbox. It stays off until a shunt is configured.
 - **Request token:** defaults to `?VSTATS`. Click **Save** to apply both.
 - A line under the description says whether an always-on WCB listener is running, with a **Set up always-on** link when
   none is. The responder only hears requests while a listener is reading the WCB's stream.
@@ -153,11 +153,10 @@ again in **Settings**.
 - The encryption key must be exactly 32 hexadecimal characters.
 - Make sure Instant Readout via Bluetooth is on in VictronConnect.
 - Move the Booster closer to the shunt. Walls, metal enclosures and other Bluetooth devices cut the range.
-- Close VictronConnect on your phone: only one device can be connected to the shunt at a time.
 
 ### The connection keeps dropping
 
-- Check RSSI. A value weaker than about -80 dBm is a marginal link; move the Booster closer.
+- Check RSSI. A weak signal (a number nearer -100 dBm than -50 dBm) is a marginal link; move the Booster closer.
 - Click **Reconnect** or **Restart Bluetooth** if it does not recover.
 
 ### Bluetooth Unavailable
