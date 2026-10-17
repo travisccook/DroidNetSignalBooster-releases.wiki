@@ -145,6 +145,7 @@ DroidNet checks each WCB that has an always-on listener for the settings its fea
 The **WCB setup check** dialog lists each finding as a **Problem**, **Warning** or **Note**, with the board and the features it affects. A finding can offer fix buttons. A fix shows the commands it will send, asks you to confirm, sends them, then reads the board's configuration again to check the change took. **Ignore** hides a setting you set that way on purpose, and **Stop ignoring** brings it back. **Check again** runs the check again.
 
 <!-- screenshot:wcb-health-dialog - WCB setup check dialog with a Warning finding, its fix button and the Ignore button -->
+![WCB setup check dialog with a Warning finding, its Echo mesh broadcasts to USB fix button and Ignore](images/wcb-health-dialog.png)
 
 ## WCB commands
 

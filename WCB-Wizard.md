@@ -7,7 +7,7 @@ The WCB Wizard configures a Wireless Communication Board (WCB) and updates its f
 The WCB Wizard is an embedded copy of [Greg Hulette's WCB Wizard](https://github.com/greghulette/Wireless_Communication_Board-WCB), the release for WCB firmware 7.0.1, with DroidNet's changes so it works from the Booster. Greg's repository is the authoritative source for WCB configuration, port mapping, ESP-NOW settings and the Wizard's workflow. This page covers only what is different on the Booster.
 
 <!-- screenshot:wcb-wizard-overview - WCB Wizard tab open showing a board card with Hardware Version dropdown, Software Version, and Connect control -->
-![WCB Wizard tab showing a connected board with Hardware Version dropdown and flash controls](images/wcb-wizard-overview.png)
+![WCB Wizard tab showing the WCB 1 board card with its Hardware Version dropdown, Software Version and Connect button](images/wcb-wizard-overview.png)
 
 What the Wizard does differently here:
 

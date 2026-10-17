@@ -18,7 +18,7 @@ The Maestro tab is for simple keyframe animation: poses with pauses between them
 
 The Maestro tab is **off until you switch it on** in **Config → Features → Optional Features**: switch on **Maestro Servo Controller**. See [[Config-Tab]]. Until then the tab shows **Maestro Servo Control Disabled** with a **Turn on in Config** button.
 
-<!-- screenshot:maestro-overview - Connected Mini Maestro showing the Servo Control table (CH0-CH5), position sliders, speed/accel, and the device info bar -->
+<!-- screenshot:maestro-overview - Connected Micro Maestro 6 showing the Servo Control table (CH0-CH5), position sliders, speed/accel, and the device info bar -->
 
 ![Maestro servo controller showing channels CH0-CH5 with position sliders and control buttons](images/maestro-overview.png)
 
@@ -294,6 +294,8 @@ This card sets up how a WCB drives the Maestro. You use it once and rarely chang
 
 <!-- screenshot:maestro-wcb-control - WCB Control card with the Stream triggers, Flourish triggers and Maestro passthrough groups -->
 
+![WCB Control card with the Stream triggers, Flourish triggers and Maestro passthrough groups](images/maestro-wcb-control.png)
+
 - **Stream triggers:** **Enable stream triggers**, the **Prefix** (default `@A`) and the **Stop word** (default `stop`), with a preview of the stop token. A status line says whether an always-on WCB listener is running. Triggers can't fire without one, and **Set up always-on** takes you to the setting.
 - **Flourish triggers:** **Enable flourishes**, a **Prefix** (default `@F`) and **Stop word**, a **Turn on broadcast echo** button, and a **Try** row to play any flourish code now for a number of **Seconds**. The status line says how many channels are ticked **Flourish** on this Maestro. See [[Automating-with-WCB-Commands]] for the codes and the broadcast setup.
 - **Maestro passthrough:** the **WCB link baud** (9600, 19200, 38400, 57600 or 115200). It must match the baud of the WCB serial port wired to the Maestro, or commands arrive garbled and silently do nothing. The WCB side is covered in [[WCB-Tab]].
@@ -303,6 +305,8 @@ This card sets up how a WCB drives the Maestro. You use it once and rarely chang
 The **Flourish styles** card sets how each emotion moves your panels. It belongs to the Booster, so every Maestro on it uses the same styles. For each emotion you can switch styles on or off, set how often each comes up, tune the flourish, **Try** it with no sound, and put it back with **Reset to defaults**.
 
 <!-- screenshot:maestro-flourish-styles - Flourish styles card with one emotion open: its styles, how often each comes up, and the Try and Reset to defaults buttons -->
+
+![Flourish styles card with Happy open: its four styles, how often each comes up, Try, the tuning sliders and Reset to defaults](images/maestro-flourish-styles.png)
 
 The card header holds:
 

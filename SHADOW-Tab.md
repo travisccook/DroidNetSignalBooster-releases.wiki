@@ -17,6 +17,8 @@ SHADOW is **off until you switch it on** in **Config → Features → Optional F
 
 <!-- screenshot:shadow-map - SHADOW tab with the link line reading Live, the Foot controller's layer tabs and combo cards -->
 
+![SHADOW tab: the link line reading Live, the Foot controller's layer tabs with Hold L1 picked, the combo cards around the controller and the combo panel](images/shadow-map.png)
+
 ## What you need
 
 - A Signal Booster and a WCB plugged into it by USB, running firmware **6.2.1 or later**. The Booster's WCB must be set up as an always-on WCB listener (**Config → Features → WCB Boards**; see [[WCB-Tab]] and [[What-You-Need]]).
@@ -56,6 +58,8 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 
 <!-- screenshot:shadow-combo-editor - Combo inspector with Single tap, Double tap and Long press and the stored-command search -->
 
+![Combo panel for Hold L1 + Up with its Single tap, Double tap and Long press, and the stored commands searched for sound](images/shadow-combo-editor.png)
+
 **Double taps and long presses.** Select a combo and the panel shows **Single tap**, **Double tap** and **Long press**; click the one to change.
 
 - Only the double tap's command runs on two quick taps.
@@ -68,6 +72,8 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 **Find a combo by pressing it.** Click **Find by pressing**, then press a combo on either controller. The droid still runs the combo's command. The **Last press** line under the drawing always shows the latest press.
 
 <!-- screenshot:shadow-all-combos - All combos view with both controllers as tables -->
+
+![All combos view: the Foot and Dome controllers as tables of combos](images/shadow-all-combos.png)
 
 **More menu.**
 
