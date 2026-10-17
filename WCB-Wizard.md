@@ -7,6 +7,7 @@ The WCB Wizard configures a Wireless Communication Board (WCB) and updates its f
 The WCB Wizard is an embedded copy of [Greg Hulette's WCB Wizard](https://github.com/greghulette/Wireless_Communication_Board-WCB), the release for WCB firmware 7.0.1, with DroidNet's changes so it works from the Booster. Greg's repository is the authoritative source for WCB configuration, port mapping, ESP-NOW settings and the Wizard's workflow. This page covers only what is different on the Booster.
 
 <!-- screenshot:wcb-wizard-overview - WCB Wizard tab open showing a board card with Hardware Version dropdown, Software Version, and Connect control -->
+
 ![WCB Wizard tab showing the WCB 1 board card with its Hardware Version dropdown, Software Version and Connect button](images/wcb-wizard-overview.png)
 
 What the Wizard does differently here:
@@ -32,6 +33,7 @@ The **WCB Wizard** tab is always offered, whether or not **WCB Management** is s
 If the Booster has no WCB firmware, an amber banner above the Wizard says **WCB firmware not installed on this device**. Configuration and serial features still work, but **flashing is unavailable** until firmware is added. Installing a DroidNet update package fixes it: see [[Updating]]. A banner can also say firmware is installed for only some board types, and that flashing the others will fail.
 
 <!-- screenshot:wcb-wizard-fw-not-installed-banner - Amber banner above the wizard iframe reading "WCB firmware not installed on this device" -->
+
 ![Amber warning banner: WCB firmware not installed on this device — flashing is unavailable](images/wcb-wizard-fw-not-installed-banner.png)
 
 ### Hardware version
@@ -39,6 +41,7 @@ If the Booster has no WCB firmware, an amber banner above the Wizard says **WCB 
 Every WCB has a version number silkscreened on the PCB, marked **VER:** (for example, `VER:2.4`). Pick the matching entry from the **Hardware Version** dropdown on the board's card. The Wizard will not flash until you have picked one.
 
 <!-- screenshot:wcb-wizard-hw-version-select - Hardware Version dropdown expanded showing all six revisions and the LED Pin selector for 3.1/3.2 -->
+
 ![Hardware Version dropdown showing 1.0, 2.1, 2.3, 2.4, 3.1, 3.2 options with LED Pin selector visible for 3.1/3.2](images/wcb-wizard-hw-version-select.png)
 
 | Version | Board | Chip |

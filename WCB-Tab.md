@@ -14,6 +14,7 @@ The WCB tab works with the WCBs plugged into the Signal Booster by USB. For the 
 To change a board's settings (ports, baud rates, ESP-NOW, hardware version) or to update its firmware, use the **[[WCB-Wizard]]**. The Wizard calls stored commands **Stored Sequences**.
 
 <!-- screenshot:wcb-overview - Connected WCB showing preset buttons, the connection summary line, live output with data, command input -->
+
 ![WCB tab with connected device, preset command buttons, and live output showing WCB data](images/wcb-overview.png)
 
 The tab is **off until you switch it on**. Turn on **WCB Management** in **Config → Features → Optional Features**. Until then the WCB tab is hidden from the navigation bar; if you open it from a link, it shows a **Turn on in Config** button. See [[Config-Tab]].
@@ -99,6 +100,7 @@ At the top and bottom of the card:
 A value counter turns amber above 250 characters and red above 500. A value that contains the board's command start text (`^?` by default) cannot be stored, because the firmware reads it as the start of a new command. The tab keeps that row highlighted, does not send it, and says why.
 
 <!-- screenshot:wcb-stored-commands - Stored Commands table with filters, Delay between commands (Update All) slider, Export/Import, and Configuration Backups history -->
+
 ![Stored Commands interface with backup history and restore options](images/wcb-stored-commands.png)
 
 ## Configuration backups
@@ -145,6 +147,7 @@ DroidNet checks each WCB that has an always-on listener for the settings its fea
 The **WCB setup check** dialog lists each finding as a **Problem**, **Warning** or **Note**, with the board and the features it affects. A finding can offer fix buttons. A fix shows the commands it will send, asks you to confirm, sends them, then reads the board's configuration again to check the change took. **Ignore** hides a setting you set that way on purpose, and **Stop ignoring** brings it back. **Check again** runs the check again.
 
 <!-- screenshot:wcb-health-dialog - WCB setup check dialog with a Warning finding, its fix button and the Ignore button -->
+
 ![WCB setup check dialog with a Warning finding, its Echo mesh broadcasts to USB fix button and Ignore](images/wcb-health-dialog.png)
 
 ## WCB commands
