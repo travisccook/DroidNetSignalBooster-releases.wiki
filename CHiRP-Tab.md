@@ -6,11 +6,12 @@ The CHiRP tab lets you change the sounds and settings on joymonkey's CHiRP audio
 
 The CHiRP keeps its sounds on a microSD card. The tab switches the board into SD mode, so the card shows up on the Booster as a USB drive, and then lets you browse, preview, upload, rename and delete sounds, and edit the board's settings file (`CHIRP.INI`). When you eject, the board goes back to playing sounds.
 
-The tab has three cards:
+The tab has these cards:
 
 - **Board** shows whether the board is **Live** (it plays sounds) or in **SD access** (the card is mounted for editing), with the serial port, **Detect**, **Enter SD Mode** and **Eject & Return to Serial**.
 - **Sound Card** is the card's folders and sounds.
-- **CHIRP.INI** holds the board's settings.
+- **Board Settings** (`CHIRP.INI`) holds the board's settings.
+- **Waiting for the card** appears when sounds sent from the crop editor are waiting.
 
 **Changes to the card apply only after the board is power-cycled.** The board reads the card once, at power-up, so a new sound, a rename or a changed setting is not heard until the CHiRP loses power and gets it back (for example when the droid is restarted). After you eject, the tab shows a reminder.
 
@@ -45,17 +46,17 @@ The port list starts on **Choose the CHiRP's port** and never picks a port for y
 1. Press **Enter SD Mode**. The board switches to USB drive mode and the Booster mounts the card, which can take several seconds. The Board card says the droid's audio is paused while you edit, and a **CHiRP card mounted** badge appears in the header on every tab.
 2. Browse the **Sound Card**. Folders are named by bank: for example `1A_R2D2` is Bank 1, Page A. Click a sound to preview it.
 3. Add sounds with **Choose files…** or by dropping them on the card. WAV, MP3, AAC, M4A and OGG files are accepted. Name files `name_01.wav`, `name_02.wav` to make a set of variants, and the board picks one at random each time.
-4. Use **New folder** to make a folder, for example `1B_Vocals`, and the **Rename** and **Delete** buttons on a row to tidy up. Deleting a folder deletes every sound in it, and the Booster asks first.
+4. Use **New folder** to make a folder, for example `1B_Vocals`, and the **Rename** and **Delete** buttons on a row to tidy up. Deleting can't be undone: the Booster keeps no copy, and it asks first (for a folder, every sound in it is deleted).
 5. Press **Eject & Return to Serial**. The Booster flushes your edits to the card and unmounts it before the board returns to normal. Always eject before you unplug or power off.
 6. Power-cycle the CHiRP so it reads the card.
 
-**Crop and fix sounds.** In SD mode each sound has a **Crop** button, and each folder has **Match loudness** and **Convert to WAV**. The [[crop editor|Media-Editor]] can also fade, change volume and split a sound. A sound you send to the CHiRP while the card is in the droid waits in a **Waiting for the card** list on this tab. The **Put them on the card** button stays greyed out until the board is in SD mode; press it then to copy them across. The trash button on a row removes a waiting sound without writing it. Power-cycle the CHiRP afterwards like any other card change.
+**Crop and fix sounds.** In SD mode each sound has a **Crop** button, and each folder has **Match loudness** and **Convert to WAV**. The [[crop editor|Media-Editor]] can also fade, change volume and split a sound. A sound you send to the CHiRP while the card is in the droid waits in a **Waiting for the card** list on this tab. The **Put them on the card** button stays greyed out until the board is in SD mode; press it then to copy them across. The trash button on a row removes a waiting sound for good without writing it. Power-cycle the CHiRP afterwards like any other card change.
 
 **Load a song into Cantina Studio.** In [[Cantina-Studio]], **Load song ▾ → From HCR or CHiRP…** lists the CHiRP's sounds; if the card is closed, use **Open card** there. Pick a sound to load it as a song.
 
 ### Board settings
 
-In SD mode the **CHIRP.INI** card shows the board's settings. Change them and press **Save settings**; they apply at the board's next power-up.
+In SD mode the **Board Settings** card shows the board's settings. Change them and press **Save settings**; they apply at the board's next power-up.
 
 | Setting | What it does |
 | --- | --- |

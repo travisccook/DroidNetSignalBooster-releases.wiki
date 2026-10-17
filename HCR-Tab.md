@@ -41,7 +41,7 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 
 ## Set it up
 
-**1. Switch the tab on.** Open **Config → Features → Optional Features** and tick **HCR Vocalizer** ("Back up and browse the HCR vocalizer's SD card over USB"). You can't switch it off while the HCR is in File Access mode.
+**1. Switch the tab on.** Open **Config → Features → Optional Features** and switch on **HCR Vocalizer** ("Back up and browse the HCR vocalizer's SD card over USB"). You can't switch it off while the HCR is in File Access mode.
 
 **2. Plug the HCR in.** The tab's heading shows **on USB** or **not on USB**. If it says **No HCR is connected over USB**, plug the Teensy into the Booster.
 
@@ -59,7 +59,7 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 | ------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Back up WAV files**                 | **WAVs up to a size** | **All WAVs**, **WAVs up to a size** or **No WAVs**                                                                                                               |
 | **Largest WAV to back up (MB)**       | 100                   | Used by **WAVs up to a size**                                                                                                                                    |
-| **Keep this much Pi space free (MB)** | 1024                  | The floor, for every copy: below it files are not backed up, and a copy taken before a delete can't be kept (see **This can't be undone**). It can't go below 50 |
+| **Keep this much Pi space free (MB)** | 1024                  | The floor, for every copy: below it files are not backed up, and a copy taken before a replace or delete can't be kept (see **This can't be undone**). It can't go below 50 |
 
 `Config.txt` and `AstromechVocalizer.txt` are always backed up. A storage bar shows what the Pi uses, what the backups use and what is free. If the Pi has less than 50 MB free, File Access mode won't start: delete old backups first.
 
@@ -78,7 +78,7 @@ The tab then follows four stages:
 3. **File Access mode**: you work on the card.
 4. **Back to HCR mode**: press **Switch back** (about 50 seconds). DroidNet flashes your HCR firmware back and checks the HCR answers.
 
-While the backup runs you can switch back at once: `Config.txt` and `AstromechVocalizer.txt` always finish first. When you leave, a result card says how it went and can be dismissed. If the session ended by itself (no SD card in the HCR, the backup made no progress, or the file access firmware isn't the version this DroidNet expects), it says why. Switching back with unsaved settings edits asks first; unsaved edits are not written to the card.
+While the backup runs you can switch back at once: `Config.txt` and `AstromechVocalizer.txt` always finish first. When you leave, a result card says how it went and can be dismissed. If the session ended by itself (for example no SD card in the HCR, the backup made no progress, DroidNet could not save its progress on the Pi, or the file access firmware isn't the version this DroidNet expects), it says why. Switching back with unsaved settings edits asks first; unsaved edits are not written to the card.
 
 If something fails the tab shows **The HCR needs attention** (see [Troubleshooting](#troubleshooting)).
 
@@ -89,7 +89,7 @@ The **SD card** card lists the card's files: number, name, length, format, size 
 - **Play** plays a file in your browser from the Booster's backup copy when there is one, and from the live card only for a file with no copy. Outside File Access mode a file with no copy can't be played.
 - **Download** saves a copy.
 - **Rename** and **Delete** work in File Access mode. Names starting with `~DN` and the HCR's settings files can't be renamed or deleted. Delete first copies the file to the Booster, so you can put it back.
-- **Crop** (its own button on each backed-up WAV's row on a computer, in the ⋯ menu on a phone) opens the crop editor on the backup copy: see [[Media-Editor]].
+- **Crop** (its own button on each backed-up WAV's row on a computer, in the ⋯ menu on a phone) opens the crop editor on the backup copy: see [[Media-Editor]]. An earlier WAV version has **Download** and **Crop** too.
 - **Backup** says whether each file is **Saved**, or why not (**Too big**, **Never**, **WAVs off**, **No space**). Its menu lets you choose **As the policy says**, **Always** or **Never** for that file, and **Back up now** in File Access mode.
 
 The HCR plays a sound by the number its name starts with: the first four characters, such as `0042`. A file that plays shows no label. A label beside the name says what is wrong: **Won't play: format**, **Won't play: busy channel**, **Won't play: bad header**, **Cut short**, **Numbered, not a WAV**, **Not numbered** (the name doesn't start with a sound number) or **Duplicate number**.
@@ -143,10 +143,10 @@ Changing **Connection** asks first: a wrong value leaves the HCR on USB only and
 DroidNet keeps a copy of each file its backup policy covers. Whenever you replace or delete a file from this tab it copies that file first, whatever the policy says (unless you confirm **This can't be undone**). A file the policy skips (a WAV over the size limit, **No WAVs**, **Never**, or no space under the floor) has no copy until you replace or delete it here, so a file that goes missing any other way can't be put back. A file whose content the backup never reached keeps all its earlier versions, and they have no **Delete copy**.
 
 - Turn on **Show earlier versions** in the SD card toolbar. Each file lists its earlier versions, and a **Removed from the card** group lists files that are no longer there.
-- **Put back** restores a version in File Access mode; the card's own copy of that file goes to the Pi first. In **Removed from the card**, **Tick all** ticks the newest version of every removed file, and **Put back N files** restores the ticked ones. **Delete copy** frees one copy's space.
-- The **Backup storage** card shows the copies' size and the Pi's free space. **Download .zip** saves `hcr-card.zip`: the card as last seen, with each file the Booster has a copy of, plus a `MANIFEST.txt` that lists the files left out (not earlier versions, and not files no longer on the card).
-- **Delete all earlier versions…** deletes every earlier version **and the copies of files no longer on the card**; only the copies of the files now on the card stay. Its confirmation says only that current files are kept, so put back anything you want from **Removed from the card** first.
-- **Put everything back…** (File Access mode only) compares the card with the last known files and writes back what differs: files to add and files to replace. It never deletes, and only changes the settings files if you tick **Include Config.txt and AstromechVocalizer.txt**. Use it for a new or wiped card.
+- **Put back** restores a version in File Access mode; the card's own copy of that file goes to the Pi first. In File Access mode each version has a tick box, and **Tick all** in **Removed from the card** ticks the newest version of every removed file. **Put back N files** in the SD card toolbar restores the ticked ones. **Delete copy** frees one copy's space.
+- The **Backup storage** card shows the copies' size and the Pi's free space. **Download .zip** saves `hcr-card.zip`: the card as last seen, with each file the Booster has a copy of in a `card` folder, plus a `MANIFEST.txt` that lists them and any files left out, with the reason (not earlier versions, and not files no longer on the card). Once you leave File Access mode with a different card in the HCR, "as last seen" is that new card.
+- **Delete all earlier versions…** deletes every earlier version (except those kept for a file the backup never reached) **and the copies of files no longer on the card**; only the copies of the files now on the card stay. Its confirmation says only that current files are kept, so put back anything you want from **Removed from the card** first.
+- **Put everything back…** (File Access mode only) compares the card with the last known files and writes back what differs: files to add and files to replace. It never deletes, and only changes the settings files if you tick **Include Config.txt and AstromechVocalizer.txt**. Use it for a new or wiped card, but do it **before you switch back**: once you leave File Access mode, the card as last seen is the new card, and **Put everything back…** and **Download .zip** no longer include the old files. After that, the only way to refill the card is **Tick all** in **Removed from the card**, then **Put back N files**.
 
 Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the confirmation shows the card's `Connection` line, because a different saved value applies when the HCR next boots.
 
@@ -154,7 +154,7 @@ Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the co
 
 ### Silent sounds
 
-The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds are marked silent, a **Silent sounds** card names them. **Fix silent files** converts each one and adds it to **Sounds** under the same name, set to replace the silent file when you write. In the [[Media-Editor]], saving to **HCR Sounds** (**Add to HCR Sounds**) adds a sound to **Sounds**, on whichever Booster the HCR is plugged into. Cantina Studio's **Load song → From HCR or CHiRP…** reads the HCR's sounds: see [[Cantina-Studio]].
+The HCR plays only 16-bit 44.1 kHz WAV files; others are silent. When backed-up sounds are marked silent, a **Silent sounds** card names them. **Fix silent files** converts each one and adds it to **Sounds** under the same name, set to replace the silent file when you write. In the [[Media-Editor]], saving to **HCR Sounds** (**Add to HCR Sounds**) adds a sound to **Sounds**, on whichever Booster the HCR is plugged into. Cantina Studio's **Load song ▾ → From HCR or CHiRP…** reads the HCR's sounds: see [[Cantina-Studio]].
 
 ### HCR volume
 
