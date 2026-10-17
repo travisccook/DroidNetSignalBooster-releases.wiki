@@ -1,146 +1,175 @@
 # Dashboard Tab
 
-The Dashboard provides an at-a-glance overview of your DroidNet Signal Booster with real-time system monitoring, service health, and connected device status.
+The Dashboard is the first thing you see when you open a Signal Booster. It shows how the Booster is doing, which network it is on, which of its services are running, which features are switched on and what is plugged into its USB ports.
 
-<!-- screenshot:dashboard-overview - Full dashboard showing health metrics, network status, services grid, and USB devices -->
-![Dashboard overview showing system health metrics, 12-service status grid, network status, and connected USB devices](images/dashboard-overview.png)
+## What it does
+
+The page is a set of cards. Together they answer "is this Booster healthy, and is everything it should be doing running?"
+
+<!-- screenshot:dashboard-overview - Full dashboard showing System Health, This booster, Network, Services, Features and USB Devices cards -->
+
+![Dashboard overview showing the System Health, This booster, Network, Services, Features and USB Devices cards](images/dashboard-overview.png)
+
+The cards, in order:
+
+- **System Health:** CPU, memory, disk and temperature, plus uptime.
+- **This booster:** which Booster you are looking at.
+- **Network:** how it is connected.
+- **Services:** the Booster's background services.
+- **Features:** the optional features that are switched on, each one a shortcut to its tab.
+- **USB Devices:** the boards plugged in.
+
+While the Dashboard is on screen it refreshes by itself, and a line in the System Health header says when it last did (for example "Updated 14:32:05"). It stops asking while you are on another tab or the browser tab is hidden, so an open Dashboard in the background does not keep the Booster busy.
+
+### If the Booster stops answering
+
+If two refreshes in a row fail, the health badge changes to **Can't reach booster**, the values are dimmed, and the update line reads "Last updated 14:32:05 — retrying". The Dashboard keeps trying and recovers on its own when the Booster answers again. If the Booster answers but cannot collect its status, the badge reads **Status unavailable** instead.
 
 ## System Health
 
-The System Health card shows four real-time metrics, each with a progress bar and current value:
+The System Health card shows four metrics, each with a bar and its current value, and an uptime line ("since last reboot").
 
-| Metric | Description |
-|--------|-------------|
-| **CPU Usage** | Current processor utilization percentage |
-| **Memory** | RAM usage percentage |
-| **Temperature** | CPU temperature in degrees Celsius |
-| **Disk** | Storage usage percentage |
+| Metric           | What it shows                      | Bar turns yellow | Bar turns red |
+| ---------------- | ---------------------------------- | ---------------- | ------------- |
+| **CPU Usage**    | Processor load, in percent         | 60%              | 80%           |
+| **Memory** | RAM in use, in percent             | 70%              | 85%           |
+| **Disk Usage**   | Storage in use, in percent         | 70%              | 85%           |
+| **Temperature**  | CPU temperature in degrees Celsius | 60 °C            | 70 °C         |
 
-### Hover Mini-Charts
+The badge in the card header summarises the Booster:
 
-Hover over any metric row to reveal a mini line chart showing the last 5 minutes of history for that metric. The tooltip displays the current value and the time range covered.
+| Badge        | Colour | When                                                            |
+| ------------ | ------ | --------------------------------------------------------------- |
+| **Healthy**  | Green  | Neither of the rows below applies                               |
+| **Warning**  | Yellow | Temperature above 70 °C                                         |
+| **Critical** | Red    | Temperature above 80 °C, or memory above 90%, or disk above 90% |
 
-Click the mini-chart (or anywhere in the tooltip area) to open a full-screen expanded chart modal with interactive tooltips showing exact values at each point in time. Click anywhere outside the modal or press the close button to dismiss it.
+### History charts
 
-### Expandable Top-Processes Panels
+Each of the four rows has a small chart button. Hover over a row, or press its chart button, to see a mini chart of the Booster's recent history for that metric. Click the mini chart or the button to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it.
 
-The CPU and Memory rows have an expand control. Clicking a metric row opens a process panel below it showing the top 5 processes by that metric:
+### Busiest processes
 
-- **CPU panel**: Process name, PID, and CPU usage percentage
-- **Memory panel**: Process name, PID, and memory usage percentage
+The **CPU Usage** and **Memory** rows can be expanded. Press the row's name to open a panel listing the five busiest processes by that measure, with their name, process number (PID) and share. The list is read from the Booster each time you open the panel. Press the row again to close it.
 
-The panel fetches live data from the device each time it is opened. Click the row again to collapse it.
+## This booster
 
-### Health Status Badge
+A short identity card for the Booster whose Dashboard you are on:
 
-The overall health badge in the card header reflects the most severe metric:
+| Field             | What it shows                                                                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Name**          | The Booster's name, the one you set in [[Config-Tab]] under **Network → Device Name**                                                                                       |
+| **Version**       | The installed DroidNet version. When a newer release is available, an update link ("Update available", with the new version) appears beside it and opens the update section in Config. |
+| **Model**         | The Raspberry Pi model                                                                                                                                    |
+| **Network**       | **Access point** or **WiFi client**, followed by the network name                                                                                         |
+| **Remote access** | **Connected as** and the name this Booster has on your Tailscale network, **Off**, or **Not installed**. See [[Remote-Access]].                           |
 
-| Status | Color | Condition |
-|--------|-------|-----------|
-| **Healthy** | Green | All systems within normal thresholds |
-| **Warning** | Yellow | Temperature above 70°C |
-| **Critical** | Red | Temperature above 80°C, or memory above 90%, or disk above 90% |
+A field the Booster cannot read shows a dash.
 
-## Uptime
+## Network
 
-Shows the time since the device last booted, formatted as days, hours, and minutes.
+The Network card shows how the Booster is connected.
 
-## Network Status
+| Field          | What it shows                                                                 |
+| -------------- | ----------------------------------------------------------------------------- |
+| **Mode badge** | **Access Point Mode**, **Client Mode** or **Disconnected**                    |
+| **SSID**       | The network the Booster hosts (Access Point Mode) or has joined (Client Mode) |
+| **IP Address** | The Booster's current address                                                 |
+| **Signal**     | A five-bar meter and the signal strength in dBm                               |
+| **Latency**    | How long the Booster takes to reach the network's gateway, in milliseconds    |
 
-The Network card shows your current connection with real-time latency monitoring.
+In Access Point Mode the Booster is the network, so there is no upstream signal or latency to measure and both read **N/A in AP mode**.
 
-<!-- screenshot:dashboard-services-grid - Close-up of the 12-service status grid with Running and Stopped indicators -->
-![Service status grid showing all 12 DroidNet services with green Running and red Stopped indicators](images/dashboard-services-grid.png)
+The meter turns the signal strength into bars:
 
-| Field | Description |
-|-------|-------------|
-| **Network Mode badge** | Current mode: Access Point Mode, Client Mode, or Disconnected |
-| **SSID** | Connected or hosted network name |
-| **IP Address** | Device's current IP address |
-| **Signal Strength** | 5-bar visual meter plus dBm value (Client Mode only) |
-| **Latency** | Gateway ping in milliseconds |
+| Bars | Signal (dBm)  |
+| ---- | ------------- |
+| 5    | -50 or better |
+| 4    | -51 to -60    |
+| 3    | -61 to -70    |
+| 2    | -71 to -80    |
+| 1    | -81 to -90    |
+| 0    | below -90     |
 
-### Signal Strength Meter
+Latency is green below 50 ms, plain from 50 to 99 ms and yellow at 100 ms or more. For what the modes mean and how to switch, see [[Network-Modes]].
 
-The 5-bar visual meter maps dBm values to bars as follows:
+<!-- screenshot:dashboard-services-grid - Close-up of the Services card with Running, Stopped and neutral off-by-design badges -->
 
-| Bars | Signal (dBm) |
-|------|--------------|
-| 5 | -50 or better |
-| 4 | -51 to -60 |
-| 3 | -61 to -70 |
-| 2 | -71 to -80 |
-| 1 | -81 to -90 |
-| 0 | below -90 |
+![Services card showing Running, Stopped and neutral badges](images/dashboard-services-grid.png)
 
-> **Note:** Signal strength and latency are only available in Client Mode. Both fields show `--` in AP Mode.
+## Services
 
-### Latency Color Coding
+The Services card lists the Booster's background services, each with a coloured dot and a badge.
 
-- **Green**: below 50 ms (excellent)
-- No color: 50–99 ms (normal)
-- **Yellow**: 100 ms or above (poor)
+| Service                | What it is                                                 |
+| ---------------------- | ---------------------------------------------------------- |
+| **Web Server**         | The web interface you are using                            |
+| **VirtualHere**        | USB sharing over the network (see [[USB-Devices-Tab]])     |
+| **Comlink**            | Remote commands from the Comlink app (see [[Comlink-Tab]]) |
+| **Network Controller** | Switches between access point and client mode              |
+| **Access Point**       | The Booster's own WiFi network (hostapd)                   |
+| **DNS/DHCP**           | Hands out addresses on that network (dnsmasq)              |
+| **Monitor**            | System monitoring                                          |
+| **mDNS (Avahi)**       | Lets other devices find the Booster by name                |
+| **RF Unblock**         | Keeps WiFi and Bluetooth switched on                       |
+| **Bluetooth**          | The Bluetooth service                                      |
+| **Victron BLE**        | Reads a Victron SmartShunt (see [[Victron-Tab]])           |
+| **Display (HDMI)**     | HDMI output (see [[Display-Tab]])                          |
 
-## Service Status
+A service has one of three looks:
 
-Shows the running state of all 12 DroidNet services:
+- **Running** (green).
+- **Stopped** (red): it should be running and is not.
+- **Off by design** (grey): the service is not meant to run right now, so it is not shown as a fault. The badge reads **Off (AP only)** for **Access Point** and **DNS/DHCP** while the Booster is in client mode, and **No display** for **Display (HDMI)** when HDMI power is off.
 
-| Service | Description |
-|---------|-------------|
-| **Web Server** | The web interface (`droidnet-web`) |
-| **VirtualHere** | USB device sharing service |
-| **Comlink** | UDP remote command service |
-| **Network Controller** | Network mode management |
-| **Access Point** | AP mode service (hostapd) |
-| **DNS/DHCP** | DHCP server for AP mode (dnsmasq) |
-| **Monitor** | System monitoring service |
-| **mDNS (Avahi)** | Local network discovery |
-| **RF Unblock** | WiFi and Bluetooth hardware enablement |
-| **Bluetooth** | Bluetooth service |
-| **Victron BLE** | Victron Smart Shunt monitoring (in-process; shows active when monitoring is running) |
-| **Display (HDMI)** | HDMI display output (shows active when display power is on) |
+**Comlink** and **Victron BLE** have no row at all while their feature is switched off in Config. Turn them on under **Config → Features → Optional Features**.
 
-Status indicators:
+## Features
 
-- **Green dot / Running** — service is active
-- **Red dot / Stopped** — service is stopped or unavailable
+The Features card has one row for each optional feature that is switched on, with its current state. Press a row to open that feature's tab. A row for the [[Droid-Tab]] is there too, unless you have hidden that tab in Settings.
 
-> **Note:** Victron BLE and Display (HDMI) are hardware-conditional. Victron BLE shows Running only when a Smart Shunt is configured and actively monitored. Display (HDMI) shows Running only when HDMI output is powered on.
+| Row                                          | What the state tells you                                                                                                                                       |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **WCB**                                      | **Always-on listening**, **No always-on listener**, or a warning such as "1 listener needs attention". The warning row opens the always-on settings in Config. |
+| **Maestro**                                  | **Connected** or **Not connected**                                                                                                                             |
+| **Comlink**                                  | **Enabled** or **Disabled**                                                                                                                                    |
+| **Victron**                                  | The battery level, for example "Battery 82%", marked **(stale)** when readings have stopped; **No reading yet** before the first one                           |
+| **CHiRP**, **Display**, **HCR**, **HoloFan** | Whether the feature is available                                                                                                                               |
+| **Droid**                                    | **See all boosters**                                                                                                                                           |
+
+When no optional feature is on, the card says "No optional features enabled — turn them on in Config."
+
+<!-- screenshot:dashboard-features-card - Features card with several features switched on and one WCB warning row -->
 
 ## USB Devices
 
-The USB Devices card lists all connected USB devices with their details:
+The USB Devices card lists what is plugged in, with a count badge ("2 Connected") and a **Refresh** button. Each device shows:
 
-- Device name (custom name or auto-detected)
-- Serial port path (e.g. `/dev/ttyUSB0`)
-- Vendor and product name
-- Baud rate last used with this device
-- **VH Shared** badge when the device is shared via VirtualHere
+- its name, with a pencil button to rename it
+- its port, vendor and product
+- the baud rate last used with it
+- a **VH Shared** badge when VirtualHere is sharing it
 
-### Editing Device Names
+Press the pencil, type a new name in the box that opens and press **OK**. The name is saved at once and used on the Serial and Firmware tabs too. For everything else about USB devices, including how two identical boards are told apart, see [[USB-Devices-Tab]].
 
-Each device row has a pencil button (✏) next to the name. Clicking it opens a prompt to enter a new name for that device. The new name is saved immediately and reflected across the Serial and Firmware tabs.
+## Refresh rate
 
-For full device management including disambiguation of identical boards, see [[USB-Devices-Tab]].
+The Dashboard asks the Booster for fresh numbers at a pace that suits its Raspberry Pi:
 
-## Auto-Refresh
+| Pi model      | Refresh rate     |
+| ------------- | ---------------- |
+| Pi Zero 2 W   | Every 10 seconds |
+| Pi 3          | Every 5 seconds  |
+| Pi 4          | Every 5 seconds  |
+| Anything else | Every 10 seconds |
 
-The dashboard polls automatically at a rate adapted to your Pi model:
+**Refresh** on the USB Devices card asks for new numbers straight away. The **This booster** card refreshes about once a minute and the **Features** card about every 30 seconds.
 
-| Pi Model | Refresh Rate |
-|----------|--------------|
-| Pi Zero 2 W | Every 10 seconds |
-| Pi 3 | Every 5 seconds |
-| Pi 4 | Every 5 seconds |
-| Unknown / other | Every 10 seconds |
+## Related pages
 
-The model is detected automatically on the first data load. A manual refresh button is always available to trigger an immediate update.
-
-> **Note:** Pi Zero W is **not supported** — DroidNet does not run on the original Pi Zero W (support removed entirely). Use a Pi Zero 2 W.
-
-## Related Pages
-
-- [[USB-Devices-Tab]] — Detailed device management and disambiguation
-- [[Serial-Tab]] — Serial monitor for connected devices
-- [[Config-Tab]] — System configuration, feature toggles, and network settings
-- [[Troubleshooting]] — Common issues and solutions
+- [[USB-Devices-Tab]]: manage USB devices and VirtualHere
+- [[Droid-Tab]]: all the Signal Boosters in your droid
+- [[Config-Tab]]: switch features on and set the Booster's name
+- [[Network-Modes]]: access point and client mode
+- [[Web-Interface]]: the header, navigation and Settings
+- [[Troubleshooting]]: common problems and fixes

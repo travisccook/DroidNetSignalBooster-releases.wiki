@@ -1,182 +1,141 @@
 # USB Devices Tab
 
-The USB Devices tab shows all USB devices connected to your DroidNet Signal Booster,
-lets you assign custom names to them, and provides controls for the VirtualHere USB
-network-sharing server.
+The USB Devices tab lists everything plugged into your Signal Booster's USB ports, lets you give each device a name that sticks, and runs the VirtualHere server that shares those devices with other computers on your network.
 
-<!-- screenshot:usb-devices - USB Devices tab showing two identical CH340 boards with disambiguation suffixes, plus VirtualHere status card -->
-![USB Devices tab showing connected devices including two identical boards with port-based disambiguation suffixes](images/usb-devices.png)
+## What it does
 
-## Device List
+The tab has three cards:
 
-Each connected device shows:
+- **Connected Devices:** each device, with its details and a pencil button to rename it.
+- **USB Hubs:** appears only when a hub is plugged in.
+- **VirtualHere USB Server:** status of the sharing server, with a Start or Stop button.
 
-| Field | Description |
-|-------|-------------|
-| **Name** | Custom name or auto-detected name (click ✏️ to rename) |
-| **Vendor** | USB vendor name (e.g., "Silicon Labs") |
-| **Product** | USB product name (e.g., "CP210x USB to UART Bridge") |
-| **Port** | USB bus path (e.g., `/dev/bus/usb/001/002`) |
-| **Serial** | Device serial number, if the hardware has one |
-| **USB Port** | Physical USB port location (e.g., `1-1.2`), shown when no serial number is available |
+<!-- screenshot:usb-devices - USB Devices tab showing two identical boards with port suffixes in their names, the status pills and the VirtualHere card -->
 
-## Identical-Board Disambiguation
+![USB Devices tab showing connected devices, including two identical boards with port-based suffixes](images/usb-devices.png)
 
-When you plug in two or more boards of the same model — for example, two WCBs or two
-Arduino Nanos — DroidNet automatically appends a suffix to each so they appear with
-distinct names in every dropdown:
+The names you set here are used everywhere else a board is chosen: the Serial and Firmware tabs, the Dashboard and the Droid tab's flash card.
 
-- **`CH340 (port 1-1.3)`** and **`CH340 (port 1-1.4)`** — two CH340 boards on different
-  physical ports
-- **`Arduino Uno (SN A1B2C3)`** — a board that has a burned-in serial number
+## Connected Devices
 
-This means the Firmware and Serial tabs always target the correct board, even when the
-boards are otherwise indistinguishable.
+The card header has a count ("3 devices") and a **Refresh** button, which rescans the USB ports and reloads the VirtualHere card. The list also refreshes by itself about once a minute.
 
-> **Note:** Because disambiguation by port is based on the physical USB socket, the suffix
-> changes if you move the board to a different port. Plug the same board back into the same
-> socket and the name reappears automatically.
+Each device is a card with:
 
-## Device Naming
+| Part                     | What it shows                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| **Name**                 | The name you gave it, or the one DroidNet works out from the vendor and product. A pencil button renames it.                |
+| **Status**               | **available** normally, or **In use remotely** (see below)                                                                  |
+| **Port**                 | The device's USB bus path, for example `/dev/bus/usb/001/002`                                                               |
+| **Vendor**               | The USB vendor name, for example "Silicon Labs"                                                                             |
+| **Product**              | The USB product name, for example "CP210x USB to UART Bridge"                                                               |
+| **Serial**               | The device's own serial number, if its hardware has one. Otherwise the card says "No serial number (name may not persist)". |
+| **Name will persist...** | How your name is remembered. See Naming a device below.                                                                     |
 
-You can assign custom names to make devices easier to identify across tabs.
+### In use remotely
 
-### How to Rename a Device
+When a computer running the VirtualHere client has taken a device over the network, its status reads **In use remotely**. Hover over it for the explanation. The device cannot be flashed or monitored on the Booster until the other computer lets go of it. Firmware lists also mark it "(in use remotely)".
 
-1. Click the pencil icon (✏️) next to the device name.
-2. Type a descriptive name in the dialog box.
-3. Click **OK** to save.
+### Telling identical boards apart
 
-The updated name immediately appears in the Serial and Firmware tab dropdowns.
+If you plug in two or more boards of the same model, for example two Arduino Nanos, DroidNet adds a suffix to each name so they show up as different entries in every list:
 
-### Persistence Indicator
+- **`(port 1-1.3)`** and **`(port 1-1.4)`** for two boards on different physical USB ports. The suffix is the port's position on the Pi.
+- **`(SN A1B2C3)`** for a board that has a serial number but no port position.
 
-After renaming, a note beneath the device tells you how the name is stored:
+The Firmware and Serial tabs therefore always act on the board you chose. Because the suffix describes the physical socket, it changes if you move a board to another port. Plug it back into the original socket and the name returns.
 
-| Indicator | Meaning |
-|-----------|---------|
-| ✓ Name will persist by serial number | The device has a unique hardware serial number. The name follows the device regardless of which USB port you use. |
-| ✓ Name will persist for this physical USB port | No serial number is available; the name is tied to the physical USB socket. Moving the device to a different port means re-naming it. |
-| *(no indicator)* | Neither a serial number nor a port path was captured; the name may not survive a device reboot or USB re-enumeration. |
+The HCR vocalizer is left out of this list on a Booster that has an HCR set up, because the HCR tab looks after it. See [[HCR-Tab]].
 
-Most boards, including CH340 and CP210x adapters, use port-based identity. Boards with
-genuine manufacturer serial numbers (some FTDI devices, some Arduino Leonardos/Micros) use
-serial-number identity.
+## Naming a device
 
-## Detecting Devices
+1. Press the pencil next to the device's name. The name turns into a text box.
+2. Type the new name (up to 64 characters).
+3. Press **Enter**, or click away, to save. **Esc** cancels. Clearing the box and saving puts the automatic name back.
 
-1. Connect your Arduino, ESP32, or other USB device.
-2. Wait a few seconds for detection.
-3. Click **Refresh** if the device does not appear immediately.
+The new name appears at once on the Serial and Firmware tabs. (On the Dashboard's USB Devices card the pencil opens a small prompt instead of a text box. It saves the same name.)
 
-## How Auto-Detection Works
+### How the name is remembered
 
-DroidNet classifies devices by USB vendor ID when the device is first seen:
+A line under the device says how DroidNet will recognise it again:
 
-| Vendor / VID | Detected as |
-|--------------|-------------|
-| Arduino LLC (2341) | `arduino` — specific model name resolved where known |
-| CH340 / CH341 (1a86) | `arduino` |
-| FTDI (0403) | `arduino` |
-| Silicon Labs CP210x (10c4) | `arduino` |
-| Prolific PL2303 (067b) | `arduino` |
-| Product name contains "serial", "uart", or "usb-to-serial" | `serial` |
-| Anything else | `unknown` |
+| Line                                               | Meaning                                                                                                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **✓ Name will persist for this physical USB port** | The name belongs to the USB socket. If you move the device to another port, name it again. Most boards, including CH340 and CP210x adapters, are remembered this way. |
+| **✓ Name will persist by serial number**           | The name follows the device's own serial number. DroidNet uses this when a port position is not available.                                                            |
+| _(no line)_                                        | Neither could be read, so the name may not survive a restart or a re-plug.                                                                                            |
 
-The type label (`arduino` / `serial` / `unknown`) determines which tabs can use the device.
-Richer board identification (distinguishing an ESP32-S3 from an ESP32-PICO, for example)
-happens in the Firmware tab during board detection — not in this list.
+## How devices are recognised
 
-> **Note:** The table above reflects what the USB Devices tab classifies at connection time.
-> It does **not** mean every board in that vendor family is supported for every operation;
-> for example, ESP32-S2/S3/C3 boards that enumerate via native USB may appear here under a
-> different VID.
+DroidNet sorts each device by its USB vendor when it first sees it:
+
+| Vendor                                                                                           | Treated as                                                |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Arduino LLC, CH340/CH341 (1a86), FTDI (0403), Silicon Labs CP210x (10c4), Prolific PL2303 (067b) | **arduino**: a board the Firmware and Serial tabs can use |
+| Raspberry Pi RP2040/RP2350 (2e8a), for example the CHiRP                                         | **serial**: the Serial tab can use it                     |
+| Anything with "arduino" in its product name                                                      | **arduino**                                               |
+| Product name containing "serial", "uart" or "usb-to-serial"                                      | **serial**                                                |
+| Anything else                                                                                    | **unknown**                                               |
+
+The **Firmware** tab lists the arduino devices. The **Serial** tab lists the arduino and serial devices that have a serial port. Telling an ESP32-S3 from an ESP32-PICO happens later, in the Firmware tab, when you detect the board.
 
 ## USB Hubs
 
-If you connect a USB hub, it appears in a separate **USB Hubs** section showing:
-
-- Hub name
-- Port path
-
-Hubs themselves are not flashable or monitorable; they just provide context for the port
-paths shown on device rows.
+If you plug in a USB hub, a **USB Hubs** card appears listing each hub by name and port. Hubs cannot be flashed or monitored; the card is there so you can see them. Any device whose name contains "hub" is listed here rather than under Connected Devices.
 
 ## VirtualHere USB Server
 
-VirtualHere is a USB network-sharing server built into DroidNet. When running, it makes the
-Signal Booster's USB devices available to any computer on the same network as if those
-devices were plugged in locally — useful for flashing firmware from Arduino IDE on your main
-computer without moving the USB cable.
+VirtualHere shares the Booster's USB devices over your network, so a computer running the VirtualHere client can use them as if they were plugged into it. It is useful for flashing a board from the Arduino IDE on your main computer without moving the cable.
 
-<!-- screenshot:usb-virtualhere - VirtualHere USB Server card showing Running status, Build Type, Version, Port 7575, Connected Clients, and Stop VirtualHere button -->
-![VirtualHere USB Server card showing status Running with Stop VirtualHere button](images/usb-virtualhere.png)
+<!-- screenshot:usb-virtualhere - VirtualHere USB Server card showing Running status, Build Type, Version, Port 7575, Connected Clients, Shared Devices and the Stop VirtualHere button -->
 
-### VirtualHere Status Card
+![VirtualHere USB Server card showing status Running with a Stop VirtualHere button](images/usb-virtualhere.png)
 
 The card shows:
 
-| Field | Description |
-|-------|-------------|
-| **Status** | Running or Stopped |
-| **Build Type** | ARM variant selected for your Pi model |
-| **Version** | Server version number (populated when running) |
-| **Port** | Listening port — always 7575 |
-| **Connected Clients** | Number of VirtualHere clients currently connected |
-| **Shared Devices** | Number of USB devices being shared |
+| Field                 | Description                                                      |
+| --------------------- | ---------------------------------------------------------------- |
+| **Status**            | Running or Stopped                                               |
+| **Build Type**        | Which VirtualHere program build is installed, chosen for your Pi |
+| **Version**           | The server version, once it is running                           |
+| **Port**              | 7575, shown while it is running                                  |
+| **Connected Clients** | How many computers are connected                                 |
+| **Shared Devices**    | How many USB devices it is sharing                               |
 
-### Starting and Stopping VirtualHere
+Press **Start VirtualHere** to start the server, or **Stop VirtualHere** to stop it. Stopping disconnects any computer using shared devices. The card updates a couple of seconds after you press the button.
 
-- Click **Start VirtualHere** to start the server. DroidNet detects the correct ARM binary
-  for your Pi model automatically.
-- Click **Stop VirtualHere** to stop the server. This disconnects any clients using shared
-  devices.
+If the Booster cannot read the VirtualHere status, the card says **Couldn't read VirtualHere status** with a **Retry** button.
 
-### Using Shared Devices from Another Computer
+VirtualHere will not start while the HCR is in File Access maintenance: it stays off until the HCR is back in HCR mode. See [[HCR-Tab]].
 
-1. Install the [VirtualHere USB client](https://www.virtualhere.com/usb_client_software)
-   on your computer.
-2. Connect the client to your Signal Booster's IP address.
-3. The USB devices appear as if locally connected — use them with Arduino IDE, esptool, or
-   any other tool.
+### Using shared devices from your computer
 
-> **Note:** VirtualHere client software is a third-party application and is not part of
-> DroidNet Signal Booster. It is available for Windows, macOS, and Linux.
+1. Install the [VirtualHere USB client](https://www.virtualhere.com/usb_client_software) on your computer.
+2. Connect the client to your Signal Booster's address.
+3. The devices appear as if plugged in locally. Use them with the Arduino IDE, esptool or any other tool.
 
-## Working with Devices
+The VirtualHere client is third-party software, not part of DroidNet. It is available for Windows, macOS and Linux.
 
-### Serial Monitor
+## Working with devices
 
-To communicate with a USB device, go to [[Serial-Tab]] and select it from the device
-dropdown. The dropdown uses the same custom names you set here.
+- **Serial monitor:** pick the device in the [[Serial-Tab]] list. It uses the names you set here.
+- **Flash firmware:** pick it in the [[Firmware-Tab]] Target Device list. A board that is a WCB is flashed from the [[WCB-Wizard]] instead.
+- **Several at once:** each device gets its own serial port, so you can flash one while monitoring another.
 
-### Flash Firmware
+## Device not showing?
 
-To upload firmware, go to [[Firmware-Tab]] and select the device from the Target Device
-dropdown. For WCB boards, use the WCB Wizard tab instead of the generic Firmware tab.
-
-### Multiple Devices
-
-You can connect multiple devices simultaneously:
-
-- Each device gets its own serial port.
-- Identical boards are disambiguated by port suffix (see above) so you always target the
-  right one.
-- You can flash one device while monitoring another in a separate browser tab.
-
-## Device Not Showing?
-
-1. Try a different USB cable — use a data cable, not a charge-only cable.
-2. Try a different USB port on the Signal Booster.
+1. Try a different USB cable. Use a data cable, not a charge-only one.
+2. Try a different USB port on the Booster.
 3. Use a powered USB hub for power-hungry devices.
-4. Click **Refresh** to rescan.
-5. Verify the device works when plugged directly into your computer.
+4. Press **Refresh**.
+5. Check the device works when plugged straight into your computer.
 
-See [[Troubleshooting]] for further guidance.
+See [[Troubleshooting]] for more.
 
-## Related Pages
+## Related pages
 
-- [[Serial-Tab]] — Communicate with USB devices over serial
-- [[Firmware-Tab]] — Flash firmware to connected devices
-- [[Dashboard-Tab]] — Quick overview of connected USB devices
-- [[Troubleshooting]] — Help when devices are not detected
+- [[Serial-Tab]]: talk to a device over serial
+- [[Firmware-Tab]]: flash firmware to a device
+- [[Dashboard-Tab]]: a quick view of connected devices
+- [[Droid-Tab]]: flash matching boards on several Boosters at once
+- [[Troubleshooting]]: help when a device is not detected

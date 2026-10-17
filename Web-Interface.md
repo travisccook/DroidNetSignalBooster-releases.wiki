@@ -1,140 +1,111 @@
 # Web Interface Overview
 
-The DroidNet Signal Booster web interface gives you access to all device features through
-a browser. No app installation is needed. Open the interface at `http://192.168.4.1` (AP
-mode) or `http://[name].local` (Client mode).
+The Signal Booster's web interface gives you every feature in a browser, so there is nothing to install. Open it at `http://192.168.4.1` when you are on the Booster's own hotspot, or at `http://[name].local` when the Booster is on your WiFi.
 
-<!-- screenshot:home-hero-overview - Full app showing header device selector and nav tab bar with the 2.0 tab set -->
-![DroidNet Signal Booster web interface showing the header and all navigation tabs](images/home-hero-overview.png)
+## What it does
+
+Every page has the same layout: a **header** across the top, a row of **warning banners** that appear only when something needs attention, a **navigation bar** of tabs, and the tab you are on.
+
+<!-- screenshot:home-hero-overview - Full app showing the header with device selector and status pills, and the navigation bar with its tabs -->
+
+![DroidNet Signal Booster web interface showing the header and navigation tabs](images/home-hero-overview.png)
+
+The tab you are on is kept in the address (`?tab=`), so you can bookmark a tab, reload it, and use the browser's Back and Forward buttons to move between tabs. The header and navigation bar stay at the top of the screen as you scroll.
 
 ## Header
 
-The header is visible on every page and contains:
+From left to right the header holds:
 
-- **DroidNet** brand title
-- **Device selector** — a dropdown showing all Signal Boosters discovered on the network
-  via mDNS. Use the **refresh button** (↻) next to it to trigger an immediate re-scan.
-  Selecting a device reloads the interface connected to that device. This is how you
-  switch between multiple devices — not by clicking device cards on the Droid tab.
-- **Victron SoC readout** — battery percentage from a configured Victron Smart Shunt,
-  shown when Victron monitoring is enabled (see [[Victron-Tab]]).
-- **Update badge** — an amber "Update" badge appears when a newer version is available.
-  Clicking it jumps to the System Update section in the Config tab.
-- **Connected / Network mode badges** — show the live connection state and whether the
-  device is in AP mode or Client mode.
-- **Logs** — opens the debug log viewer (`/logs`) in a new tab.
-- **Console** — opens the emergency system console (`/console`) in a new tab.
-- **Tab Settings gear** (⚙) — opens the Tab Settings modal (see below).
+- **DroidNet** and the **device selector**, a menu of every Signal Booster found on the network by name. The **↻** button next to it scans again. Choosing a Booster opens that Booster's interface. This is how you move between the Boosters in a droid; see [[Droid-Tab]].
+- **Controller battery:** a small battery chip that appears while the droid's SHADOW controllers report a battery level. It shows the Foot and Dome controllers, changes colour when a battery is low or critical, and opens the [[SHADOW-Tab]] when pressed.
+- **Battery percentage:** the charge of the Victron SmartShunt, once the [[Victron-Tab]] has a reading. It changes colour below 40% and again below 20%, greys out when readings stop arriving, and shows `!` if Bluetooth is unavailable. Pressing it opens the Victron tab.
+- **Update badge:** an amber "Update" badge with the new version appears when a newer release is available. Pressing it opens the update section in [[Config-Tab]].
+- **Online or Unreachable:** shows whether your browser can reach the Booster. It checks every 15 seconds. After two missed answers in a row it turns red and reads **Unreachable**; hover over it to see when the Booster stopped answering. A Booster that is simply restarting recovers on its own.
+- **Network mode:** **Access Point** when the Booster hosts its own WiFi, **Access Point (fallback)** when it fell back to a hotspot after failing to join your WiFi, or **WiFi: [network name]** when it has joined a network. While the Booster is unreachable it reads **Mode unknown**.
+- **Comlink View:** a link to the phone remote page. See [[Comlink-Tab]].
+- **Logs** and **Console:** developer pages that appear only on debug builds of the Booster. Normal images do not show them.
+- **Settings** (the gear): see below.
 
-### Warning Banners
+## Warning banners
 
-Two banners can appear beneath the header when attention is needed:
+A banner appears below the header when something needs attention, and goes away when it is fixed. Several can show at once.
 
-- **Temporary AP Mode** — appears when the device fell back to AP mode because it could
-  not connect to any saved WiFi networks. Buttons: *Make AP Mode Permanent* and
-  *Retry WiFi Connection*. See [[Network-Modes]] for details.
-- **WCB Always-On Attention Needed** — appears when a background WCB listener cannot
-  bind to its configured device. Click *Open WCB Settings* to review the affected entry.
-  See [[WCB-Tab]] for details.
+| Banner                             | When it shows                                                                                                                   | What to do                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Temporary access-point mode**    | The Booster could not join a saved WiFi network and is running its own hotspot instead.                                         | **Stay in AP mode permanently**, or **Retry WiFi**. See [[Network-Modes]]. |
+| **WiFi driver crashed**            | The Booster's WiFi hardware has stopped and cannot restart itself.                                                              | Power-cycle the droid to restore the hotspot.                              |
+| **WCB always-on attention needed** | A WCB's always-on listener cannot open its device: it may be unplugged, moved to another USB port, or now owned by the Maestro. | **Fix always-on settings** opens them in Config. See [[WCB-Tab]].          |
+| **HCR in File Access mode**        | An HCR maintenance session is running, so the HCR is silent while DroidNet works on its SD card.                                | **Open HCR tab**. See [[HCR-Tab]].                                         |
+| **WCB setup needs attention**      | A WCB lacks a setting that one of the features you use needs.                                                                   | **Review and fix** opens the WCB setup check. See [[WCB-Tab]].             |
 
-## Navigation Tabs
+A bar at the bottom of the screen, **This page is out of date**, appears when the Booster has been updated since the page loaded, for example in a tab you left open. Press **Reload now** to load the new version. DroidNet never reloads by itself, because the page may hold something you have not saved. See [[Updating]].
 
-Tabs are shown across the top of the page. Some tabs are always visible; others appear
-only when their optional feature is enabled in the Config tab or when the required
-hardware is detected.
+## Navigation tabs
 
-| Tab | When visible | Description |
-|-----|-------------|-------------|
-| **Dashboard** | Always | System health, services, network, USB devices |
-| **Droid** | Always | Manage all Signal Boosters in your droid |
-| **USB Devices** | Always | Detected USB hardware, device naming, VirtualHere |
-| **Firmware** | Always | Flash Arduino and ESP32 firmware |
-| **Serial** | Always | Serial monitor and command input |
-| **Config** | Always | All device, network, and system settings |
-| **Victron** | Enabled in Config | Battery telemetry via Victron Smart Shunt |
-| **WCB** | Enabled in Config | Wireless Communication Board tools |
-| **WCB Wizard** | Always | Guided WCB configuration and firmware update |
-| **Comlink** | Enabled in Config | Remote command monitor for R2 builds |
-| **Display** | Supported Pi model (auto-detected) | HDMI video and image playback |
-| **Maestro** | Enabled in Config | Pololu Maestro servo control and animation editor |
+The navigation bar has 16 tabs. Seven are always there; nine appear only when the feature behind them is on. Switch a feature on under **Config → Features → Optional Features** (see [[Config-Tab]]). A feature that is switched off has no tab.
 
-> **Note:** Cantina Studio is a separate full-screen editor for music-synced servo
-> animation. It opens at `/studio` from the Maestro tab. See [[Cantina-Studio]] for
-> details.
+| Tab               | When it appears                                                                    | What it is for                                                           |
+| ----------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Dashboard**     | Always                                                                             | Health, network, services and USB devices at a glance. [[Dashboard-Tab]] |
+| **Droid**         | Always                                                                             | All the Signal Boosters in your droid. [[Droid-Tab]]                     |
+| **HCR**           | **HCR Vocalizer** switch is on, or an HCR maintenance session is running           | The HCR vocalizer's SD card. [[HCR-Tab]]                                 |
+| **USB Devices**   | Always                                                                             | Connected devices, names and VirtualHere. [[USB-Devices-Tab]]            |
+| **Firmware**      | Always                                                                             | Flash Arduino and ESP32 boards. [[Firmware-Tab]]                         |
+| **Serial**        | Always                                                                             | Serial monitor and command box. [[Serial-Tab]]                           |
+| **Config**        | Always. It cannot be hidden.                                                       | Network, remote access, features and system. [[Config-Tab]]              |
+| **Victron**       | **Victron Smart Shunt** switch is on                                               | Battery monitoring. [[Victron-Tab]]                                      |
+| **WCB**           | **WCB Management** switch is on                                                    | Live output, stored commands and backups for your WCBs. [[WCB-Tab]]      |
+| **WCB Wizard**    | Always, whether or not WCB Management is on                                        | Set up a WCB and update its firmware. [[WCB-Wizard]]                     |
+| **Comlink Stats** | **Comlink Remote Control** switch is on                                            | Statistics for the Comlink phone app. [[Comlink-Tab]]                    |
+| **Display**       | The Booster is a Pi model that supports it (Pi Zero 2 W, Pi 3 or Pi 4). No switch. | Video and image playback on HDMI. [[Display-Tab]]                        |
+| **Maestro**       | **Maestro Servo Controller** switch is on                                          | Servo control and sequences. [[Maestro-Tab]]                             |
+| **CHiRP**         | **CHiRP Audio Trigger** switch is on                                               | The CHiRP sound card. [[CHiRP-Tab]]                                      |
+| **SHADOW**        | **SHADOW Button Map** switch is on                                                 | The droid's controller button map. [[SHADOW-Tab]]                        |
+| **HoloFan**       | **HoloFan** switch is on                                                           | The dome HoloFan's clips. [[HoloFan-Tab]]                                |
 
-## Tab Settings
+You can also hide any tab except Config in Settings; a hidden tab stays hidden even when its feature is on.
 
-Click the **⚙ gear button** in the header to open the Tab Settings modal.
+[[Cantina-Studio]] is a separate full-screen editor for music-synced servo animation. It opens at `/studio` from the Maestro tab.
 
-<!-- screenshot:tab-settings-modal - Tab Settings modal showing Theme toggle, Preserve tab on device switch, and draggable tab list -->
-![Tab Settings modal with theme toggle, preserve tab toggle, and draggable tab list with visibility checkboxes](images/tab-settings-modal.png)
+## Settings
 
-The modal contains:
+Press the **gear** in the header to open **Settings**.
 
-- **Theme** — toggle between Light and Dark mode. The choice is saved in your browser.
-- **Preserve tab on device switch** — when enabled (default: on), switching to a
-  different device in the header selector keeps you on the same tab you are currently
-  viewing. When disabled, switching always goes to the Dashboard.
-- **Tab list** — drag tabs by their handle to reorder them. Use the checkbox next to each
-  tab name to show or hide it in the navigation bar.
-- **Reset to Default** — restores the default tab order and visibility.
-- **Save Changes** — applies your reorder and visibility choices.
+<!-- screenshot:tab-settings-modal - Settings window showing the Theme and Preserve tab switches and the tab list with arrow buttons -->
 
-## Dark Mode
+![Settings window with the theme switch, the preserve tab switch and the tab list with visibility checkboxes](images/tab-settings-modal.png)
 
-Toggle dark mode via the **Theme** switch in the Tab Settings modal (gear icon in the
-header). The theme preference is stored in your browser and remembered between sessions.
+- **Theme:** switch between light and dark. Your choice is saved in your browser. Until you choose, the interface follows your device's light or dark setting. It carries over when you switch to another Booster from the header.
+- **Preserve tab on device switch:** on by default. When on, choosing another Booster in the header keeps you on the same tab. When off, you land on the Dashboard.
+- **Tab list:** every tab, in the order they appear. Drag a row, or use the up and down arrows beside it, to reorder. Untick a tab to hide it. Each row is marked **Core** or **Feature**, and a feature whose switch is off says "Off – turn on in Config → Optional Features". Display says "Not supported on this booster" on a Pi that cannot use it. Config says "Always shown".
+- **Reset to Default** asks you to confirm, then restores the default order and shows every tab again at once.
+- **Save Changes** applies the new order and what is hidden. Closing the window without saving discards them.
+
+The tab order, what is hidden and the preserve-tab choice are saved on the Booster, so they apply in any browser you use with it. The theme is saved per browser.
 
 <!-- screenshot:web-interface-dark-mode - Dashboard displayed in dark mode with system health metrics visible -->
-![DroidNet web interface in dark mode showing the Dashboard with system health bars](images/web-interface-dark-mode.png)
 
-## Dashboard
+![DroidNet web interface in dark mode showing the Dashboard](images/web-interface-dark-mode.png)
 
-The Dashboard gives a live overview of the device.
+## Keyboard shortcuts
 
-- **System Health** — CPU usage, memory, disk, and temperature bars with color-coded
-  thresholds. Click any metric row to expand a **Top Processes** panel showing which
-  processes are consuming the most CPU or memory. Hover over a metric bar to see a
-  **Last 5 min** sparkline chart; click the sparkline to open a larger chart modal.
-- **Uptime** — how long the device has been running.
-- **Network Status** — current mode, SSID, IP address, signal strength (dBm and
-  5-bar visual), and latency.
-- **USB Devices** — detected boards with vendor, product, and baud-rate info. Click the
-  pencil icon (✏) to rename a device inline.
-- **Service Status** — live status dots for all 12 system services:
-  Web Server, VirtualHere, Comlink, Network Controller, Access Point, DNS/DHCP, Monitor,
-  mDNS (Avahi), RF Unblock, Bluetooth, Victron BLE, and Display (HDMI).
+| Shortcut  | Action                                                    |
+| --------- | --------------------------------------------------------- |
+| `Enter`   | Send the command in the box                               |
+| `↑` / `↓` | Step back and forward through the last 50 serial commands |
 
-See [[Dashboard-Tab]] for full documentation.
+There is no Ctrl+L shortcut. Use the **Clear** button in the Serial tab to clear the output.
 
-## Keyboard Shortcuts
+## Phones and tablets
 
-| Shortcut | Action |
-|----------|--------|
-| `Enter` | Send the current serial command |
-| `↑ / ↓` | Navigate serial command history (up to 50 commands) |
+The interface adjusts to small screens. For a phone, the **Comlink View** link in the header opens a page made for phone screens. See [[Comlink-Tab]].
 
-> **Note:** There is no Ctrl+L shortcut. Use the **Clear** button in the Serial tab
-> toolbar to clear the output.
+## Related pages
 
-## Mobile Support
-
-The interface is responsive and works on mobile devices. Tap tabs to navigate; scroll
-long output areas normally. Full functionality is available on phones and tablets.
-
-## Logs and Console
-
-- **Logs** (`/logs`) — collapsible sections for web, network, and update logs with
-  an *Export All Logs* / copy-to-clipboard action.
-- **Console** (`/console`) — an emergency system console for advanced troubleshooting.
-
-Both open in a new browser tab from the links in the header.
-
-## Related Pages
-
-- [[Home]] — feature overview and quick-start navigation
-- [[Dashboard-Tab]] — System Health, services, and network details
-- [[Config-Tab]] — network, device, and feature settings
-- [[Droid-Tab]] — managing multiple Signal Boosters in your droid
-- [[Network-Modes]] — AP mode, Client mode, and Tailscale remote access
-- [[Cantina-Studio]] — music-synced servo animation editor
+- [[Home]]: feature overview and where to start
+- [[Dashboard-Tab]]: the first tab
+- [[Droid-Tab]]: all the Boosters in your droid, and the device selector
+- [[Config-Tab]]: network, name and feature switches
+- [[Network-Modes]]: access point and client mode, and Tailscale remote access
+- [[Updating]]: what the update badge and the out-of-date bar mean
+- [[Cantina-Studio]]: the music-synced servo animation editor

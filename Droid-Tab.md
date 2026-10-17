@@ -1,136 +1,154 @@
 # Droid Tab
 
-The Droid tab gives you a single view of every DroidNet Signal Booster in your droid — whether you are checking health, pushing software updates, or flashing firmware to USB devices across multiple Pis at once.
+The Droid tab is one place to see every Signal Booster in your droid, update them together, flash firmware to boards on several of them at once, and read which WCBs and devices make up the droid.
 
-<!-- screenshot:droid-overview - Droid tab table showing multiple Signal Boosters with online/offline rows, This badge, CPU bars, version checkmarks, and Update All button -->
-![Droid tab showing all Signal Booster devices in a single aligned table](images/droid-overview.png)
+## What it does
 
-## Overview
+When a droid carries more than one Signal Booster, for example a body Booster and a dome Booster, the Droid tab lets you:
 
-When a droid uses more than one Signal Booster — for example a body controller and a dome controller — the Droid tab lets you:
+- see each Booster's health, Pi model, network mode, load, uptime and USB device count at a glance
+- check for updates and install them on all Boosters in one go
+- flash the same firmware file to matching boards plugged into different Boosters
+- see the droid's WCBs and the devices announced on their serial ports (the WDP card)
 
-- See the health, Pi model, network mode, CPU load, uptime, and USB device count of every device at a glance
-- Check for and install software updates across all devices in one click
-- Flash firmware to matching USB devices spread across multiple Pis simultaneously
+<!-- screenshot:droid-overview - Droid tab with the Devices card showing several Boosters, one offline, with This, AP and Client badges, version markers and the Update All button -->
 
-> **Note:** The Droid tab shows devices discovered on your local network via mDNS. All devices must be in client mode and on the same network for discovery to work reliably. Devices in AP mode will not appear. See [[Network-Modes]] for how to connect multiple devices to the same WiFi network.
+![Droid tab showing all Signal Boosters in a single aligned table](images/droid-overview.png)
 
-## Switching Between Devices
+The tab lists the Boosters it finds on the network, and remembers the ones it has seen before. For how Boosters find each other, how they share one hotspot and how a whole droid is set up, see [[Multi-Booster-Droids]]. This page covers the tab itself.
 
-Device switching happens in the **header device-selector dropdown**, which is present on every page — not inside the Droid tab itself.
+### Which Boosters appear
 
-The dropdown is populated automatically by live mDNS discovery. To switch to a different Signal Booster:
+The Droid tab finds Boosters over the network with mDNS, the same system that makes `droidnet.local` work. A Booster appears when this Booster can see it on the same network. That includes:
 
-1. Click the device name in the header (top-left area below the "DroidNet" title).
-2. Select the target device from the dropdown list.
-3. The browser navigates to that device's web interface.
+- Boosters on your home or shop WiFi
+- Boosters that joined the lead Booster's hotspot, and the lead itself, which is in access point mode (its row carries an **AP** badge)
 
-You can also reach any device directly by its hostname in client mode (for example, `http://c2-body.local` or `http://c2-dome.local`).
+A Booster that has started its own hotspot with no other Booster joined to it is on a network of its own, so the others cannot see it. [[Multi-Booster-Droids]] explains the hotspot and how to put every Booster on it, and [[Network-Modes]] covers access point and client mode.
 
-### Preserve Tab on Device Switch
+## Switching between Boosters
 
-When you switch devices via the header dropdown, DroidNet can keep you on the same tab you were already viewing. This setting is controlled by the gear icon in the header — open **Tab Settings** and look for **Preserve tab on device switch** (default: on).
+You switch Boosters with the **device selector** at the top left of the header, on every tab. It is not part of the Droid tab.
 
-- When on: switching from the Serial tab on one device opens the Serial tab on the new device automatically.
-- When off: every device switch lands on the Dashboard.
+1. Open the selector under the DroidNet title. It lists the Boosters found on the network by name. The **↻** button next to it scans again.
+2. Choose a Booster. The browser opens that Booster's web interface.
 
-## Device Table
+With **Preserve tab on device switch** on (the default), you land on the same tab you were using. With it off, you land on the Dashboard. The switch is in **Settings** (the gear in the header); see [[Web-Interface]]. Your light or dark theme choice is carried over to the other Booster.
 
-The Devices card shows all discovered Signal Boosters in a single aligned table. Each row represents one device.
+## The Devices card
 
-### Online Device Columns
+The Devices card has one row for each Booster. Its header has:
 
-| Column | What you see |
-|--------|-------------|
-| **Device** | Hostname, an online/offline indicator dot, a **This** badge if it is the device you are currently connected to, and an AP or Client mode badge |
-| **Model** | Pi model (e.g., Pi 4, Zero 2, Pi 3) |
-| **Version** | Installed version number; a green checkmark means up to date; an up-arrow button means an update is available — click it to update that one device |
-| **CPU** | A visual bar plus percentage showing current CPU load |
-| **Uptime** | How long the device has been running |
-| **USB** | Count of USB devices attached to that Pi |
-| **Features** | Active-service badges: Comlink, VH (VirtualHere), Maestro, WCB, Victron |
-| **Actions** | (Empty for online devices; used for offline device remove button) |
+- a count of the Boosters that are online
+- **Refresh**, which scans the network again
+- **Check for Updates**
+- **Update All**, which appears when at least one online Booster has an update waiting
 
-### Offline Device Rows
+### Online Boosters
 
-A device that was previously seen but is no longer reachable shows a simplified row:
+| Column       | What you see                                                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Device**   | The Booster's name, a status dot, and badges (below)                                                                                          |
+| **Model**    | The Pi model, for example Pi 4, Zero 2 or Pi 3                                                                                                |
+| **Version**  | The installed version. A green check means up to date. An up-arrow button means an update is available; press it to update that one Booster.  |
+| **CPU**      | A bar and percentage. It is an estimate worked out from the Booster's load, not a direct reading. The bar turns yellow at 50% and red at 80%. |
+| **Uptime**   | How long the Booster has been running                                                                                                         |
+| **USB**      | How many USB devices are plugged into it                                                                                                      |
+| **Features** | A badge for each feature running on it: Comlink, VH (VirtualHere), Maestro, WCB, Victron                                                      |
 
-- Hostname with an offline indicator dot
-- Last-seen time ("2h ago") or "Never connected" if it was added but never reached
-- A **Remove** (trash icon) button to delete it from the known-devices list
+The badges beside a Booster's name:
 
-### Online Device Count
+| Badge                | Meaning                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------- |
+| **This**             | The Booster you are connected to                                                                     |
+| **AP** or **Client** | Whether it is running its own hotspot or has joined a WiFi network                                   |
+| **droidnet.local**   | This is the Booster that answers the shared name `droidnet.local`                                    |
+| **WiFi crashed**     | Its WiFi driver has stopped and cannot restart itself. Power-cycle the droid to restore its hotspot. |
+| **Name in use**      | Another device on the network answers to this Booster's name (see below)                             |
 
-A badge in the card header always shows how many devices are currently online (for example, **2**).
+### Names
 
-## Software Updates
+Each Booster is listed under its own name, the one set in **Config → Network → Device Name** (see [[Config-Tab]]). If the network software has renamed a Booster to a numbered name such as `droidnet-2`, the Droid tab still lists it under its real name.
 
-### Checking for Updates
+When another device really does answer to a Booster's name, the Booster keeps answering at the numbered name and its row shows **Name in use**. Hover over the badge to see the other device's address. Rename one of the two devices to clear it. [[Installation]] has the details.
 
-Click **Check for Updates** in the card header. DroidNet queries each online device and compares its installed version against the public release manifest. The result updates the Version column for every device:
+Give each Booster of a droid its own name before you add it. It keeps the Device column meaningful and avoids name clashes.
 
-- Green checkmark — device is up to date
-- Up-arrow button — an update is available; the button is also a per-device update trigger
+### Offline Boosters
 
-> **Note:** If a device cannot be reached during the check, its previously-known update flag is preserved rather than cleared. Being offline during a check does not hide an already-known update.
+A Booster that the tab has seen before but cannot reach now shows a short row with its name and **Last seen** with how long ago ("2h ago"), or "Never connected".
 
-The release data comes from the public GitHub releases manifest for DroidNet Signal Booster.
+If the address it was last seen at now answers as a different Booster, the row says "Now answers as" and the new name, and suggests removing the entry if the Booster was renamed.
 
-### Updating a Single Device
+An offline row has a trash button. **Remove** asks first, then deletes the entry from the list. It is added back by itself if that Booster comes online again.
 
-Click the up-arrow button in that device's Version column. A progress bar appears inline below the device row, showing the current operation (for example, "Downloading", "Extracting", "Installing"). If the device reboots as part of the update, DroidNet waits for it to come back up.
+## Software updates
 
-If an update fails, a **Retry** button appears in place of the progress bar. Other devices continue their updates independently.
+**Check for Updates** asks every online Booster for its version and compares it with the latest public release. The Version column then shows a check or an up-arrow for each. If a Booster cannot be reached during the check, its earlier answer is kept rather than cleared. The tab also runs this check by itself when you open it, at most once every ten minutes.
 
-### Updating All Devices at Once
+### Update one Booster
 
-When one or more devices have updates available, an **Update All** button appears in the card header. Clicking it:
+Press the up-arrow in that Booster's Version column. It asks you to confirm, because the Booster restarts; if it is the Booster serving this page, the page reconnects when it is back. A progress bar appears under the row. If an update fails, **Retry** replaces the bar; other Boosters carry on independently.
 
-1. Starts updates on all outdated online devices. Updates are staggered slightly to avoid network congestion — they run in parallel, not sequentially.
-2. Displays an aggregate progress bar in the card header showing how many devices have finished (for example, "Updating 1/2").
-3. Shows a per-device progress bar inline under each affected row.
-4. Shows a **Cancel** button in the aggregate progress area. Clicking Cancel stops any pending updates; devices already in progress finish their current stage.
-5. When all devices finish, shows a completion summary message ("All 2 devices updated successfully", or a count of successes and failures if some failed).
+### Update all Boosters
 
-After Update All completes, the **Update All** button disappears and the Version column shows checkmarks for all successfully updated devices.
+**Update All** asks you to confirm, then starts the update on every online Booster that has one. The updates start a fraction of a second apart and then run side by side. While they run:
 
-<!-- screenshot:droid-multi-flash - Multi-Device Firmware Flash card showing grouped USB targets with ESP32 badge, device count, per-Pi checkboxes, and Flash Selected button -->
-![Multi-Device Firmware Flash card with a grouped ESP32 target and per-Pi location checkboxes](images/droid-multi-flash.png)
+- the card header shows "Updating 1/2" with a progress bar
+- each Booster being updated has its own progress bar under its row
+- **Stop tracking** hides the progress here. It does not cancel anything: updates that have started carry on, and the Boosters restart on their own.
+
+When all of them finish you get a message: "All 2 devices updated successfully", or how many succeeded and failed. See [[Updating]] for how updates work.
+
+## The WDP card
+
+The card **WDP: the droid's boards** shows the droid's WCBs and what is plugged into their serial ports, without anyone typing it in. WDP is Greg Hulette's Wireless Discovery Protocol: every WCB in the droid announces itself over the ESP-NOW mesh, and a WCB can describe all the others. The card is read-only.
+
+<!-- screenshot:droid-wdp-card - WDP card with three WCBs, their serial ports, the devices announced on them and a Mesh clients strip -->
+
+It reads one WCB that is plugged into this Booster, only when you open the Droid tab or press the card's **Refresh**. It never asks in the background. The line under the heading says which WCB answered and how long ago ("As heard by WCB 1 (c2-body) · 12 s ago").
+
+What it needs:
+
+- a WCB plugged into this Booster with **always-on** turned on for it, in **Config → Features → WCB Boards** (see [[WCB-Tab]]). A Booster with no WCB asks another Booster in the droid instead.
+- WCB firmware that has WDP, which is 6.2 or later. DroidNet's WCB firmware is Greg Hulette's 7.0.1. Older firmware says it does not know the command.
+- WDP switched on in the WCB. If it is off, the card says so and names the command that turns it on (`?WDP,ON`).
+
+Each WCB gets a card of its own:
+
+| Part               | What it shows                                                                                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Title**          | The WCB's number, its alias if it has one, and the Booster it is plugged into                                                                                                                                  |
+| **Details**        | Its firmware, its hardware version, and **live**, **not heard for** a time, or **this board** for the WCB that answered                                                                                        |
+| **Ports S1 to S5** | The device announced on each serial port: its type, firmware and when it was last heard, or "not heard lately" if it is remembered but quiet. A port with nothing announced is grouped as "nothing announced". |
+| **Maestro**        | Any Maestro on that WCB, with its ID and baud rate                                                                                                                                                             |
+
+Below the WCB cards a **Mesh clients** strip lists boards that are on the mesh without being a WCB, for example a HoloLifter, with their firmware and whether they are live.
+
+A device shows up in a port's list only when its firmware announces itself to its WCB. The PSI Pro, FlthyHPs and R-Series logic boards that run DroidNet's firmware do; a device whose firmware does not announce itself does not appear. See [[What-You-Need]] for the hardware.
+
+If the WCB is busy (the WCB Wizard has its port open, or a backup or restore is running) the card shows the last picture with a note to try again in a moment. If no WCB can be reached it says "No WCB reachable from this Booster."
 
 ## Multi-Device Firmware Flash
 
-The Multi-Device Firmware Flash card lets you flash the same firmware file to matching USB devices connected to multiple Pis in a single operation.
+This card flashes the same firmware file to matching boards plugged into several Boosters in one go.
 
-### How It Works
+<!-- screenshot:droid-multi-flash - Multi-Device Firmware Flash card showing grouped USB targets with ESP32 badge, device count, per-Booster checkboxes, and Flash Selected button -->
 
-1. **Select a firmware file** — use the file picker (accepts `.bin` and `.hex` files). DroidNet inspects the file to detect the board type automatically:
-   - `.hex` files → Arduino
-   - `.bin` files with the ESP32 magic byte (0xE9) → ESP32
-   - Intel HEX format (files starting with `:`) → Arduino
+![Multi-Device Firmware Flash card with a grouped ESP32 target and per-Booster location checkboxes](images/droid-multi-flash.png)
 
-2. **Review compatible targets** — after file selection, DroidNet scans the USB devices reported by every online Pi and groups compatible targets by device name. Each group shows:
-   - The group name (raw USB device name, e.g., "CP2102 USB to UART Bridge")
-   - A board-type badge (ESP32 or Arduino)
-   - A device count ("2 devices")
-   - A per-Pi checkbox with hostname and port (e.g., `c2-body — /dev/ttyUSB0`)
+1. **Choose the firmware file** (`.bin` or `.hex`). DroidNet works out the board type from the file: `.hex` or Intel HEX text is Arduino, and a `.bin` that starts with the ESP32 marker byte is ESP32. Anything else is refused as an unknown firmware type.
+2. **Review the targets.** DroidNet looks at the USB serial devices on every online Booster and groups the compatible ones by device name. Each group shows the name, an **ESP32** or **Arduino** badge, a device count, and one checkbox per Booster and port, for example `c2-body /dev/ttyUSB0`.
+3. **Tick the boards** you want.
+4. **Press Flash Selected.** It asks you to confirm, listing the boards, and warns you not to unplug them until it finishes. Flashing then runs on all ticked boards at once, each with its own elapsed time. A failed board shows its error and a **Retry** button without affecting the others.
 
-3. **Select locations** — check the boxes for the Pi/port combinations you want to flash.
+Boards that are Greg's WCBs are listed like any other ESP32 on a CP210x adapter, so look at the Booster and port before you tick one. A WCB is normally updated from the WCB Wizard, which keeps its configuration; see [[WCB-Wizard]].
 
-4. **Click Flash Selected** — flashing starts on all selected targets in parallel. Each target shows individual progress and elapsed time. If a target fails, a **Retry** button appears for that target without affecting the others.
+## Related pages
 
-> **Note:** Multi-device flash is for USB-connected devices only. WCBs reached over the wireless relay cannot be flashed from this card.
-
-## Tips
-
-- Give each Signal Booster a unique hostname in Config > Device Settings before adding them to a droid — this makes the Device column meaningful and avoids mDNS collision-rename surprises. See [[Config-Tab]].
-- The **This** badge in the Device column shows which Signal Booster you are currently connected to. This helps you orient yourself when all devices are at the same version.
-- Devices in AP mode will not appear in the discovery table. If a device is missing, check that it is in client mode and on the same network. See [[Network-Modes]].
-- The **VH** badge indicates VirtualHere is running on that device. If you need USB device sharing, you can confirm it is active at a glance without navigating to that device.
-
-## Related Pages
-
-- [[Config-Tab]] — Set device hostname, network mode, and feature toggles
-- [[Network-Modes]] — Connect multiple devices to the same WiFi network
-- [[Getting-Started]] — First-time device setup
-- [[Updating]] — How the software update system works
-- [[USB-Devices-Tab]] — USB device management and VirtualHere on individual devices
+- [[Multi-Booster-Droids]]: how Boosters find each other, share a hotspot and work together
+- [[Config-Tab]]: name each Booster, set the droid WiFi role, switch features on
+- [[Network-Modes]]: access point and client mode
+- [[Updating]]: how updates work
+- [[Web-Interface]]: the header device selector and Settings
+- [[USB-Devices-Tab]]: USB devices on one Booster
