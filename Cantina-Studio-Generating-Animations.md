@@ -87,6 +87,8 @@ Click a section's label on the waveform to open its editor.
 
 <!-- screenshot:studio-section-editor - The section editor opened from a section label on the waveform, showing Name, Beats, Re-roll section, Lock section, Delete section, Pattern, Mood, Speed and Range -->
 
+![The section editor with Name, Beats, Re-roll section, Lock section, Delete section, Pattern, Mood, Speed and Range](images/studio-section-editor.png)
+
 ### Per-group settings
 
 The Animation track has one row per panel group, with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
@@ -101,11 +103,13 @@ The group editor has **Pattern**, **Mood**, **Speed** and **Range**, plus:
 
 <!-- screenshot:studio-group-editor - The group editor for the Pie Panels group, showing Pattern, Mood, Speed, Range, Follow beat energy and Coordination -->
 
+![The group editor for the Pie Panels group with Pattern, Mood, Speed, Range, Follow beat energy and Coordination](images/studio-group-editor.png)
+
 ## Patterns
 
 The **Pattern** list in the section and group editors has 19 choices: **None**, which keeps the panels closed, and 18 movement patterns. Each choice shows a small preview of its motion. Every pattern makes one position change per beat, so the moves stay possible on real servos. Automatic selection never picks None.
 
-<!-- screenshot:studio-pattern-catalog - The Pattern list open on a section, showing a preview, name and description for None and the 18 patterns -->
+<!-- screenshot:studio-pattern-catalog - The Pattern list open on a section, showing a preview, name and description for None and the first patterns (the list scrolls to the rest) -->
 
 ![The Pattern list with a preview of each pattern](images/studio-pattern-catalog.png)
 
@@ -159,6 +163,8 @@ A mood changes how far the panels open on top of the pattern.
 **🎲 Re-roll…** in the song strip opens **Re-roll options** and generates a fresh take on the whole song.
 
 <!-- screenshot:studio-reroll-dialog - The Re-roll options dialog with the Variety Level slider, the Patterns, Moods and Parameters checkboxes, and Skip locked sections -->
+
+![The Re-roll options dialog with the Variety Level slider, the Patterns, Moods and Parameters boxes and Skip locked sections](images/studio-reroll-dialog.png)
 
 - **Variety Level:** a slider from **Minimal** (predictable, energy-driven) through **Balanced** (natural variation) and **High** (lots of variety) to **Chaotic** (maximum randomness).
 - **Regenerate:** tick **Patterns**, **Moods** and **Parameters** to choose what is re-rolled.

@@ -6,6 +6,8 @@ It is still being built: a banner under its top bar says so, and some things may
 
 <!-- screenshot:holofan-create-overview - Studio with the frame, On the fan view, settings sections and timeline -->
 
+![Create studio on a text clip: the frame, the On the fan view, the settings sections and the timeline](images/holofan-create-overview.png)
+
 ## Opening the studio
 
 **Create** in the [[HoloFan tab|HoloFan-Tab]] opens the studio in the same browser tab, and **Back to Signal Booster** at its top left comes back (asking first when there are unsaved changes, or while a save runs: leaving stops it). It needs a laptop or desktop: on a phone the page says so.
@@ -53,6 +55,8 @@ Choose **Holoprojector** (the default), **Silence**, the **Scene soundtrack** or
 Saving is refused while a Sync runs, and a Sync waits for a save to finish. **Cancel** stops a save at any point: nothing new reaches the library. A file is checked when you pick it: the wrong kind, or one over its limit (1 GB for a video, 20 MB for an image, 50 MB for a sound file), is refused before anything is uploaded.
 
 <!-- screenshot:holofan-create-start - Start panel with Make a new clip and Your projects -->
+
+![Create studio start panel with the Scene, Image or logo and Text tiles and three projects under Your projects](images/holofan-create-start.png)
 
 ## Related pages
 

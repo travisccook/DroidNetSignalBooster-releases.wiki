@@ -16,6 +16,8 @@ HoloFan is **off until you switch it on** in **Config → Features → Optional 
 
 <!-- screenshot:holofan-library - HoloFan tab with the Fan, Sync and Clips cards, a few clips with made-up names -->
 
+![HoloFan tab with the Fan card playing a clip, the Sync card and four made-up clips, two of them on the fan](images/holofan-library.png)
+
 To make a clip from your own scene, logo or text, use the Create studio: see [[HoloFan-Create]].
 
 ## What you need
@@ -40,6 +42,8 @@ Switch HoloFan on for one Booster only: any Booster whose WCB is on the fan's me
 3. Leave the fan's mesh name as `HoloFan` and its node ID as `16` unless you changed them on the fan. The Booster talks to the fan by its node ID; the name is used in the play commands you copy.
 
 <!-- screenshot:holofan-setup-card - Config HoloFan setup card with the WCB picker, mesh name and node ID -->
+
+![Config HoloFan setup card with the WCB picker, the fan's mesh name and its node ID](images/holofan-setup-card.png)
 
 There is no WiFi to set up: Sync puts the fan on the Booster's own network by itself (see [[Network-Modes]]).
 
@@ -77,6 +81,8 @@ Click a clip to open it. On the left is its preview, with **Play** and a positio
 
 <!-- screenshot:holofan-clip-detail - Clip view with preview, name, slot, On fan switch, sound and play command -->
 
+![Clip view with the preview, name, slot, On fan switch, Sound choice and play command](images/holofan-clip-detail.png)
+
 **Sound** sets what an imported clip plays: **From the file** (its own sound, or none) or **Holoprojector**, the background sound of the Pixel Arc community archive clips, brightened so the fan's small speaker carries it. Choose it and **Save**. The picture doesn't change, and the file's own sound is kept on the Booster, so you can switch back. A clip that is already on the fan shows **Changed** until the next Sync.
 
 A clip's slot can't change while it is on the fan, while an interrupted upload waits, during a Sync, or before the first Sync has read the fan's card.
@@ -93,6 +99,8 @@ The **On fan** switch on each clip says what you want on the fan. **Sync** makes
 Sync puts the fan on the network this Booster is on (its own hotspot in AP mode, or the WiFi it joined) and writes that network into the fan's second WiFi profile over the mesh when it changes. The fan's first profile (your home WiFi) is never touched. The passphrase is sent to the fan over the WCB mesh.
 
 <!-- screenshot:holofan-sync-card - Sync card mid-run with progress, speed and Cancel -->
+
+![Sync card part way through uploading two clips, with the progress bar, the speed and Cancel](images/holofan-sync-card.png)
 
 ### Limits
 

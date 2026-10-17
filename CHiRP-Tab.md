@@ -19,6 +19,8 @@ The CHiRP tab is **off until you switch it on** in **Config → Features → Opt
 
 <!-- screenshot:chirp-board-and-card - CHiRP tab in SD access mode with the Board card, a folder of made-up sounds and the player -->
 
+![CHiRP tab in SD access mode with the Board card, the R2D2 folder's sounds and the player](images/chirp-board-and-card.png)
+
 ## What you need
 
 - A Signal Booster (see [[What-You-Need]]).

@@ -44,6 +44,8 @@ The editor opens with the whole file selected.
 
 <!-- screenshot:media-editor-crop - The Media Editor open on a Display video, with the start and end handles, the thumbnail strip and the Frame for the display box -->
 
+![The Media Editor on a Display video with the start and end handles on the thumbnail strip and Frame for the display on](images/media-editor-crop.png)
+
 1. **Drag the start and end handles.** A sound shows two waveforms: a tall detail view zoomed in on about ten seconds
    around the start, and a thin overview of the whole sound. Drag handles in either one. A video shows the picture
    with a strip of thumbnails underneath.
@@ -74,7 +76,9 @@ video is too long to re-encode; the editor tells you when that is.
 
 ### Edit a sound
 
-<!-- screenshot:media-editor-sound - The Media Editor open on a sound, with the waveforms, the Sound column (fades, volume, format) and the Save to cards -->
+<!-- screenshot:media-editor-sound - The Media Editor open on a sound, with the waveforms, the Sound column (fades and volume) and the first Save to card -->
+
+![The Media Editor on a Cantina song with both waveforms, the Sound column and the first Save to card](images/media-editor-sound.png)
 
 The column next to **Trim & split** holds the sound edits. You hear them when you press play.
 
@@ -108,6 +112,8 @@ Cantina session holds one song, so Cantina has no split points. You can make up 
 ### Save to one or more places
 
 <!-- screenshot:media-editor-batch - The Save to section with several places ticked and the "When you press Save" summary -->
+
+![Save to with this session, HCR Sounds and the CHiRP card ticked, and When you press Save listing all three](images/media-editor-batch.png)
 
 **Save to** lists every place the result can go, one card each. Tick as many as you like: one Save can replace a
 Cantina song, add it to the HCR and put it on the CHiRP card. Each ticked card opens its own settings and says exactly
@@ -170,6 +176,8 @@ take.
 
 <!-- screenshot:media-editor-folder-job - The progress window for a CHiRP folder Match loudness job -->
 
+![Match loudness progress window for a CHiRP folder, part way through, with Cancel](images/media-editor-folder-job.png)
+
 - **Match loudness** brings every sound to about the same loudness.
 - **Convert to WAV** converts the sounds that are not WAV already. It only appears when the folder has a sound that is
   not WAV. WAV files are larger on the card.
@@ -195,6 +203,8 @@ mode.
   card under **Waiting for a card**, with their size and **Delete**.
 
 <!-- screenshot:config-storage - The Storage card in Config with the space bar, revert copies and Waiting for a card -->
+
+![Storage card in Config with the space bar, two revert copies and one sound waiting for a card](images/config-storage.png)
 
 DroidNet never deletes a revert copy by itself. Replacing the same file again keeps the first original, so it costs no
 extra space.

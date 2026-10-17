@@ -26,6 +26,8 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 
 <!-- screenshot:hcr-mode-card - HCR tab mode card in HCR mode, with the HCR and File Access mode panels side by side -->
 
+![HCR tab mode card in HCR mode: the active HCR mode panel next to the File Access mode panel with its Switch button](images/hcr-mode-card.png)
+
 ## What you need
 
 - A Signal Booster (see [[What-You-Need]]).
@@ -52,6 +54,8 @@ The HCR tab is **off until you switch it on** in **Config → Features → Optio
 > The Booster needs this image to put your HCR firmware back each time you switch back to HCR mode. Don't delete it.
 
 <!-- screenshot:hcr-setup-card - HCR Setup card with the identified pitch, the stored firmware image and the backup settings -->
+
+![HCR Setup card with Astromech V5 Pitch −2, the stored Pitch −2 image that matches this droid and the open Backup settings](images/hcr-setup-card.png)
 
 **5. Set the backup policy (optional).** Under **Setup → Storage and backups**, open **Backup settings**, change what you want and press **Save backup settings**:
 
@@ -96,6 +100,8 @@ The HCR plays a sound by the number its name starts with: the first four charact
 
 <!-- screenshot:hcr-sd-card - SD card list with a few sounds, play buttons, badges and backup states -->
 
+![SD card list with the settings files and numbered sounds, play buttons, Won't play and Duplicate number badges and Saved backups](images/hcr-sd-card.png)
+
 ### Sounds
 
 The **Sounds** card holds sounds waiting for the card. Add them any time; writing them needs File Access mode.
@@ -120,6 +126,8 @@ If the Pi is too close to your space floor to keep a copy of what a change remov
 
 <!-- screenshot:hcr-sounds - Sounds card with a converting sound, a ready sound and the Write button -->
 
+![Sounds card with one sound ready to write, one still converting, and the Write button](images/hcr-sounds.png)
+
 ### Checking your commands before you renumber
 
 Replacing, deleting or renaming a numbered file can change which file a command plays. Before any such change DroidNet checks the commands on this Booster: the newest backup of each WCB's stored commands, plus the WCB presets, the SHADOW button map and Comlink's commands. It lists, for example, "would play nothing" or "would pick at random from…". It only warns; it never blocks a change. A source it can't read is named as not checked.
@@ -138,6 +146,8 @@ Changing **Connection** asks first: a wrong value leaves the HCR on USB only and
 
 <!-- screenshot:hcr-config-editor - HCR settings files card in Form view with the Volume and connection group open -->
 
+![HCR settings files card showing Config.txt in Form view with the Volume and connection group open](images/hcr-config-editor.png)
+
 ### Earlier versions and backups
 
 DroidNet keeps a copy of each file its backup policy covers. Whenever you replace or delete a file from this tab it copies that file first, whatever the policy says (unless you confirm **This can't be undone**). A file the policy skips (a WAV over the size limit, **No WAVs**, **Never**, or no space under the floor) has no copy until you replace or delete it here, so a file that goes missing any other way can't be put back. A file whose content the backup never reached keeps all its earlier versions, and they have no **Delete copy**.
@@ -151,6 +161,8 @@ DroidNet keeps a copy of each file its backup policy covers. Whenever you replac
 Nothing is deleted unless you ask. When a put-back includes `Config.txt`, the confirmation shows the card's `Connection` line, because a different saved value applies when the HCR next boots.
 
 <!-- screenshot:hcr-earlier-versions - SD card list with Show earlier versions on, one file with two earlier versions and a Removed from the card group -->
+
+![SD card list with Show earlier versions on: two earlier versions of 0002.wav, and 0003.wav under Removed from the card](images/hcr-earlier-versions.png)
 
 ### Silent sounds
 

@@ -74,6 +74,8 @@ Each beat has a frame: the position of every enabled panel at that moment. Selec
 
 <!-- screenshot:studio-frame-editor - The Edit Frame dialog showing the time, duration and beat, the four presets, a slider and lock button for each channel grouped by panel group, and Reset to Auto-Generated -->
 
+![The Edit Frame dialog with the frame's time, four presets, a slider and lock per channel by panel group, and Reset to Auto-Generated](images/studio-frame-editor.png)
+
 In the dialog you can:
 
 - Drag a slider for each channel (CH0, CH1, …) to set that panel's position. The value is in microseconds, and the little bars at the bottom preview the frame as you drag.
@@ -94,6 +96,8 @@ Lock a channel at one frame and unlock it at another to hold a panel open for ju
 The **Serial** lane under the Animation track attaches WCB commands to beats, so a song can trigger anything a WCB command controls. It is separate from the servo animation.
 
 <!-- screenshot:studio-serial-lane - The Serial lane with command chips on three beats, the Send to WCB live control with its WCB picker, and the Timer readout with Copy WCB Timer String -->
+
+![The Serial lane with three command chips, Send to WCB live with its WCB picker, and the timer string with Copy WCB Timer String](images/studio-serial-lane.png)
 
 **Add a command:**
 
