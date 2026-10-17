@@ -16,7 +16,7 @@ The Firmware tab flashes firmware to an Arduino or an ESP32 board plugged into t
 ## Flash a board
 
 1. Plug the board into the Booster's USB port.
-2. Choose it under **Target Device**. Each entry shows the device's name with its USB port, then its serial port, for example `CH340 (port 1-1.3) (/dev/ttyUSB0)`. A name you gave it on the [[USB-Devices-Tab]] replaces the first part. A device that a VirtualHere client is using shows **(in use remotely)**.
+2. Choose it under **Target Device**. Each entry shows the device's name (its maker and model) with its USB port, then its serial port, for example `QinHeng Electronics CH340 serial converter (port 1-1.3) (/dev/ttyUSB0)`. A name you gave it on the [[USB-Devices-Tab]] replaces the first part. A device that a VirtualHere client is using shows **(in use remotely)**.
 3. Under **Firmware File**, pick the `.hex` or `.bin` file.
 4. Set **Board Type** (see below).
 5. For an ESP32 `.bin`, read the **ESP32 Binary Analysis** card. If it shows a warning, tick **I understand the risks and want to proceed**.
