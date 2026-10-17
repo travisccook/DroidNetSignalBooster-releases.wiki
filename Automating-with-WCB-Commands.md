@@ -5,7 +5,7 @@ Several things the Booster does can be started by a short line of text that trav
 ```mermaid
 flowchart LR
     A["Stored command, SHADOW or Comlink button"] --> B["WCB plugged into the Booster"]
-    B -->|"broadcast echo to USB"| C["Booster: always-on listener"]
+    B -->|broadcast echo to USB| C["Booster: always-on listener"]
     C --> D["Matches the whole line"]
     D --> E["Maestro, Display, panels, lockouts, Victron stats"]
 ```
