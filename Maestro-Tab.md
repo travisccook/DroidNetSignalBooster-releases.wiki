@@ -1,10 +1,25 @@
 # Maestro Tab
 
-The Maestro tab provides direct control for Pololu Maestro servo controllers, commonly used in animatronics and droid builds. It also hosts the unified **Animation Editor** for building keyframe animations, and links to **Cantina Studio** for music-synced servo animation.
+The Maestro tab controls Pololu Maestro servo controllers from the Signal Booster. You move servos live, build keyframe animations, keep them in a library and trigger them from a WCB.
 
-> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management.
+## What it does
+
+The tab is split into cards:
+
+- **Maestro Device** selects and connects a controller, and backs up or restores its setup.
+- **Servo Control** gives live control of every channel: position, speed and acceleration.
+- **Animation Editor** builds a sequence from poses you capture or patterns you add, on one timeline.
+- **Sequence Library** saves, reorders and syncs sequences, and gives them WCB triggers.
+- **WCB Control** sets up stream triggers, flourish triggers and the WCB serial link to the Maestro.
+- **Flourish styles** sets how each emotion moves your panels.
+- **Script Editor** shows the generated Maestro script, and lets you review or edit it.
+
+The Maestro tab is for simple keyframe animation: poses with pauses between them. For music-synced, beat-aligned servo animation use [[Cantina-Studio]], which the **Open Studio** button at the top of the tab opens. This page doesn't cover Cantina Studio.
+
+The Maestro tab is **off until you switch it on** in **Config → Features → Optional Features**: switch on **Maestro Servo Controller**. See [[Config-Tab]]. Until then the tab shows **Maestro Servo Control Disabled** with a **Turn on in Config** button.
 
 <!-- screenshot:maestro-overview - Connected Mini Maestro showing the Servo Control table (CH0-CH5), position sliders, speed/accel, and the device info bar -->
+
 ![Maestro servo controller showing channels CH0-CH5 with position sliders and control buttons](images/maestro-overview.png)
 
 ## What you need
@@ -21,460 +36,348 @@ The Maestro tab provides direct control for Pololu Maestro servo controllers, co
 
 **Already have WCBs?** The Maestro tab needs only USB, so your WCBs need no change. Wire a serial port of one of them to the Maestro only if you want `;M` commands to reach it.
 
-## Overview
+## Set it up
 
-The Maestro tab is split into a few cards:
+1. Switch on **Maestro Servo Controller** in **Config → Features → Optional Features** (see above).
+2. Connect the Maestro to the Booster by USB.
+3. Open the **Maestro** tab. Pick the Maestro in the **Device** list, pressing **Refresh** if it isn't there. It connects when you select it. If nothing is found the tab says **No Maestro detected**.
+4. Check the serial mode (below). Press **Disconnect** whenever you are done.
 
-- **Maestro Device** — select and connect a controller
-- **Servo Control** — live per-channel position, speed, and acceleration control
-- **Animation Editor** — build a sequence from poses you capture or patterns you add, on one timeline
-- **Sequence Library** — save, reorder, and sync sequences to the controller
-- **WCB Control** — trigger sequences and pass commands through over the WCB
-- **Script Editor** — write or review the generated Maestro script
+The device info bar shows the **Model**, **Firmware** and **Serial** of the connected Maestro, and a sync badge: **Not synced**, **N changes pending** or **Synced** with how long ago.
 
-> **Note:** The Maestro tab is for simple keyframe animation (frames plus delays).
-> For music-synced, beat-aligned servo animation, use [[Cantina-Studio]] instead — open
-> it with the **Open Studio** button at the top of the tab. The two are
-> separate tools; this page does not cover Cantina Studio.
+### Serial mode
 
-## Supported Controllers
+The Maestro must be in **USB Dual Port** serial mode for this tab to control it. If it is in another mode (for example UART), a **Serial Mode Issue** banner appears with a **Fix Now** button that switches the mode for you, and a **Dismiss** button. After the change a **Power Cycle Required** banner may appear: unplug the Maestro, wait 5 seconds, plug it back in, then press **Done - Reconnect**.
 
-- Micro Maestro 6
-- Mini Maestro 12
-- Mini Maestro 18
-- Mini Maestro 24
+### Back up and restore
 
-## Connecting a Maestro
+When a Maestro is connected, a row of buttons lets you save and restore its setup:
 
-1. Connect the Maestro via USB.
-2. Select it from the **Device** dropdown — it auto-connects on selection.
-3. Use the **Disconnect** button when you are done.
+- **Export for MCC** downloads a Pololu Maestro Control Center file with the channel settings and each sequence's motion. WCB triggers, serial commands, sync flags and Studio links are not included.
+- **Back up library** downloads every sequence with its WCB triggers, serial commands and sync flags, plus the channel names. Cantina Studio audio sessions are not included.
+- **Import** loads a Maestro Control Center settings file (`.txt` or `.xml`), a library backup (`.json`) or a device config (`.json`). Restore a **Back up library** file with it.
+- **Reset to Defaults** deletes the whole sequence library at once and stages factory settings for every channel and name. Nothing is written to the Maestro until you press **Apply All Changes**. A confirmation lists what will go first.
 
-The device info bar shows:
+Use **Back up library**, not **Export for MCC**, when you want to keep your triggers and serial commands.
 
-- **Model** — detected Maestro model
-- **Firmware** — controller firmware version
-- **Serial** — device serial number
-- **Sync Status** — whether the library has been synced to the device
+## Everyday use
 
-### Serial Mode Alert
+### Servo Control
 
-A Maestro must be in **USB Dual Port** serial mode for this tab to control it. If the
-device is in another mode (for example UART), a warning banner appears with a **Fix Now**
-button that reconfigures the serial mode for you. After the change you may see a
-**Power Cycle Required** banner — unplug the Maestro, wait 5 seconds, plug it back in,
-then click **Done - Reconnect**.
+Channels are numbered from **CH0**, matching the Maestro's physical channel numbers. Each row shows:
 
-### Config Export / Import
+| Column        | What it is                                                                                                |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| **CH**        | The channel number. Click it to open the channel's settings.                                              |
+| **Name**      | A custom name for the channel. Double-click to edit it.                                                   |
+| **Position**  | A slider for the servo position. Dragging it moves the servo as you drag.                                 |
+| **Value**     | The position in microseconds.                                                                             |
+| **Speed now** | A speed limit that applies immediately and is not saved to the Maestro (0 to 255; 0 = unlimited).         |
+| **Accel now** | An acceleration limit that applies immediately and is not saved to the Maestro (0 to 255; 0 = unlimited). |
+| **Actions**   | Lock out, center, enable or disable, and hide.                                                            |
 
-When connected, an actions row lets you back up and restore the controller setup:
+Channels in **Output** mode show a **LOW** / **HIGH** toggle instead of a slider. Channels in **Input** mode show the pin's reading and no controls.
 
-- **Export** — download the device settings and sequence library to a file
-- **Import** — load settings from a previously exported file (`.json`, `.txt`, or `.xml`)
-- **Reset to Defaults** — reset all channel settings to factory defaults
+The Actions buttons for a servo channel are:
 
-> **Note:** Earlier versions had separate **Import MCC** / **Export MCC** buttons.
-> Those buttons have been replaced by the single **Export** / **Import** pair above.
+- **Lock** (padlock) locks the channel out; see Channel lockouts below.
+- **C** centers the servo.
+- The **●** / **○** button disables or enables the servo.
+- **−** hides the channel. A row at the bottom counts hidden channels and has a **Show All** button. Hidden channels are remembered in your browser for each Maestro.
 
-## Servo Control
+The card header holds **Expand All**, **Collapse All**, **Go Home** (all servos to their home positions), **Center All**, **Disable All** (cuts the servo outputs at once) and the **Show** filter:
 
-### Channel List
+- **All Channels** shows every channel.
+- **Active Only** shows channels that are switched on, or that have unsaved changes.
+- **Named Only** shows channels you have given a name.
 
-Channels are numbered starting at **CH0** to match the Maestro's physical channel
-numbers. Each row shows:
+### Channel settings
 
-| Column | Description |
-|--------|-------------|
-| **CH** | Channel number (0-based: CH0, CH1, ...) |
-| **Name** | Custom name (double-click to edit) |
-| **Position** | Slider for the servo position (real-time control) |
-| **Value** | Read-only numeric position |
-| **Speed** | Movement speed limit |
-| **Accel** | Acceleration limit |
-| **Actions** | Center, Enable/Disable, expand settings, hide channel |
+Press a channel's number, or **Expand All**, to open its settings:
 
-### Moving Servos
+| Setting                                             | What it does                                                                                                                                                                                 |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mode**                                            | Servo, Servo Multiplied, Output or Input.                                                                                                                                                    |
+| **Studio Group**                                    | Not a panel, Pie Panels, Dome Panels, or Group A, B or C. Channels in a group move together in Cantina Studio, and the pattern panel of the Animation Editor can pick a whole group at once. |
+| **Flourish**                                        | Tick it to let flourishes move this panel, and set how far it opens (**% max open**). It needs a Studio Group of Pie Panels or Dome Panels.                                                  |
+| **Min** and **Max**                                 | The position limits, in microseconds. Commands outside them are clipped.                                                                                                                     |
+| **Home Mode** and **Home**                          | What the servo does at power-up (Off, Ignore or Goto) and the position it goes to.                                                                                                           |
+| **Neutral** and **Range**                           | The center and half-range for 8-bit commands.                                                                                                                                                |
+| **Startup speed limit** and **Startup accel limit** | Limits saved to the Maestro and used from startup. 0 = unlimited.                                                                                                                            |
 
-- **Slider** — drag to move the servo smoothly (rate-limited for smooth motion)
-- **Speed** — maximum movement speed (0 = unlimited)
-- **Accel** — acceleration limit (0 = unlimited)
+Changes are held until you press **Apply All Changes**, which writes them to the Maestro.
 
-Channels set to **Output** mode show a HIGH/LOW toggle instead of a position slider.
+### Channel lockouts
 
-### Channel Configuration (Expanded View)
+A locked channel stays still against everything the Booster sends it: flourishes, library sequences, `@A` triggers, the Maestro tab itself, Cantina Studio, and WCB servo commands the Booster relays. Use it for a door with a gadget deployed through it.
 
-Use **Expand All** / **Collapse All**, or the expand icon on a single channel, to access
-advanced settings:
+- Press the padlock in a channel's Actions to lock or unlock it. A locked channel's slider and center button are greyed out, and a note appears above the table.
+- Lockouts are saved per Maestro.
+- A synced sequence that a WCB starts with `;M` ignores lockouts. To keep a lock, give the sequence a **Trigger** and start it with that instead. The note above the table says the same.
+- The `@LOCK` and `@UNLOCK` tokens do the same from a WCB. See [[Automating-with-WCB-Commands]].
+- A library sequence's **Guard** box is the other half: while the Booster plays that sequence, flourishes leave its Maestro alone. Use it for deploy and retract routines.
 
-| Setting | Description |
-|---------|-------------|
-| **Mode** | Servo, Servo Multiplied, Input, or Output |
-| **Min / Max** | Position limits in microseconds |
-| **Home Mode** | Behavior on startup (Off, Ignore, Goto) |
-| **Home** | Home position value |
-| **Neutral** | Center/neutral position |
-| **Range** | Motion range for 8-bit commands |
-| **Speed Limit** | Maximum speed |
-| **Accel Limit** | Maximum acceleration |
+### Animation Editor
 
-Pending changes are batched. Click **Apply All Changes** to write them to the device.
+The Animation Editor sits right under Servo Control, because that is where you set the poses it captures. A sequence is a list of poses with a pause between each one. You can build one two ways and mix them freely on the same timeline:
 
-### Channel Filtering
+- **Pose it yourself:** move the servos in Servo Control, then **Capture pose** for each frame.
+- **Start from a pattern:** **+ Add a pattern** opens a panel that generates motion (a wave, chase, breathe and so on) and adds it to the timeline.
 
-The **Show:** dropdown filters the table:
+When the timeline is empty, the editor shows both options as a start panel. The card header always shows the sequence's status and the **New**, **Save** and **Save as new** buttons, whatever else is open.
 
-- **All Channels** — show every channel
-- **Active Only** — show only channels with a servo connected
-- **Named Only** — show only channels you have named
+#### The timeline
 
-Hidden-channel preferences are remembered per device serial number.
-
-### Quick Actions
-
-- **Go Home** — move all servos to their home positions
-- **Center All** — move all servos to center
-- **Disable All** — turn off all servo outputs
-
-## Animation Editor
-
-The Animation Editor sits right under Servo Control, because that is where you set the
-poses it captures. A sequence is a list of poses with a pause between each one. You can
-build one in two ways, and mix them freely on the same timeline:
-
-- **Pose it yourself** — move the servos in Servo Control, then **Capture pose** for each frame
-- **Start from a pattern** — **+ Add a pattern** opens a panel that generates motion
-  (a wave, chase, breathe and so on) and adds it to the timeline
-
-When the timeline is empty, the editor shows both options as a start panel. The card
-header always shows the sequence's status and the **New**, **Save** and **Save as new**
-buttons, whatever else is open.
-
-### Graphical Timeline
-
-The timeline draws one **sparkline lane per channel** above a numbered marker row. Both
-share a single horizontal axis that represents **cumulative delay**, so the spacing
-between markers reflects the actual timing of your animation (a longer gap = a longer
-delay). Servo channels plot their target position; Output channels plot a 0/1 square wave
-held across each gap; Input channels are skipped.
+The timeline draws one **sparkline lane per channel** above a numbered marker row. Both share a single horizontal axis that represents **cumulative delay**, so the spacing between markers reflects the actual timing of your animation: a longer gap is a longer delay. Servo channels plot their target position; Output channels plot a 0/1 square wave held across each gap; Input channels are skipped.
 
 You can edit directly on the timeline:
 
-- **Drag a point (vertex)** up or down to change a servo's position in that frame
-- **Drag a frame marker** left or right to change the delay before it (its `ms` label updates)
-- **Use the reorder arrows** on the selected marker to swap a frame earlier or later
-- **Drag the playhead** to scrub through the sequence (a click on blank timeline just moves it). The
-  playhead marks a moment in time, so it stays put when you add or retime frames
-- **Click an Output segment** to toggle it HIGH or LOW
+- **Drag a point** up or down to change a servo's position in that frame.
+- **Drag a frame marker** left or right to change the delay before it (its `ms` label updates).
+- **Use the reorder arrows** on the selected marker to swap a frame earlier or later.
+- **Drag the playhead** to scrub through the sequence (a click on blank timeline just moves it). The playhead marks a moment in time, so it stays put when you add or retime frames.
+- **Click an Output segment** to toggle it HIGH or LOW.
 
-Below the timeline, a collapsible **Frame list & details** section lists every frame in
-text form.
+Below the timeline, a collapsible **Frame list & details** section lists every frame in text form.
 
 <!-- screenshot:maestro-animation-editor-record - Animation Editor with the header save group, the name row with the Servos follow edits switch, the toolbar, the sparkline timeline, frame markers with gap-ms labels, and a selected frame's editor panel open -->
+
 ![Animation Editor showing the sparkline timeline, frame markers, and frame editor](images/maestro-animation-editor-record.png)
 
-### Capturing Poses
+#### Capturing poses
 
-The name row holds the sequence **Name** (a new sequence starts as "Sequence 1",
-"Sequence 2" and so on; rename it any time) and the **Servos follow edits** switch. When
-the switch is on, dragging a point or the playhead and clicking a frame move the real
-servos; turn it off to edit without moving the droid.
+The name row holds the sequence **Name** (a new sequence starts as "Sequence 1", "Sequence 2" and so on; rename it any time) and the **Servos follow edits** switch. When the switch is on, dragging a point or the playhead and clicking a frame move the real servos; turn it off to edit without moving the droid.
 
 The toolbar below it:
 
-- **◉ Capture pose** — capture the pose set in Servo Control as a new frame at the end
-- **Insert after playhead** — capture the pose and insert it after the frame at the playhead
-- **Hold … ms** — how long each newly captured frame holds before the next one
-- **+ Add a pattern** — open the pattern panel (see below)
-- **▶ Play / ■ Stop** — play the sequence on the servos from the playhead, or stop it. While it
-  plays, the playhead moves along with the time beside it and the frame being played is highlighted.
-  After Stop it stays where playback got to, so Play carries on from there; at the last frame, Play
-  starts over from frame 1. Serial cues fire from the same point
-- **Loop** — repeat from the start while you play it here (not saved with the sequence)
-- **↺ Undo / ↻ Redo** — step backward or forward through your edits
+- **◉ Capture pose** captures the pose set in Servo Control as a new frame at the end.
+- **Insert after playhead** captures the pose and inserts it after the frame at the playhead.
+- **Hold … ms** is how long each newly captured frame holds before the next one.
+- **+ Add a pattern** opens the pattern panel (see below).
+- **▶ Play** and **■ Stop**. Play runs the sequence on the servos from the playhead. While it plays, the playhead moves along with the time beside it and the frame being played is highlighted. After Stop the playhead stays where playback got to, so Play carries on from there; at the last frame, Play starts over from frame 1. Serial cues fire from the same point. Play takes over from whatever else is driving the Maestro, and **Stop** stops everything driving it.
+- **Loop** repeats from the start while you play it here (it is not saved with the sequence).
+- **↺ Undo** and **↻ Redo** step backward or forward through your edits.
 
-Capturing a pose ends any frame selection, so your next slider move sets the next pose
-rather than changing the frame you had selected.
+Capturing a pose ends any frame selection, so your next slider move sets the next pose rather than changing the frame you had selected.
 
-#### Which Channels Are Captured
+**Which channels are captured.** The **Records** line under the toolbar says what **Capture pose** records. A new sequence records every channel that's on in Servo Control, including channels the Servo Control **Show** filter hides. A saved sequence records the channels its frames use.
 
-The **Records** line under the toolbar says what **Capture pose** records. A new sequence
-records every channel that's on in Servo Control, including channels the Servo Control
-**Show** filter hides. A saved sequence records the channels its frames use.
+**Change channels** opens **Channels in this sequence**: tick channels one by one, or use the Studio group buttons (Pie Panels, Dome Panels and so on), **Select all** or **Clear**. Once you change it, Capture records only the ticked channels. A ticked channel that's off in Servo Control is skipped, and the capture message says so. Ticking a channel affects later captures only. Unticking a channel that frames use asks first, then takes it out of every frame; Undo brings it back.
 
-**Change channels** opens **Channels in this sequence**: tick channels one by one, or use
-the Studio group buttons (Pie Panels, Dome Panels, ...), **Select all** or **Clear**. Once you
-change it, Capture records only the ticked channels. A ticked channel that's off in Servo
-Control is skipped, and the capture message says so. Ticking a channel affects later
-captures only. Unticking a channel that frames use asks first, then takes it out of every
-frame; Undo brings it back.
-
-#### Editing a Selected Frame
+#### Editing a selected frame
 
 Click a frame marker to open the frame editor:
 
-- **Delay before / after (ms)** — set the gap on either side of the frame (same as dragging the marker)
-- **Use current pose** — replace the frame's positions with the current servo pose
-- **⧉ Duplicate** — copy the frame right after itself
-- **⧉→ To end** — copy the frame to the end of the sequence
-- **Serial command…** — attach a WCB serial command to the frame
-- **✕ Delete** — remove the frame (or press **Delete**)
-- **Done** — close the frame editor
+- **Delay before** and **after (ms)** set the gap on either side of the frame (the same as dragging the marker).
+- **Use current pose** replaces the frame's positions with the current servo pose.
+- **⧉ Duplicate** copies the frame right after itself.
+- **⧉→ To end** copies the frame to the end of the sequence.
+- **Serial command…** attaches a WCB serial command to the frame.
+- **✕ Delete** removes the frame (or press **Delete**).
+- **Done** closes the frame editor.
 
-While a frame is selected, the Servo Control sliders edit that frame, and Servo Control
-shows a note saying so. Press **Done** on either card to stop.
+While a frame is selected, the Servo Control sliders edit that frame, and Servo Control shows a note saying so. Press **Done** on either card to stop.
 
-Serial commands attached to frames show on a lane under the timeline. **Serial cue
-options** below it holds **Send serial cues during Play**, the WCB to send them to, and
-**Copy Timer String**.
+#### Serial commands on frames
 
-### Adding a Pattern
+Serial commands attached to frames show on a lane under the timeline. Click the lane to add one to the selected frame. **Serial cue options** below it holds:
 
-**+ Add a pattern** opens a panel above the timeline. It builds motion from a pattern and
-shows it on the timeline where it will land: your frames stay solid and numbered, and the
-pattern is drawn dashed inside a **PREVIEW** band. Play, Undo and Save stay on screen while
-it is open, and **✕ Cancel** closes it without changing anything.
+- **Send serial cues during Play**, which sends the frames' commands to a WCB while the sequence plays here. Pick the WCB in the list beside it. This is best effort.
+- **Copy Timer String**, which copies the frames' commands as a timer string for a WCB. A gap longer than the 30-minute timer cap shows a warning.
 
-1. **Choose servos** — the **Servos** row starts with the sequence's servos. Use the group
-   buttons, **Select all** or **Clear**, or tick individual channels. Nothing previews until
-   at least one is ticked.
+#### Adding a pattern
+
+**+ Add a pattern** opens a panel above the timeline. It builds motion from a pattern and shows it on the timeline where it will land: your frames stay solid and numbered, and the pattern is drawn dashed inside a **PREVIEW** band. Play, Undo and Save stay on screen while it is open, and **✕ Cancel** closes it without changing anything.
+
+1. **Choose servos.** The **Servos** row starts with the sequence's servos. Use the group buttons, **Select all** or **Clear**, or tick individual channels. Nothing previews until at least one is ticked.
 2. **Pick a pattern** from the gallery (see below).
 3. **Set the timing controls** in the sidebar:
-   - **Length** — total duration in seconds
-   - **Speed** — how fast the motion steps (1 = slow, 5 = fast)
-   - **Movement range** — how much of each servo's travel the motion uses (30–100%)
-4. **Adjust pattern options** — each pattern exposes its own options (for example a
-   Direction, Hold Time, or Wave Size) with a short description.
+   - **Length** is the total duration in seconds.
+   - **Speed** is how fast the motion steps (1 = slow, 5 = fast).
+   - **Movement range** is how much of each servo's travel the motion uses (30 to 100%).
+4. **Adjust pattern options.** Each pattern exposes its own options (for example a Direction, Hold Time or Wave Size) with a short description.
 5. **Choose Where** it goes, and the preview moves to match:
-   - **At the end** — after the last frame
-   - **After frame N** — after the frame at the playhead (click one of your frame numbers on
-     the timeline to choose it); the frames after it move later
-   - **Replace all** — instead of your frames
-6. **▶ Try on servos** (optional) — plays just the pattern once on the droid; the button
-   becomes **■ Stop** while it runs. It needs a connected Maestro.
-7. **Add pattern** — adds it exactly as the preview shows. On an empty timeline there's no
-   Where choice and the button reads **Use this pattern**.
+   - **At the end** puts it after the last frame.
+   - **After frame N** puts it after the frame at the playhead (click one of your frame numbers on the timeline to choose it); the frames after it move later.
+   - **Replace all** puts it in place of your frames.
+6. **▶ Try on servos** (optional) plays just the pattern once on the droid; the button becomes **■ Stop** while it runs. It needs a connected Maestro.
+7. **Add pattern** adds it exactly as the preview shows. On an empty timeline there's no Where choice and the button reads **Use this pattern**.
 
 <!-- screenshot:maestro-generate-gallery - Add a pattern panel with several servos ticked, the pattern gallery (Together category), timing sliders, pattern options, and the dashed PREVIEW ghost on the timeline -->
+
 ![Add a pattern panel showing the pattern gallery, timing sliders, pattern options, and a dashed preview ghost on the timeline](images/maestro-generate-gallery.png)
 
-> **Note:** A channel is eligible for a pattern only if it is in **Servo** or **Servo Multiplied**
-> mode with a valid **Min/Max** range set in Servo Control. Channels in Input or Output mode,
-> or without a range, are not animated by patterns. If a selected channel can't be animated,
-> the editor tells you which channels need configuring.
+A channel can take a pattern only if it is in **Servo** or **Servo Multiplied** mode with a valid **Min** and **Max** set in its settings. Channels in Input or Output mode, or without a range, are not animated by patterns. If a selected channel can't be animated, the editor tells you which channels need configuring.
 
-#### Pattern Gallery
+#### Pattern gallery
 
-The gallery offers **18 patterns** grouped into four categories. Each tile shows an icon,
-a name, and a tooltip describing the motion.
+The gallery has **18 patterns** in four categories, shown as a tab per category. Each tile has an icon, a name and a tooltip describing the motion.
 
-| Category | Patterns |
-|----------|----------|
-| **Sequential** | Buildup, Cascade, Chase, Crest Wave |
-| **Together** | Wave, Breathe, Burst, Swell, Heartbeat, Flutter |
-| **Offset** | Staggered Wave, Staggered Breathe, Alternating |
-| **Organic** | Bounce, Scatter, Twitch, Random Walk, Focus |
+| Category       | Patterns                                        |
+| -------------- | ----------------------------------------------- |
+| **Sequential** | Buildup, Cascade, Chase, Crest Wave             |
+| **Together**   | Wave, Breathe, Burst, Swell, Heartbeat, Flutter |
+| **Offset**     | Staggered Wave, Staggered Breathe, Alternating  |
+| **Organic**    | Bounce, Scatter, Twitch, Random Walk, Focus     |
 
 A few examples of what the patterns do:
 
-- **Buildup** — channels open one at a time until all are open, then close
-- **Cascade** — like Buildup, but closes one at a time too
-- **Burst** — all pop open at once, hold, then all close
-- **Wave** — a smooth sine wave; all panels rise and fall together
-- **Breathe** — a gentle, continuous sine oscillation
-- **Heartbeat** — a pulse-pulse-rest "lub-DUB" rhythm
-- **Staggered Wave** — a rolling wave with a per-panel offset
-- **Bounce** — an elastic snap: open, overshoot, rebound, settle
-- **Scatter** — chaotic, with each panel on its own rhythm
+- **Buildup:** channels open one at a time until all are open, then close.
+- **Cascade:** like Buildup, but closes one at a time too.
+- **Burst:** all pop open at once, hold, then all close.
+- **Wave:** a smooth sine wave; all panels rise and fall together.
+- **Breathe:** a gentle, continuous sine oscillation.
+- **Heartbeat:** a pulse-pulse-rest "lub-DUB" rhythm.
+- **Staggered Wave:** a rolling wave with a per-panel offset.
+- **Bounce:** an elastic snap: open, overshoot, rebound, settle.
+- **Scatter:** chaotic, with each panel on its own rhythm.
 
-### Undo / Redo
+#### Undo and redo
 
-Every edit to the working sequence — recording, dragging, retiming, reordering,
-duplicating, deleting, and adding a pattern — can be undone. Use the
-**Undo** / **Redo** buttons, or:
+Every edit to the working sequence (capturing, dragging, retiming, reordering, duplicating, deleting and adding a pattern) can be undone. Use the **Undo** and **Redo** buttons, or:
 
-| Shortcut | Action |
-|----------|--------|
-| **Cmd/Ctrl + Z** | Undo |
-| **Cmd/Ctrl + Shift + Z** or **Cmd/Ctrl + Y** | Redo |
-| **Cmd/Ctrl + D** | Duplicate the selected frame |
-| **Delete** or **Backspace** | Delete the selected frame |
+| Shortcut                                     | Action                       |
+| -------------------------------------------- | ---------------------------- |
+| **Cmd/Ctrl + Z**                             | Undo                         |
+| **Cmd/Ctrl + Shift + Z** or **Cmd/Ctrl + Y** | Redo                         |
+| **Cmd/Ctrl + D**                             | Duplicate the selected frame |
+| **Delete** or **Backspace**                  | Delete the selected frame    |
 
-> **Note:** Undo history is per-sequence. Loading a different sequence, or clicking
-> **New** to start fresh, resets the history (so starting a new sequence cannot be undone).
+Undo history is per sequence. Loading a different sequence, or pressing **New** to start fresh, resets the history, so starting a new sequence cannot be undone.
 
-### Saving Sequences
+#### Saving sequences
 
 The status in the card header shows what you are working on:
 
-- **New sequence** — the timeline is not yet tied to a library entry
-- **Editing: <name>** — you are editing a sequence loaded from the library
-- **· unsaved** — added (in amber) when there are edits you haven't saved
+- **New sequence:** the timeline is not yet tied to a library entry.
+- **Editing: <name>:** you are editing a sequence loaded from the library.
+- **· unsaved:** added (in amber) when there are edits you haven't saved.
 
 The buttons beside it:
 
-- **➕ New** — clear the timeline and start a fresh sequence (it asks first only when there are unsaved edits)
-- **💾 Save** — updates the loaded sequence in place, or adds it to the library if it is new
-- **Save as new** — always add a new library entry (never overwrites the original)
+- **➕ New** clears the timeline and starts a fresh sequence. It asks first only when there are unsaved edits.
+- **💾 Save** updates the loaded sequence in place, or adds it to the library if it is new.
+- **Save as new** always adds a new library entry and never overwrites the original.
 
-The first time you save a new sequence, a message says where it went, with a
-**Show in Library** button. To run a saved sequence from the droid, give it a **Trigger**
-in the Sequence Library, or tick **Sync** and press **Sync to Device**.
+The first time you save a new sequence, a message says where it went, with a **Show in Library** button. Pressing **Open Studio** with unsaved edits asks first.
 
-## Sequence Library
+### Sequence Library
+
+The library is the source of truth for your animations. Sequences are stored per Maestro.
 
 <!-- screenshot:maestro-sequence-library - Sequence Library with several saved sequences, the inline reorder arrows and drag handle, the info banner, and the Sync to Device button -->
+
 ![Sequence Library with saved sequences, inline reorder controls, and the Sync to Device button](images/maestro-sequence-library.png)
 
-The library is the source of truth for your animations. Sequences are stored per device
-and synced to the controller when ready.
+Each row shows the sequence's name, its frame count, duration and size, and these controls:
 
-### Reordering
+- **▲ / ▼** and the drag handle reorder it. The order is saved automatically.
+- The number badge (**#0**, **#1**, … or **—**) is the sequence's subroutine number on the Maestro. Only sequences ticked **Sync** get a number, counted in list order, so reordering changes the numbers.
+- **Sync** marks it to be compiled and uploaded to the Maestro, for standalone playback.
+- **Guard** stops flourishes from moving this Maestro while the Booster plays the sequence.
+- **Trigger** is the name a WCB uses to play the sequence from the library; a ⚡ badge shows the full token. Use letters and digits only; **use name** fills it from the sequence name. See [[Automating-with-WCB-Commands]] for how to send it.
+- A status badge: **✓** synced, **MODIFIED** or **NEW**.
+- **▶ Load & play** loads it into the Animation Editor and plays it on the servos; while it plays the button is **■ Stop**.
+- **♫ Studio** opens it in Cantina Studio.
+- **✎ Edit** opens it in the Animation Editor and the Script Editor.
+- The clock button opens its **version history**, and **✕** deletes it.
 
-Reorder sequences directly in the list by dragging the handle or using the ▲ / ▼ arrows.
-The order is saved automatically. **Order determines the subroutine index (0, 1, 2, ...)**
-used when the library is synced to the device.
+The card header has **+ New Sequence**, **{ } View All as Script** (the compiled script for the whole library) and **Sync to Device**.
 
-### Sync to Device
+**Sync to Device** compiles the synced sequences into Maestro bytecode and uploads them to the controller's memory. The **Device Sync Budget** bar shows how much of the Maestro's **8,192 bytes** the synced sequences use. A sequence over 8 KB is marked **exceeds 8KB**.
 
-The **Sync to Device** button compiles the library into Maestro bytecode and uploads it to
-the controller's internal memory. After syncing, each synced sequence carries a status
-badge (✓ synced, MODIFIED, or NEW).
+A Trigger needs no Sync: the Booster plays the sequence from its library. A subroutine number needs Sync: the sequence runs on the Maestro itself.
 
-> **Note:** The device assigns subroutine numbers only to sequences that are flagged for
-> sync, counting them in order. The displayed index is the number to use when triggering a
-> sequence from an external script or trigger.
+### WCB Control
 
-### Other Library Actions
+This card sets up how a WCB drives the Maestro. You use it once and rarely change it, so the details are in [[Automating-with-WCB-Commands]]; here is what each group does.
 
-- **+ New Sequence** — create an empty sequence
-- **View All as Script** — preview the full compiled script for the whole library
+<!-- screenshot:maestro-wcb-control - WCB Control card with the Stream triggers, Flourish triggers and Maestro passthrough groups -->
 
-## Triggering and Command Passthrough Over WCB
+- **Stream triggers:** **Enable stream triggers**, the **Prefix** (default `@A`) and the **Stop word** (default `stop`), with a preview of the stop token. A status line says whether an always-on WCB listener is running. Triggers can't fire without one, and **Set up always-on** takes you to the setting.
+- **Flourish triggers:** **Enable flourishes**, a **Prefix** (default `@F`) and **Stop word**, a **Turn on broadcast echo** button, and a **Try** row to play any flourish code now for a number of **Seconds**. The status line says how many channels are ticked **Flourish** on this Maestro. See [[Automating-with-WCB-Commands]] for the codes and the broadcast setup.
+- **Maestro passthrough:** the **WCB link baud** (9600, 19200, 38400, 57600 or 115200). It must match the baud of the WCB serial port wired to the Maestro, or commands arrive garbled and silently do nothing. The WCB side is covered in [[WCB-Tab]].
 
-If your droid uses a WCB (Wireless Communication Board) to relay commands, the booster can
-pass commands through to a Maestro running in **USB Dual Port** serial mode:
+### Flourish styles
 
-- **`;M` sequence triggers** — trigger a synced Maestro sequence remotely with a `;M` command
-  of the form `;M<id><seq>` (for example `;M10` runs subroutine 0 on Maestro 1).
-- **Command passthrough** — an external controller (such as NaviCore) can send the full set of
-  Pololu servo commands — Set Target, Set Speed, Set Acceleration, Set PWM, Go Home, and script
-  start / restart / stop — to the Maestro over the WCB link. The booster relays each one, and
-  the most recent command received takes control of the servos.
+The **Flourish styles** card sets how each emotion moves your panels. It belongs to the Booster, so every Maestro on it uses the same styles. For each emotion you can switch styles on or off, set how often each comes up, tune the flourish, **Try** it with no sound, and put it back with **Reset to defaults**.
 
-Both are forwarded over the WCB's serial port to the Maestro, so the Maestro must be in
-**USB Dual Port** mode (see [Serial Mode Alert](#serial-mode-alert)).
+<!-- screenshot:maestro-flourish-styles - Flourish styles card with one emotion open: its styles, how often each comes up, and the Try and Reset to defaults buttons -->
 
-### WCB link baud
+The card header holds:
 
-The rate the booster reads the Maestro's serial port must match the baud of the WCB serial
-port (**S-port**) wired to the Maestro. If they differ, triggers and passthrough fail
-silently — the command is accepted but the Maestro receives garbled bytes and never moves.
+- **Copy to...** sends these styles to other Boosters in the droid.
+- **Copy from...** replaces these styles with another Booster's.
+- **Export** saves the styles as a profile file.
+- **Import** loads a profile saved by Export. It replaces every emotion's styles and tuning on this Booster, so Export first if you may want the current ones back.
 
-Set this with the **WCB link baud** control on the Maestro tab, which appears once a Maestro
-is connected. Common values are **57600** and **115200** — match it to whatever your WCB
-S-port is configured for. You can check or set the WCB S-port on the WCB itself with a command
-such as `?MAESTRO,M1:W1S1:57600`.
+The card appears only on a Booster that has Flourish styles. The tokens that play a flourish are in [[Automating-with-WCB-Commands]]; the Boosters you copy between are set up on [[Multi-Booster-Droids]].
 
-See [[WCB-Tab]] for WCB setup and command details.
+### Script Editor
 
-## Script Editor
+The Script Editor is a code editor for the Maestro script of the sequence you are editing. It starts folded away: press **Show editor** to open it.
 
 <!-- screenshot:maestro-script-editor - Script Editor showing generated Maestro script with syntax highlighting, line numbers, and Run/Stop controls plus Save/Delete/Clear buttons -->
+
 ![Script Editor showing Maestro script code and execution controls](images/maestro-script-editor.png)
 
-The Script Editor is a full code editor that shows the generated Maestro script for the
-sequence you are editing. You can review or hand-edit the script here, with editing aids
-that make longer scripts easier to read and write:
+You can review or hand-edit the script with editing aids:
 
-- **Syntax highlighting** — keywords (`begin`, `repeat`, `if`, `sub`, `return`, …), built-in
-  commands (`servo`, `speed`, `acceleration`, `delay`, stack operations, …), numbers, labels,
-  operators, and comments are color-coded.
-- **Line numbers** — shown down the left gutter so error messages and the script reference line
-  up with what you see.
-- **Code folding** — block structures (`begin … repeat`, `sub … return`, `if … endif`) can be
-  collapsed and expanded from the fold markers in the gutter to focus on one section at a time.
-- **Live compile-error annotations** — while a Maestro is connected, the script is checked as you
-  type. Lines the compiler rejects are underlined in red with the error message shown inline
-  beneath the line, and the same errors are summarized in the panel below the editor. The
-  annotations clear automatically once the script compiles cleanly.
-- **Autocomplete** — start typing a keyword, built-in command, subroutine, or label (or press
-  **Ctrl+Space**) to get suggestions, including subroutine and label names defined in your own
-  script.
+- **Syntax highlighting:** keywords (`begin`, `repeat`, `if`, `sub`, `return` and so on), built-in commands (`servo`, `speed`, `acceleration`, `delay`, stack operations and so on), numbers, labels, operators and comments are colour-coded.
+- **Line numbers** down the left gutter, so error messages line up with what you see.
+- **Code folding:** block structures (`begin … repeat`, `sub … return`, `if … endif`) collapse and expand from the fold markers in the gutter.
+- **Live compile-error annotations:** while a Maestro is connected, the script is checked as you type. Lines the compiler rejects are underlined in red with the error shown beneath, and the errors are summarized below the editor. They clear once the script compiles.
+- **Autocomplete:** start typing a keyword, built-in command, subroutine or label (or press **Ctrl+Space**) for suggestions, including names defined in your own script.
 
-### Controls
+The buttons:
 
-- **Run** — run the current sequence on the device
-- **Stop** — stop a running script
-- **💾 Save** — save changes to the current sequence in the library
-- **🗑 Delete** — delete the current sequence from the library
-- **Clear** — clear the editor and stop editing
+- **Run** compiles the script, then asks **Upload & Run Script?** before uploading it to the Maestro and starting it. The confirmation warns about overwriting what is stored on the Maestro and shows the script size against the 8,192-byte limit.
+- **Stop** stops everything driving the Maestro: the onboard script and any playing sequence.
+- **💾 Save** saves changes to the current sequence in the library.
+- **🗑 Delete** deletes the current sequence from the library.
+- **Clear** clears the editor and stops editing.
 
-The status indicator shows **Script running**, **Stopped**, or an **Error** with a message.
+The status indicator shows whether a script is running, stopped or in error. See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for the script language.
 
-See the [Pololu Maestro User's Guide](https://www.pololu.com/docs/0J40) for the script
-language reference.
+### Safety
 
-## Safety Considerations
+- Set speed and acceleration limits that your mechanics can handle, and use **Go Home** to return to safe positions.
+- **Disable All** cuts power to the servo outputs immediately.
+- Servos can draw a lot of current. Use an adequate external power supply that can handle every servo moving at once, and don't power servos from the Maestro's USB connection.
+- Test movements at low speed first, make sure linkages can handle the full range, and keep clear of moving parts.
 
-### Servo Limits
+## WCB commands
 
-- Set appropriate speed and acceleration limits to prevent mechanical damage.
-- Use **Go Home** to return to safe positions.
-- **Disable All** cuts power to servos immediately.
+A WCB can drive the Maestro with these commands. They are explained, with examples, on [[Automating-with-WCB-Commands]]:
 
-### Power Requirements
-
-- Servos can draw significant current — use an adequate external power supply.
-- Do not power servos from the Maestro's USB connection.
-- Make sure your supply can handle all servos moving at once.
-
-### Testing
-
-- Test movements at low speed first.
-- Make sure mechanical linkages can handle the full range of motion.
-- Keep clear of moving parts during testing.
+- `;M` runs a synced sequence by its subroutine number, or moves servos through the Booster.
+- `@A` plays a library sequence by its Trigger.
+- `@F` plays a flourish on the panels.
+- `@LOCK` and `@UNLOCK` lock channels out and release them.
 
 ## Troubleshooting
 
-### Maestro Not Detected
+**Maestro not detected.** Check the USB connection and try a different port. Check the Maestro has power (its LED should be on). Press **Refresh** beside the **Device** list.
 
-- Check the USB connection and try a different port.
-- Verify the Maestro has power (its LED should be on).
-- Refresh the device list with **Refresh**.
+**Servos don't move.** Check the servo power supply. Check the channel is enabled (the **●** button) and in Servo mode. If a **Serial Mode Issue** banner is showing, press **Fix Now**. Check the channel isn't locked out: a locked channel's slider is greyed out.
 
-### Servos Not Moving
+**Movement is jerky.** Increase the acceleration value for smoother motion. Check for mechanical binding and that the power supply is adequate.
 
-- Check the servo power supply.
-- Verify the channel is not disabled and is in Servo mode.
-- Check the serial mode — use **Fix Now** if the Serial Mode Alert appears.
+**A channel can't take a pattern.** It must be in **Servo** or **Servo Multiplied** mode with a valid **Min** and **Max**. Set them in the channel's settings.
 
-### Jerky Movement
+**A `;M` trigger or passthrough does nothing.** Check the sequence is ticked **Sync**, synced, and that you are using the number in its badge. Check the Maestro is in **USB Dual Port** mode. Check the **WCB link baud** in WCB Control matches the WCB serial port's baud. See [[Automating-with-WCB-Commands]].
 
-- Increase the acceleration value for smoother motion.
-- Check for mechanical binding.
-- Verify the power supply is adequate.
+**A trigger (`@A`) does nothing.** Check **Enable stream triggers** is ticked and the status line shows a listener. If it says no always-on listener is running, use **Set up always-on**.
 
-### Generated Channels Can't Be Animated
+**A locked channel still moves.** A synced sequence started with `;M` ignores lockouts. Start it with its Trigger instead.
 
-- A channel must be in **Servo** or **Servo Multiplied** mode with a valid **Min/Max** range
-  to appear as eligible in Generate. Set the range in **Servo Control** → expanded channel view.
+**The sync badge shows pending changes, MODIFIED or NEW.** Press **Sync to Device**, with the Maestro connected.
 
-### `;M` Trigger or Passthrough Does Nothing
+## Related pages
 
-- Confirm the sequence is synced to the device and you are using the correct subroutine index.
-- Confirm the Maestro is in **USB Dual Port** serial mode (triggers and passthrough only work
-  in that mode).
-- Confirm the **WCB link baud** control on the Maestro tab matches your WCB S-port baud. If
-  they differ, triggers and passthrough are silently garbled (see [WCB link baud](#wcb-link-baud)).
-
-### Sync Issues
-
-- If the sync badge shows MODIFIED or NEW, click **Sync to Device** to update the controller.
-- Ensure the Maestro is connected before syncing.
-
-## Related Pages
-
-- [[Config-Tab]] — enable the Maestro feature
-- [[Cantina-Studio]] — music-synced servo animation
-- [[USB-Devices-Tab]] — view connected devices
-- [[WCB-Tab]] — relay `;M` triggers over a WCB
+- [[Config-Tab]]: switch on the Maestro feature
+- [[Automating-with-WCB-Commands]]: `;M`, `@A`, `@F`, `@LOCK` and `@UNLOCK`
+- [[Cantina-Studio]]: music-synced servo animation
+- [[USB-Devices-Tab]]: see connected devices
+- [[WCB-Tab]]: wire and set up a WCB
+- [[Multi-Booster-Droids]]: set up several Boosters in one droid
