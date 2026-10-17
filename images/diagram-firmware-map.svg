@@ -7,118 +7,118 @@
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6E7781"/></marker>
 </defs>
 <!-- links -->
-<path d="M 340 137 L 597 137" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 219 L 597 219" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 301 L 597 301" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 383 L 597 383" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 465 L 597 465" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 547 L 597 547" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 629 L 597 629" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 711 L 597 711" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 793 L 597 793" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 875 L 597 875" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 340 957 L 597 957" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 137 L 549 137" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 219 L 549 219" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 301 L 549 301" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 383 L 549 383" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 465 L 549 465" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 547 L 549 547" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 629 L 549 629" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 711 L 549 711" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 793 L 549 793" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 875 L 549 875" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320 957 L 549 957" fill="none" stroke="#6E7781" stroke-width="1.5" marker-end="url(#arrow)"/>
 <!-- link labels -->
-<rect x="393.2" y="128.0" width="153.7" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="141" font-size="12" text-anchor="middle" fill="#1F2328">the Booster's WCB Wizard</text>
-<rect x="393.3" y="210.0" width="153.4" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="223" font-size="12" text-anchor="middle" fill="#1F2328">you: wired once, then WiFi</text>
-<rect x="395.3" y="292.0" width="149.4" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="305" font-size="12" text-anchor="middle" fill="#1F2328">you: USB once, then WiFi</text>
-<rect x="392.5" y="374.0" width="155.0" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="387" font-size="12" text-anchor="middle" fill="#1F2328">the Booster's Firmware tab</text>
-<rect x="454.3" y="456.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="469" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
-<rect x="454.3" y="538.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="551" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
-<rect x="454.3" y="620.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="633" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
-<rect x="454.3" y="702.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="715" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
-<rect x="454.3" y="784.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="797" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
-<rect x="422.7" y="866.0" width="94.7" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="879" font-size="12" text-anchor="middle" fill="#1F2328">comes installed</text>
-<rect x="427.3" y="948.0" width="85.4" height="18" rx="4" fill="#F6F8FA"/>
-<text x="470" y="961" font-size="12" text-anchor="middle" fill="#1F2328">the App Store</text>
+<rect x="359.2" y="128.0" width="153.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="141" font-size="12" text-anchor="middle" fill="#1F2328">the Booster's WCB Wizard</text>
+<rect x="359.3" y="210.0" width="153.4" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="223" font-size="12" text-anchor="middle" fill="#1F2328">you: wired once, then WiFi</text>
+<rect x="361.3" y="292.0" width="149.4" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="305" font-size="12" text-anchor="middle" fill="#1F2328">you: USB once, then WiFi</text>
+<rect x="358.5" y="374.0" width="155.0" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="387" font-size="12" text-anchor="middle" fill="#1F2328">the Booster's Firmware tab</text>
+<rect x="420.3" y="456.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="469" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="420.3" y="538.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="551" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="420.3" y="620.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="633" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="420.3" y="702.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="715" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="420.3" y="784.0" width="31.3" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="797" font-size="12" text-anchor="middle" fill="#1F2328">you</text>
+<rect x="388.7" y="866.0" width="94.7" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="879" font-size="12" text-anchor="middle" fill="#1F2328">comes installed</text>
+<rect x="393.3" y="948.0" width="85.4" height="18" rx="4" fill="#F6F8FA"/>
+<text x="436" y="961" font-size="12" text-anchor="middle" fill="#1F2328">the App Store</text>
 <!-- boards -->
-<rect x="40" y="104" width="300" height="66" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
-<text x="190" y="133.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
-<text x="190" y="151.5" font-size="12" text-anchor="middle" fill="#1F2328">hardware 1.0, 2.1/2.3/2.4, 3.1/3.2</text>
-<rect x="600" y="104" width="560" height="66" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
-<text x="880" y="125.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware 7.0.1</text>
-<text x="880" y="143.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/greghulette/Wireless_Communication_Board-WCB</text>
-<text x="880" y="159.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Greg Hulette</text>
-<rect x="40" y="186" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="190" y="215.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HoloFan radio</text>
-<text x="190" y="233.5" font-size="12" text-anchor="middle" fill="#1F2328">ESP32-C2 in a Pixel Arc Atom PRO</text>
-<rect x="600" y="186" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="880" y="207.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-HoloFan</text>
-<text x="880" y="225.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-HoloFan</text>
-<text x="880" y="241.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. The fan's LED/SD controller keeps its own.</text>
-<rect x="40" y="268" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="190" y="297.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HoloLifter</text>
-<text x="190" y="315.5" font-size="12" text-anchor="middle" fill="#1F2328">SparkFun ESP32 Thing Plus</text>
-<rect x="600" y="268" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="880" y="289.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-HoloLifter</text>
-<text x="880" y="307.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-HoloLifter</text>
-<text x="880" y="323.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook</text>
-<rect x="40" y="350" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="190" y="379.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">SHADOW</text>
-<text x="190" y="397.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
-<rect x="600" y="350" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="880" y="371.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-SHADOW-C2B5</text>
-<text x="880" y="389.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-SHADOW-C2B5</text>
-<text x="880" y="405.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. A port of vint43's SHADOW+MD (from KnightShade's SHADOW).</text>
-<rect x="40" y="432" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="190" y="461.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">R-Series logic engine</text>
-<text x="190" y="479.5" font-size="12" text-anchor="middle" fill="#1F2328">ESP32</text>
-<rect x="600" y="432" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="880" y="453.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-RSeriesLogics</text>
-<text x="880" y="471.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-RSeriesLogics</text>
-<text x="880" y="487.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of WLogicEngine32 by Paul Murphy and Mimir Reynisson (Rimim).</text>
-<rect x="40" y="514" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="190" y="543.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">PSI Pro</text>
-<text x="190" y="561.5" font-size="12" text-anchor="middle" fill="#1F2328">Pro Micro (ATmega32U4)</text>
-<rect x="600" y="514" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="880" y="535.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-PSIPro</text>
-<text x="880" y="553.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-PSIPro</text>
-<text x="880" y="569.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of nhutchison/PSIPro (Neil Hutchison).</text>
-<rect x="40" y="596" width="300" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="190" y="625.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">FlthyHPs holoprojectors</text>
-<text x="190" y="643.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
-<rect x="600" y="596" width="560" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
-<text x="880" y="617.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-FlthyHPs</text>
-<text x="880" y="635.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-FlthyHPs</text>
-<text x="880" y="651.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of ryan-sondgeroth/FlthyHPs (Ryan Sondgeroth).</text>
-<rect x="40" y="678" width="300" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
-<text x="190" y="707.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">CHiRP</text>
-<text x="190" y="725.5" font-size="12" text-anchor="middle" fill="#1F2328">Pi Pico 2</text>
-<rect x="600" y="678" width="560" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
-<text x="880" y="699.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">CHiRP firmware</text>
-<text x="880" y="717.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/joymonkey/CHIRP</text>
-<text x="880" y="733.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Paul Murphy (joymonkey)</text>
-<rect x="40" y="760" width="300" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
-<text x="190" y="789.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HCR Vocalizer</text>
-<text x="190" y="807.5" font-size="12" text-anchor="middle" fill="#1F2328">Teensy 4.1</text>
-<rect x="600" y="760" width="560" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
-<text x="880" y="781.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Astromech Vocalizer V5</text>
-<text x="880" y="799.5" font-size="12" text-anchor="middle" fill="#1F2328">From Human-Cyborg Relations. You give the Booster your pitch's .hex:</text>
-<text x="880" y="815.5" font-size="12" text-anchor="middle" fill="#1F2328">File Access mode swaps in DroidNet's SD firmware, HCR mode puts yours back.</text>
-<rect x="40" y="842" width="300" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
-<text x="190" y="871.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Pololu Maestro</text>
-<text x="190" y="889.5" font-size="12" text-anchor="middle" fill="#1F2328">Micro 6 or Mini 12, 18, 24</text>
-<rect x="600" y="842" width="560" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
-<text x="880" y="863.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Pololu's own firmware</text>
-<text x="880" y="881.5" font-size="12" text-anchor="middle" fill="#1F2328">From Pololu</text>
-<text x="880" y="897.5" font-size="12" text-anchor="middle" fill="#1F2328">Nothing to install</text>
-<rect x="40" y="924" width="300" height="66" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="2"/>
-<text x="190" y="953.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">iPhone or iPad</text>
-<text x="190" y="971.5" font-size="12" text-anchor="middle" fill="#1F2328">for Comlink</text>
-<rect x="600" y="924" width="560" height="66" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="2"/>
-<text x="880" y="945.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Droidnet Comlink</text>
-<text x="880" y="963.5" font-size="12" text-anchor="middle" fill="#1F2328">App Store</text>
-<text x="880" y="979.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook</text>
+<rect x="40" y="104" width="280" height="66" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
+<text x="180" y="133.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">WCB</text>
+<text x="180" y="151.5" font-size="12" text-anchor="middle" fill="#1F2328">hardware 1.0, 2.1/2.3/2.4, 3.1/3.2</text>
+<rect x="552" y="104" width="608" height="66" rx="8" fill="#FFF8C5" stroke="#9A6700" stroke-width="2"/>
+<text x="856" y="125.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Greg Hulette's WCB firmware 7.0.1</text>
+<text x="856" y="143.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/greghulette/Wireless_Communication_Board-WCB</text>
+<text x="856" y="159.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Greg Hulette</text>
+<rect x="40" y="186" width="280" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="180" y="215.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HoloFan radio</text>
+<text x="180" y="233.5" font-size="12" text-anchor="middle" fill="#1F2328">ESP32-C2 in a Pixel Arc Atom PRO</text>
+<rect x="552" y="186" width="608" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="856" y="207.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-HoloFan</text>
+<text x="856" y="225.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-HoloFan</text>
+<text x="856" y="241.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. The fan's LED/SD controller keeps its own.</text>
+<rect x="40" y="268" width="280" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="180" y="297.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HoloLifter</text>
+<text x="180" y="315.5" font-size="12" text-anchor="middle" fill="#1F2328">SparkFun ESP32 Thing Plus</text>
+<rect x="552" y="268" width="608" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="856" y="289.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-HoloLifter</text>
+<text x="856" y="307.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-HoloLifter</text>
+<text x="856" y="323.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook</text>
+<rect x="40" y="350" width="280" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="180" y="379.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">SHADOW</text>
+<text x="180" y="397.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
+<rect x="552" y="350" width="608" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="856" y="371.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-SHADOW-C2B5</text>
+<text x="856" y="389.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-SHADOW-C2B5</text>
+<text x="856" y="405.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. A port of vint43's SHADOW+MD (from KnightShade's SHADOW).</text>
+<rect x="40" y="432" width="280" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="180" y="461.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">R-Series logic engine</text>
+<text x="180" y="479.5" font-size="12" text-anchor="middle" fill="#1F2328">ESP32</text>
+<rect x="552" y="432" width="608" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="856" y="453.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-RSeriesLogics</text>
+<text x="856" y="471.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-RSeriesLogics</text>
+<text x="856" y="487.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of WLogicEngine32 by Paul Murphy (joymonkey) and Mimir Reynisson (Rimim).</text>
+<rect x="40" y="514" width="280" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="180" y="543.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">PSI Pro</text>
+<text x="180" y="561.5" font-size="12" text-anchor="middle" fill="#1F2328">Pro Micro (ATmega32U4)</text>
+<rect x="552" y="514" width="608" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="856" y="535.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-PSIPro</text>
+<text x="856" y="553.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-PSIPro</text>
+<text x="856" y="569.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of nhutchison/PSIPro (Neil Hutchison).</text>
+<rect x="40" y="596" width="280" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="180" y="625.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">FlthyHPs holoprojectors</text>
+<text x="180" y="643.5" font-size="12" text-anchor="middle" fill="#1F2328">Arduino Mega ADK</text>
+<rect x="552" y="596" width="608" height="66" rx="8" fill="#DAFBE1" stroke="#1A7F37" stroke-width="2"/>
+<text x="856" y="617.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">DroidNet-FlthyHPs</text>
+<text x="856" y="635.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/travisccook/DroidNet-FlthyHPs</text>
+<text x="856" y="651.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook. Fork of ryan-sondgeroth/FlthyHPs (Ryan Sondgeroth).</text>
+<rect x="40" y="678" width="280" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="180" y="707.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">CHiRP</text>
+<text x="180" y="725.5" font-size="12" text-anchor="middle" fill="#1F2328">Pi Pico 2</text>
+<rect x="552" y="678" width="608" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="856" y="699.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">CHiRP firmware</text>
+<text x="856" y="717.5" font-size="12" text-anchor="middle" fill="#1F2328">github.com/joymonkey/CHIRP</text>
+<text x="856" y="733.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Paul Murphy (joymonkey)</text>
+<rect x="40" y="760" width="280" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="180" y="789.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">HCR Vocalizer</text>
+<text x="180" y="807.5" font-size="12" text-anchor="middle" fill="#1F2328">Teensy 4.1</text>
+<rect x="552" y="760" width="608" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="856" y="781.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Astromech Vocalizer V5</text>
+<text x="856" y="799.5" font-size="12" text-anchor="middle" fill="#1F2328">From Human-Cyborg Relations. You give the Booster your pitch's .hex:</text>
+<text x="856" y="815.5" font-size="12" text-anchor="middle" fill="#1F2328">File Access mode swaps in DroidNet's SD firmware, HCR mode puts yours back.</text>
+<rect x="40" y="842" width="280" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="180" y="871.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Pololu Maestro</text>
+<text x="180" y="889.5" font-size="12" text-anchor="middle" fill="#1F2328">Micro 6 or Mini 12, 18, 24</text>
+<rect x="552" y="842" width="608" height="66" rx="8" fill="#EAEEF2" stroke="#57606A" stroke-width="2"/>
+<text x="856" y="863.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Pololu's own firmware</text>
+<text x="856" y="881.5" font-size="12" text-anchor="middle" fill="#1F2328">From Pololu</text>
+<text x="856" y="897.5" font-size="12" text-anchor="middle" fill="#1F2328">Nothing to install</text>
+<rect x="40" y="924" width="280" height="66" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="2"/>
+<text x="180" y="953.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">iPhone or iPad</text>
+<text x="180" y="971.5" font-size="12" text-anchor="middle" fill="#1F2328">for Comlink</text>
+<rect x="552" y="924" width="608" height="66" rx="8" fill="#FBEFFF" stroke="#8250DF" stroke-width="2"/>
+<text x="856" y="945.5" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F2328">Droidnet Comlink</text>
+<text x="856" y="963.5" font-size="12" text-anchor="middle" fill="#1F2328">App Store</text>
+<text x="856" y="979.5" font-size="12" text-anchor="middle" fill="#1F2328">Maintainer: Travis Cook</text>
 <!-- heading and key -->
 <text x="32" y="44" font-size="22" font-weight="bold" text-anchor="start" fill="#1F2328">Firmware map</text>
 <text x="32" y="68" font-size="13" text-anchor="start" fill="#1F2328">Which firmware each board runs, where it comes from, and who puts it on.</text>
