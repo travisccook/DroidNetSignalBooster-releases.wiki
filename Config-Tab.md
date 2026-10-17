@@ -179,7 +179,7 @@ See [[Updating]] for the full process.
 Shows how much space is free and a bar of what is using it: **Revert copies**, **Waiting for a card**, **Display videos and photos**, **Cantina songs**, **HCR backups** and **Everything else**.
 
 - **Revert copies**: when you replace a file with a cropped version in the crop editor, the original is kept here until you delete it. DroidNet never deletes one by itself. Each row has **Revert** and **Delete**; **Delete all revert copies** clears them (see [[Media-Editor]]).
-- **Waiting for a card**: sounds sent to CHiRP outside SD Mode, and sounds in the HCR tab's Sounds list, wait here until they go on the card. Put them on from the CHiRP tab or, in File Access mode, the HCR tab. Each row has a **Delete**.
+- **Waiting for a card**: sounds sent to CHiRP outside SD Mode, and sounds in the HCR tab's Sounds list, wait here until they go on the card. Put them on from the CHiRP tab or, in File Access mode, the HCR tab. Each row has a **Delete**, and afterwards a message says how much it freed ("Freed …"). The sizes of the rows add up to the total in the bar.
 
 ### System Reboot
 

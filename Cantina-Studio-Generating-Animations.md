@@ -21,7 +21,7 @@ As soon as the song loads, Cantina Studio builds the animation without you press
 
 If no panel is enabled yet, it opens **⚙ Setup** instead so you can enable some (see [[Cantina-Studio-Sessions-and-Library]]).
 
-The song strip then shows the song's length, **BPM**, time signature, **beats** and **frames**. The **ⓘ** button next to them lists **Confidence**, **Beats found by**, **Energy measured by** and **Animation length**.
+The song strip then shows the song's length, **BPM**, time signature, **beats** and **frames**. The **ⓘ** button next to them lists **Confidence**, **Beats found by**, **Energy measured by** and **Animation length**. **Energy measured by** reads **librosa** or **client** (basic in-browser detection). It reads **uniform** when every beat measured the same energy, for example a silent, constant or very short song. Cantina Studio then warns "Every beat has the same energy (a silent or very short song), so energy won't vary the animation."
 
 ### Load from HCR / CHiRP
 
@@ -91,7 +91,7 @@ Click a section's label on the waveform to open its editor.
 
 ### Per-group settings
 
-The Animation track has one row per panel group, with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
+The Animation track has one row per panel group your droid's panels use (a group no panel uses is not listed, in the track or in the group editor), with the group's name at the start of each section. Click a group's label to give that group its own pattern in that section. The label also has a dice button, which re-rolls just that group, and a lock button, which keeps it.
 
 The group editor has **Pattern**, **Mood**, **Speed** and **Range**, plus:
 

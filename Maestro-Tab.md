@@ -43,7 +43,7 @@ The Maestro tab is **off until you switch it on** in **Config → Features → O
 3. Open the **Maestro** tab. Pick the Maestro in the **Device** list, pressing **Refresh** if it isn't there. It connects when you select it. If nothing is found the tab says **No Maestro detected**.
 4. Check the serial mode (below). Press **Disconnect** whenever you are done.
 
-The device info bar shows the **Model**, **Firmware** and **Serial** of the connected Maestro, and a sync badge: **Not synced**, **N changes pending** or **Synced** with how long ago.
+The device info bar shows the **Model** and **Serial** of the connected Maestro, and its **Firmware** when a version is known (the item is hidden otherwise), and a sync badge: **Not synced**, **N changes pending** or **Synced** with how long ago.
 
 ### Serial mode
 
@@ -114,7 +114,7 @@ A locked channel stays still against everything the Booster sends it: flourishes
 - Press the padlock in a channel's Actions to lock or unlock it. A locked channel's slider and center button are greyed out, and a note appears above the table.
 - Lockouts are saved per Maestro.
 - A synced sequence that a WCB starts with `;M` ignores lockouts. To keep a lock, give the sequence a **Trigger** and start it with that instead. The note above the table says the same.
-- The `@LOCK` and `@UNLOCK` tokens do the same from a WCB. See [[Automating-with-WCB-Commands]].
+- The `@LOCK` and `@UNLOCK` tokens do the same from a WCB. The number they use to name this Maestro is shown under the Servo Control channels as "Device number for @LOCK / @UNLOCK tokens: N" (it shows "unknown" if it can't be read, and the line is hidden if the Booster's lockouts service doesn't know the selected Maestro). See [[Automating-with-WCB-Commands]].
 - A library sequence's **Guard** box is the other half: while the Booster plays that sequence, flourishes leave its Maestro alone. Use it for deploy and retract routines.
 
 ### Animation Editor

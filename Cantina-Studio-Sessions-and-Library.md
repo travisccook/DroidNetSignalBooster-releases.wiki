@@ -39,9 +39,9 @@ The session controls sit at the top of the page:
 - A dot beside it shows you have unsaved changes.
 - **Save** saves the session (`Ctrl`+`S`). It is greyed out until a song is loaded, and again once there is nothing new to save.
 
-The first **Save** of a new session asks for a name, with the song's file name suggested, and stores a copy of the song with it. After that, **Save** updates the session in place. **Save as…** (`Ctrl`+`Shift`+`S`) saves a new, separate session and leaves the original alone. For a session that already has a name it suggests that name with "(copy)" added. If the name is taken it asks before overwriting.
+The first **Save** of a new session asks for a name, with the song's file name suggested, and stores a copy of the song with it. After that, **Save** updates the session in place. When a song was added to a session that opened without one, or swapped with **Replace Audio**, **Save** puts the song into the same session, with the same name and no "(copy)". While the song uploads, the button reads **Saving…**. If the upload fails (for example the card is full), Cantina Studio says "Failed to save", the session keeps its old song and work on the Booster, and the new song stays marked unsaved so you can press **Save** again. **Save as…** (`Ctrl`+`Shift`+`S`) saves a new, separate session and leaves the original alone. For a session that already has a name it suggests that name with "(copy)" added. If the name is taken it asks before overwriting.
 
-Cantina Studio also saves an already-saved session by itself about every 30 seconds while it has unsaved changes.
+Cantina Studio also saves an already-saved session by itself about every 30 seconds while it has unsaved changes. It does not auto-save while a newly added or replaced song is waiting for **Save**: the unsaved dot stays on, its tooltip reads "Unsaved: the song is not on the Booster yet. Save to store it with the session.", and leaving or reloading the page asks first.
 
 **New session** starts an empty project, and asks first if you have unsaved changes.
 
@@ -108,7 +108,7 @@ Going the other way, **✂ Crop** opens the crop editor, which can send a croppe
 
 **Crop is missing.** It appears only for a saved session whose song is on the Booster. Save first.
 
-**"Audio file missing" when opening a session.** The session opens without its song, and its beats and animation are kept but can't play. Don't load a song into it: Cantina Studio builds a new animation in place of the saved one, and auto-save stores that over the session within 30 seconds.
+**"Audio file missing" when opening a session.** The session opens without its song, and its beats and animation are kept but can't play. Load the song (**Load Song**, drop it on the timeline, or **Load from HCR / CHiRP**). If it is the same length as the saved song (within half a second), the session keeps its beats, sections, animation and channel locks, and Cantina Studio says "Song added. The session keeps its beats and animation; save to store the song with it." If the length differs, or the session didn't record one, a **Keep This Session's Work?** dialog names both lengths and offers **Keep Work** (the default), **Replace Work** (new beats and animation for this song) or **Cancel** (nothing changes). Then press **Save** (or **Save to Library**): the song goes back into the same session, with the same name. Until then auto-save waits, and **Crop** appears after the save. Adding a song to a library sequence opened as frames only asks the same question; **Keep Work** keeps its frames with the song.
 
 **Opening a session warns that servo settings changed.** The animation still holds the old travel and groups. Press **🎲 Re-roll…** or use a section tool to rebuild it with the Maestro's current settings.
 
