@@ -31,7 +31,7 @@ Raspberry Pi Imager opens `.img.zip` files directly — no manual unzip required
 1. Download and install [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
 2. Click **Choose OS** → **Use custom** → Select the downloaded `.img.zip` file.
 3. Click **Choose Storage** → Select your SD card.
-4. Click **Write** (or the gear icon first to set any advanced options).
+4. Click **Write**.
 
 <!-- screenshot:rpi-imager-custom-image - DEFERRED: third-party Raspberry Pi Imager desktop app; no local dev source. Capture manually from the real app if desired. -->
 
@@ -91,28 +91,31 @@ The first boot takes longer than normal because the device:
 ## Multiple Devices and Names
 
 A new Booster is called `droidnet`, so it answers at `droidnet.local`. If you are running more than one Signal Booster
-on the same network, a Booster that finds `droidnet` already taken on its first boot picks the next free name:
-`droidnet-02`, then `droidnet-03`, and so on, and keeps that name on later boots. This changes the address
-(`droidnet-02.local`) but not the AP SSID, which is always the MAC-derived `DroidNet-XXXX`.
+on the same network, a Booster still called `droidnet` that finds another device using that name takes the next free
+name: `droidnet-02`, then `droidnet-03`, and so on, and keeps it. This can happen on first boot, or later when the
+Booster joins a network where the name is taken. The first Booster on the network keeps `droidnet`. A name you chose
+yourself is never renumbered this way. The new name changes the address (`droidnet-02.local`) but not the hotspot's
+name, which is `DroidNet-XXXX` unless you changed it in Config.
 
 To give a Booster a name of your own, open **Config → Network → Device Name**, type a name (up to 32 letters, numbers
 and hyphens), and click **Update Name**. A dialog tells you the new address and that the old one stops working, so
-bookmarks and the other Boosters in your droid may need updating. **Reset Default** goes back to the automatic name.
+bookmarks and the other Boosters in your droid may need updating. If another device already uses that name, the Booster takes `<name>-02` instead, so read the message after renaming:
+it shows the address to use. **Reset Default** goes back to the automatic name.
 Give each Booster a unique name so the addresses stay predictable. See [[Network-Modes]] and
 [[Multi-Booster Droids|Multi-Booster-Droids]] for more.
 
-### If a Booster answers as `droidnet-2.local`
+### If a Booster answers as `<name>-2.local`
 
-Sometimes the Booster's network software renames the Booster itself to `droidnet-2.local` just after it joins your
+Sometimes the Booster's network software renames the Booster itself to `<name>-2.local` (for example `droidnet-2.local`) just after it joins your
 WiFi, even though nothing else is using the name. DroidNet watches for this: when the name stays wrong, it sets it back
-automatically within a minute or so, and you do not have to do anything.
+automatically within about two minutes, and you do not have to do anything.
 
 If another device on the network really does answer to the same name, DroidNet leaves it alone. The Booster keeps
 answering at the `-2` name, and its card on the **Droid** tab shows a **Name in use** badge. Hover over the badge to
 see the other device's address. Rename one of the two devices in **Config → Network → Device Name** to clear it.
 
 On the Droid tab, a Booster that you saved earlier but that is now offline can show **Now answers as** and a name. That
-means its address now belongs to a device with another name. If you renamed the Booster, remove the old entry.
+means its address now belongs to a device with another name. If you renamed the Booster, remove the old entry with **Remove from list**.
 
 ## SSH Access (Advanced)
 
@@ -135,8 +138,10 @@ common issues.
 - **Web page won't load** — Ensure you are connected to `DroidNet-XXXX` (not your home
   network), then try `http://192.168.4.1` (not HTTPS). Clear your browser cache or try an
   incognito window.
-- **Device answers as `droidnet-02.local` or `droidnet-2.local`** — Either a second device on the same network
-  claimed the `droidnet` name first, or the Booster renamed itself briefly. See
+- **Device answers as `droidnet-02.local`** — A second device on the same network claimed the `droidnet` name
+  first, so this Booster took the next free name.
+- **Device answers as `droidnet-2.local`** — The Booster's network software renamed it briefly, and DroidNet puts the
+  name back, or another device really uses the name. See
   [Multiple Devices and Names](#multiple-devices-and-names) above.
 
 See [[Troubleshooting]] for more help.

@@ -25,7 +25,7 @@ from GitHub):
 3. When the 3.0 update is shown, click **Update Now** and confirm.
 
 The Booster downloads the full package, applies it in place, and restarts. Your SD card does not need to be removed or
-re-flashed, and you will be running DroidNet 3.0 after the restart. See [[Whats New in 3.0|Whats-New-in-3.0]] for what
+re-flashed, and you will be running DroidNet 3.0 after the restart. See [[What's New in 3.0|Whats-New-in-3.0]] for what
 changed.
 
 > **No internet on the Booster?** You can still update offline: download the `droidnet-update-3.0.0.zip` package from
@@ -43,7 +43,7 @@ Mode with internet access). When a new version is found:
 2. An **Update Available** banner appears inside the System Update card showing the new version
    number, your current version, the download size and release date when known, and an inline **What's new**
    changelog pulled from the published release.
-3. Two buttons appear: **Update Now** and **Dismiss**. A link under the banner takes you to the Droid tab to update
+3. Two buttons appear: **Update Now** and **Dismiss**. A link in the banner takes you to the Droid tab to update
    every Booster in the droid.
 
 > **Note:** The device must be in Client Mode with an active internet connection for automatic or
@@ -78,8 +78,8 @@ When an update banner is showing:
    Refresh the page to load the updated interface.
 
 The entire process — download, verification, backup, apply, and service restart — happens on the
-device. You do not need to stay on the page, but leaving it will stop the live console output (the
-update continues in the background).
+device. Stay on the page until the download finishes and Update Output shows "Installation started". After
+that the update carries on even if you leave.
 
 ### Manual Upload
 
@@ -88,7 +88,7 @@ Use this path when your device has no internet access:
 1. Download the update package (`.zip`) from the
    [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases).
 2. In **Config** → **System** → **System Update**, click the **Manual Update** disclosure to expand it.
-3. Click **Upload Package** and select the `.zip` file.
+3. Choose the `.zip` file in the **Upload Package** field.
 4. Click **Upload Update**.
 5. Confirm the dialog — the device will restart after the update is applied.
 
@@ -123,7 +123,7 @@ Checking needs an internet connection (Client mode). An update is only installed
 A browser tab can keep showing the old page after the Booster updates, for example a tab left open or restored by your
 browser. When a page is older than the Booster, a bar appears at the bottom of the page: **This page is out of date**,
 with a **Reload now** button. It never reloads by itself, because the page may hold unsaved work. Click **Reload now**
-when you are ready. After a successful update, the Update Output console also offers **Reload now**.
+when you are ready. After a successful update, the System Update card also offers **Reload now**.
 
 ## Rollback on Failure
 
@@ -140,7 +140,7 @@ version is actually running. See [[Troubleshooting]] for further guidance.
 
 | Symptom | Likely cause | What to do |
 |---------|-------------|------------|
-| Check returns "Failed to connect to update server" | Device is in AP Mode or has no internet | Switch to Client Mode and connect to WiFi before checking. See [[Network-Modes]]. |
+| Check says "Couldn't reach the update server" and opens **Manual Update** | Device is in AP Mode or has no internet | Switch to Client Mode and connect to WiFi before checking, or install a package under Manual Update. See [[Network-Modes]]. |
 | "You are running the latest version" shown | You are on the latest release | No action needed. |
 | Download fails partway | Insufficient disk space or intermittent connection | Check available disk on the Dashboard, then retry. |
 | Update Output shows "Services unhealthy after update" | A required service did not start | The backup is retained. Check the full Update Output log for the failing service name, then contact support. |
