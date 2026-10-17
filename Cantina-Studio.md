@@ -93,7 +93,7 @@ Two things connect Cantina Studio to WCB commands:
 
 **Beat detection fails or is slow.** If **Signal Booster** detection fails, Cantina Studio says so and falls back to basic in-browser detection. On a device with little memory, a large song can make **On-Device** detection slow or fail, and Cantina Studio warns you first. Try a shorter song, or choose **Signal Booster**. See [[Cantina-Studio-Generating-Animations]].
 
-**A session opens without its song.** Cantina Studio says "Audio file missing -- loading session without audio". The session's beats and animation are there, but it can't play. Load the song (**Load Song**, drop it on the timeline, or **Load from HCR / CHiRP**). If it is the same length as the saved song (within half a second), the session keeps its beats, sections, animation and channel locks. If the length differs, a **Keep This Session's Work?** dialog offers **Keep Work**, **Replace Work** or **Cancel**. Then press **Save** to store the song with the session. See [[Cantina-Studio-Sessions-and-Library]].
+**A session opens without its song.** Cantina Studio says "Audio file missing -- loading session without audio". The session's beats and animation are there, but it can't play. Load the song (**Load song ▾**, then **From this computer…** or **From HCR or CHiRP…**, or drop it on the timeline). If it is the same length as the saved song (within half a second), the session keeps its beats, sections, animation and channel locks. If the length differs, a **Keep This Session's Work?** dialog offers **Keep Work**, **Replace Work** or **Cancel**. Then press **Save** to store the song with the session. See [[Cantina-Studio-Sessions-and-Library]].
 
 Fixes for beats, patterns and saving are on the sub-pages below.
 
