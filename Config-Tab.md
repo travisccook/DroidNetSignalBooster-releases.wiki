@@ -38,7 +38,7 @@ See [[Network-Modes]] for when to use each mode.
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Name              | Letters, numbers and hyphens only. The Booster answers at `name.local`, and the Droid tab and the Comlink app show this name |
 | **Update Name**   | Applies the name                                                                                                             |
-| **Reset Default** | Goes back to the automatic name                                                                                              |
+| **Reset Default** | Goes back to the automatic name: `droidnet`, or `droidnet-02`, `droidnet-03` and so on when another device on the network already has it |
 
 Give each Booster in your droid its own name.
 
