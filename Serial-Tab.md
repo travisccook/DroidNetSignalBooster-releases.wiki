@@ -75,7 +75,7 @@ That is the board restarting; see above.
 
 ### "This port is monitored by an always-on WCB listener"
 
-Use **Open in WCB tab**, or turn off always-on for that board in Config → Features → WCB Boards.
+Use **Open in WCB tab**, or turn off always-on for that board in Config → Features → WCB Boards and restart the Booster. The listener keeps the port until the restart: the row says **Stops after a restart**, and **Reboot now** is in the card.
 
 ### Writes are refused
 

@@ -138,7 +138,7 @@ Tick each USB device that is a WCB: it then shows in the WCB tab and in the Maes
 - **Always-on** keeps a WCB's serial link open in the background. Stream triggers, the Victron responder and the SHADOW button map need it. Once on, a baud rate selector appears for that board.
 - Each board shows its state: **Running** (with uptime and traffic), **Paused: WCB Wizard connected**, **Listener not connected**, **Starts after a restart** or **Stops after a restart** when a change waits for the next restart, and "Running at N baud · M after a restart" when only the baud rate waits. Listeners only start and stop at boot.
 - The badge at the top shows how many listeners are running; **Reload** refreshes the list.
-- Always-on is tied to the USB port. Keep each WCB in the same port; if you move one, turn always-on on again for its new port and **Forget** the old one.
+- Always-on is tied to the USB port. Keep each WCB in the same port; if you move one, turn always-on on again for its new port, **Forget** the old one, and restart the Booster.
 
 A listener that cannot attach to its device (unplugged, moved to another port, or a port the Maestro or HCR now uses) raises a **WCB always-on attention needed** banner at the top of every page. **Fix always-on settings** jumps here, where the problem entries are listed first with a **Forget** button.
 

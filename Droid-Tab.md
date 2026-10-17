@@ -112,7 +112,7 @@ It reads one WCB that is plugged into this Booster, only when you open the Droid
 
 What it needs:
 
-- a WCB plugged into this Booster with **always-on** turned on for it, in **Config → Features → WCB Boards** (see [[WCB-Tab]]). A Booster with no WCB asks another Booster in the droid instead.
+- a WCB plugged into this Booster with a running always-on listener: **Always-on** turned on for it in **Config → Features → WCB Boards** (see [[WCB-Tab]]), and the Booster restarted since. A Booster with no WCB asks another Booster in the droid instead.
 - WCB firmware that has WDP, which is 6.2 or later. The WCB firmware DroidNet ships is Greg Hulette's 7.0.1. Older firmware says it does not know the command.
 - WDP switched on in the WCB. If it is off, the card says so and names the command that turns it on (`?WDP,ON`).
 

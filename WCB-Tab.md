@@ -38,10 +38,10 @@ The tab is **off until you switch it on**. Turn on **WCB Management** in **Confi
 
 1. Turn on **WCB Management** in **Config → Features → Optional Features**.
 2. On the **WCB Boards** card in **Config → Features**, tick each USB device that is a WCB. Only ticked devices appear in this tab's **WCB Device** list. If none is ticked, the tab shows **Mark a board in Config**.
-3. Switch on **Always-on** for each board you want backed up, checked by the setup check, or used by stream triggers, the Victron responder or the SHADOW button map. Always-on keeps the board's serial link open in the background so they can share it. Without it, **Backup Now** and scheduled backups do not work for that board. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]].
+3. Switch on **Always-on** for each board you want backed up, checked by the setup check, or used by stream triggers, the Victron responder or the SHADOW button map. Always-on keeps the board's serial link open in the background so they can share it. Without it, **Backup Now** and scheduled backups do not work for that board. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]]. Then restart the Booster, because listeners start only when it boots: the card's **Reboot now** button does it. Until then the board's row reads **Starts after a restart**.
 4. In the tab, pick the board in the **WCB Device** list. The tab connects to it.
 
-Always-on is tied to the USB port the board is plugged into. Keep each WCB in the same port; if you move one, turn always-on on again for its new port and Forget the old one.
+Always-on is tied to the USB port the board is plugged into. Keep each WCB in the same port; if you move one, turn always-on on again for its new port, Forget the old one, and restart the Booster so the new listener starts.
 
 ## Everyday use
 
@@ -107,8 +107,8 @@ A value counter turns amber above 250 characters and red above 500. A value that
 
 The **Configuration Backups** card keeps backups of the whole board configuration on the Booster, not in your browser. Each board has its own list.
 
-- **Backup Now** asks the selected board for its configuration and adds an entry (up to 30 seconds). It needs the board to have **Always-on** switched on; without it the tab reports that backups require an always-on listener.
-- The **Auto** badge shows whether scheduled backups are on and how often. Scheduled backups also run only for boards with **Always-on**. The gear opens **Backup Settings**.
+- **Backup Now** asks the selected board for its configuration and adds an entry (up to 30 seconds). It needs the board's always-on listener to be running: **Always-on** switched on for the board, and the Booster restarted since. Without it the tab reports that backups require an always-on listener.
+- The **Auto** badge shows whether scheduled backups are on and how often. Scheduled backups also run only for boards whose always-on listener is running. The gear opens **Backup Settings**.
 - **Delete Board's Backups** deletes every backup of the selected board and keeps other boards' backups.
 
 **Backup Settings**:
@@ -188,11 +188,11 @@ The baud you register must be the **WCB link baud** of that Maestro in the [[Mae
 
 **The badge says Paused (WCB Wizard).** The Wizard is connected to this board. Disconnect in the [[WCB-Wizard]].
 
-**The tab lost the board after I moved the cable.** Always-on is tied to the USB port. Plug the board back where it was, or turn always-on on again for the new port in Config and Forget the old one.
+**The tab lost the board after I moved the cable.** Always-on is tied to the USB port. Plug the board back where it was, or turn always-on on again for the new port in Config, Forget the old one, and restart the Booster.
 
 **Rows stay highlighted after Update All.** The board refused them, did not answer, or the value cannot be stored (see Stored commands above). The message at the end of Update All names the keys and the reason. Raise the delay slider if the board did not answer.
 
-**Backup Now says backups require an always-on listener.** Switch on **Always-on** for the board on the **WCB Boards** card in Config, then try again.
+**Backup Now says backups require an always-on listener.** Switch on **Always-on** for the board on the **WCB Boards** card in Config and restart the Booster (the row reads **Starts after a restart** until you do, and **Reboot now** is in the card), then try again.
 
 **A backup shows ERROR.** Click **Retry**. If it keeps failing, check that the board answers `?BACKUP` in the Live Output box.
 

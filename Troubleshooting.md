@@ -202,7 +202,7 @@ moved to a different USB port, or the port now belongs to the Maestro.
 
 **Solution:** click **Fix always-on settings**. Rows that need attention come first in **Config → Features → WCB Boards**.
 Plug the board back in, or click **Forget** to clear an entry you no longer use. Always-on is tied to the USB port, so if
-you move a WCB to another port, switch always-on on again for the new port and **Forget** the old one.
+you move a WCB to another port, switch always-on on again for the new port, **Forget** the old one, and reboot the Booster.
 
 ### "HCR in File Access mode" or "Do not power off the droid"
 

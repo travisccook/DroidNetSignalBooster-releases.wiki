@@ -91,7 +91,7 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 | --- | --- |
 | **Tell DroidNet where SHADOW is** | Use **Find SHADOW**, or set the route by hand. |
 | **SHADOW isn't answering** | SHADOW is off, not wired to that serial port, or not running DroidNet-SHADOW-C2B5 (any other SHADOW version never answers). The tab shows the saved copy, read-only. Fix the cause and click **Try again**. Right after a droid power-up the first request can go unanswered once; the Booster retries on its own. |
-| **This Booster's WCB isn't connected** | The WCB's always-on listener isn't running. Plug the WCB in, or check **Config → Features → WCB Boards**. |
+| **This Booster's WCB isn't connected** | The WCB's always-on listener isn't running. Plug the WCB in, or check **Config → Features → WCB Boards**. A listener switched on there starts only after the Booster restarts. |
 | **Paused while the WCB Wizard has WCB 1** | Close the WCB Wizard session. Editing resumes by itself (see [[WCB-Wizard]]). |
 | **This SHADOW can't be remapped live from here** | SHADOW speaks a newer version of the button-map protocol. Update DroidNet. |
 | **Not on WCB 1** on a combo | Create the stored command (the combo's inspector has a **Create `<key>` on WCB 1…** button), or pick another command. |

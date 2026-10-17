@@ -32,7 +32,7 @@ A Booster can listen to up to 4 WCBs on a Pi Zero 2 W and up to 8 on a Pi 3 or P
 
 You can plug in more than one WCB, and with several Boosters in one droid each can host its own WCB. Several Boosters in one droid are covered in [[Multi-Booster Droids|Multi-Booster-Droids]].
 
-Keep each WCB in the same Pi USB port. The always-on setting is tied to the port, so if you move a cable, turn always-on on again for the new port.
+Keep each WCB in the same Pi USB port. The always-on setting is tied to the port, so if you move a cable, turn always-on on again for the new port and reboot the Booster.
 
 ## Telling the Booster which USB device is a WCB
 
