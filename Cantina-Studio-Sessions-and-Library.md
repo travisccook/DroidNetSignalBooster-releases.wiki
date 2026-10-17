@@ -39,7 +39,7 @@ The session controls sit at the top of the page:
 - A dot beside it shows you have unsaved changes.
 - **Save** saves the session (`Ctrl`+`S`). It is greyed out until a song is loaded, and again once there is nothing new to save.
 
-The first **Save** of a new session asks for a name, with the song's file name suggested, and stores a copy of the song with it. After that, **Save** updates the session in place. **Save as…** (`Ctrl`+`Shift`+`S`) saves a new, separate session and leaves the original alone. If the name is taken it asks before overwriting.
+The first **Save** of a new session asks for a name, with the song's file name suggested, and stores a copy of the song with it. After that, **Save** updates the session in place. **Save as…** (`Ctrl`+`Shift`+`S`) saves a new, separate session and leaves the original alone. For a session that already has a name it suggests that name with "(copy)" added. If the name is taken it asks before overwriting.
 
 Cantina Studio also saves an already-saved session by itself about every 30 seconds while it has unsaved changes.
 
@@ -50,7 +50,7 @@ Cantina Studio also saves an already-saved session by itself about every 30 seco
 **Open…** shows your saved sessions. Each row gives the name, the length, the BPM, the number of sections and when it was saved. The session you are in carries an **Open now** badge.
 
 - Type in the filter box to narrow the list by name.
-- Click a row to select it, then **Open**, **Rename** or **Delete**. Double-click a row, or press `Enter`, to open it. **Delete** asks you to confirm.
+- Click a row to select it, then **Open**, **Rename** or **Delete**. Double-click a row, or press `Enter`, to open it. **Delete** asks you to confirm, then permanently removes the session and its saved song. There is no undo.
 
 If the Maestro's servo settings have changed since the song was generated, opening a session tells you which channels differ and suggests regenerating.
 

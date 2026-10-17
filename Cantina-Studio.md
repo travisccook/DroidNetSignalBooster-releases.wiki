@@ -47,16 +47,6 @@ Cantina Studio needs a Maestro with at least one panel set up. It takes its pane
 | Tools row               | Under the timeline: **Beats** (Detect, Tap beat, Clear), **Sections** (Add section at playhead, Detect, One pattern for whole song) and **Serial** (+ Command at playhead). **Regenerate** appears here after you edit sections or beats.                  |
 | Full Animation Overview | Every enabled panel across the whole song, with the playhead and the section markers, at the bottom. It appears once an animation exists.                                                                                                                  |
 
-## Everyday use
-
-1. **Load a song.** Click **Load song ▾** and choose **From this computer…**, or drop an MP3, WAV or OGG file on the timeline. Cantina Studio detects the beats, picks the sections and patterns and builds the animation for you.
-2. **Play it.** Press Play (or `Space`) to hear the song with the playhead running across the timeline. Turn on **Live Preview** to move the real servos as it plays. Press **Stop** to halt, rewind and de-energize the servos.
-3. **Change it.** Re-roll everything with **🎲 Re-roll…**, or click a section's label on the waveform to change just that section. See [[Cantina-Studio-Generating-Animations]].
-4. **Fine-tune.** Fix beats, split or merge sections, hand-edit single frames and attach serial commands. See [[Cantina-Studio-Timeline-and-Editing]].
-5. **Keep it.** **Save** the session to the Booster, **Save to Library** for the Maestro's Sequence Library, or use **Export ▾**. See [[Cantina-Studio-Sessions-and-Library]].
-
-The sun/moon button in the top bar switches between light and dark. Cantina Studio follows your system setting the first time and remembers your choice afterward. The **?** menu has **Getting started** and **Keyboard shortcuts** (also the `?` key).
-
 ## Cantina Studio or the Maestro tab
 
 The Signal Booster has two places to build servo animations.
@@ -69,6 +59,16 @@ The Signal Booster has two places to build servo animations.
 | Audio         | None                                                          | Drives the whole animation                      |
 
 Use the Maestro tab for a few frames with pauses between them. Use Cantina Studio for an animation that dances to a track. Both end up in the same Sequence Library. You can also open a library sequence in Cantina Studio from its **Studio** button on the Maestro tab: a sequence saved from Cantina Studio reopens with its song and beats, and any other opens with its frames only.
+
+## Everyday use
+
+1. **Load a song.** Click **Load song ▾** and choose **From this computer…**, or drop an MP3, WAV or OGG file on the timeline. Cantina Studio detects the beats, picks the sections and patterns and builds the animation for you.
+2. **Play it.** Press Play (or `Space`) to hear the song with the playhead running across the timeline. Turn on **Live Preview** to move the real servos as it plays. Press **Stop** to halt, rewind and de-energize the servos.
+3. **Change it.** Re-roll everything with **🎲 Re-roll…**, or click a section's label on the waveform to change just that section. See [[Cantina-Studio-Generating-Animations]].
+4. **Fine-tune.** Fix beats, split or merge sections, hand-edit single frames and attach serial commands. See [[Cantina-Studio-Timeline-and-Editing]].
+5. **Keep it.** **Save** the session to the Booster, **Save to Library** for the Maestro's Sequence Library, or use **Export ▾**. See [[Cantina-Studio-Sessions-and-Library]].
+
+The sun/moon button in the top bar switches between light and dark. Cantina Studio follows your system setting the first time and remembers your choice afterward. The **?** menu has **Getting started** and **Keyboard shortcuts** (also the `?` key).
 
 ## WCB commands
 

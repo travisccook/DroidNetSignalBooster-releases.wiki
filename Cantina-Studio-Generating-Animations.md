@@ -36,7 +36,7 @@ See [[HCR-Tab]] and [[CHiRP-Tab]] for the cards themselves.
 
 ### Cropping the song
 
-Once the session is saved, **✂ Crop** appears next to the song's length. It opens the crop editor, where you can trim the start and end, fade, change the volume or split the song. See [[Media-Editor]]. The editor can also send the cropped sound to the HCR or CHiRP.
+Once the session is saved, **✂ Crop** appears in the song strip, beside **Load song**. It opens the crop editor, where you can trim the start and end, fade, change the volume or split the song. See [[Media-Editor]]. The editor can also send the cropped sound to the HCR or CHiRP.
 
 A crop leaves the beats and sections as they were for the old song. Cantina Studio shows **The song was cropped. Beats and sections are from the old song.** with a **Re-analyze** button. Nothing is shifted for you, and **Save to Library** warns you before it saves out-of-date beats.
 
@@ -114,7 +114,7 @@ The **Pattern** list in the section and group editors has 19 choices: **None**, 
 | None              | Panels stay closed                                                         |
 | Buildup           | One panel opens, then two, then three, until all are open, then they close |
 | Cascade           | Like Buildup, but closes one at a time too                                 |
-| Burst             | All pop open at once, hold, then all close at once                         |
+| Burst             | All pop open at once, hold, then close (see Close Pattern below)                         |
 | Alternating       | Half open, half closed, then they swap                                     |
 | Chase             | Panels chase around, 1 to 4 at a time                                      |
 | Flutter           | Rapid small jitters (about 30% open) on all panels                         |
