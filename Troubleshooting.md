@@ -52,8 +52,7 @@ it is on your network. See [[Network-Modes]].
 
 1. Look for the Booster's IP address in your router's list of connected devices.
 2. Try `http://droidnet.local`, or `http://<name>.local` if you named it.
-3. If the Booster could not join a remembered network within the connection timeout (60 seconds unless you changed
-   it), it started its own hotspot again. Join `DroidNet-XXXX` and open `http://192.168.4.1`. A **Temporary
+3. If the Booster could not join a remembered network within the connection timeout (60 seconds by default; a Droid WiFi role changes it), it started its own hotspot again. Join `DroidNet-XXXX` and open `http://192.168.4.1`. A **Temporary
    access-point mode** banner offers **Stay in AP mode permanently** and **Retry WiFi**. [[Network-Modes]] explains
    both.
 
@@ -66,12 +65,12 @@ it is on your network. See [[Network-Modes]].
 
 ### A banner says "WiFi driver crashed"
 
-The Booster's WiFi hardware has stopped and cannot restart itself. Power-cycle the droid to restore its hotspot. The
+The Booster's WiFi driver has crashed and cannot recover by itself. Power-cycle the droid to restore its hotspot. The
 [[Droid-Tab]] shows a **WiFi crashed** badge on the affected Booster.
 
 ### A bar says "This page is out of date"
 
-**Symptoms:** a bar at the bottom of the page says this Booster now runs a newer DroidNet than the page you have open.
+**Symptoms:** a bar at the bottom of the page says this Booster now runs a different DroidNet version than the page you have open.
 
 **Solution:** click **Reload now**. A browser tab left open across an update, or restored from the browser's cache, can
 call features that no longer match the Booster. The page never reloads by itself, because it may hold work you have not
@@ -127,7 +126,7 @@ Droid tab shows **Name in use**. Rename one of the two devices to clear it. [[In
 **Solutions:**
 
 1. Check the baud rate. The wrong one produces garbled characters.
-2. Try a lower baud rate.
+2. Pick the device again so its last working baud rate is selected, if it has one.
 
 > **Note:** opening a serial connection to an Arduino resets it, because the connection toggles the board's DTR line. You
 > will see boot messages or stray bytes right after you connect. That is expected.
@@ -157,8 +156,7 @@ Never open a raw serial connection to a port with an always-on listener from you
 
 **Symptoms:** the flash fails with _Flash failed - ESP32 communication error_.
 
-**Cause:** something else is reading the port, usually an open Serial Monitor or an always-on WCB listener. Either one
-stops the flasher from talking to the chip.
+**Cause:** the flasher couldn't talk to the chip. Something may be holding the port (an open Serial Monitor or an always-on WCB listener), the cable may be bad, or the board didn't answer.
 
 **Solutions:**
 
@@ -257,7 +255,7 @@ Each feature page has its own troubleshooting section.
 1. Check the Booster's internet connection.
 2. Download the update package yourself from the
    [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases) and upload it in **Config →
-   System → System Update → Manual Update → Upload Package**.
+   System → System Update → Manual Update → Upload Package**, choose the `.zip` and click **Upload Update**.
 
 ### Installation fails, or the update is reported as failed
 
@@ -290,7 +288,7 @@ See [[Updating]].
 3. Check the USB cable.
 4. Check the device shows up on another computer.
 5. Look at the **USB Devices** tab and click **Refresh**. Two identical boards are told apart by the USB port they are
-   plugged into, for example `CH340 (port 1-1.3)`. If you see only one entry for two identical boards, one may not be
+   plugged into, for example `<board name> (port 1-1.3)`. If you see only one entry for two identical boards, one may not be
    enumerating.
 
 See [[USB-Devices-Tab]].

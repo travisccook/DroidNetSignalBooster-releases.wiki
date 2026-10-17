@@ -60,7 +60,7 @@ In client mode the Booster joins your WiFi, and you reach it by name on that net
 - A permanent installation
 - Remote access (see [[Remote Access|Remote-Access]])
 - Several Boosters on the same network
-- Internet access, which updates need
+- Internet access, which update checks need
 
 ### Name your Booster
 
@@ -124,7 +124,7 @@ Booster by its name.
 ## When the Booster cannot join your WiFi
 
 If a Booster set to client mode cannot join any remembered network within the connection timeout, it falls back to AP
-mode so you can still reach it. A banner appears at the top of every page:
+mode so you can still reach it. A banner appears at the top of every tab:
 
 > **Temporary access-point mode.** The reason the Booster could not join, then: _It is running its own access point
 > until you choose what to do._
@@ -136,7 +136,7 @@ The banner offers two choices.
 | Button                          | What it does                                                                                                                                                                                                                                                                    |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Stay in AP mode permanently** | After you confirm, the Booster stays in AP mode, even after power cycles, until you switch it back to client mode. It stops trying your remembered networks.                                                                                                                    |
-| **Retry WiFi**                  | After you confirm, the Booster stops its hotspot and tries your remembered networks now and after power cycles. This page disconnects; reconnect on your WiFi at the Booster's name, or rejoin its hotspot if it falls back again. It also ends an earlier permanent AP choice. |
+| **Retry WiFi**                  | After you confirm, the Booster stops its hotspot and tries your remembered networks now and after power cycles. This page disconnects; reconnect on your WiFi at the Booster's name, or rejoin its hotspot if it falls back again.  |
 
 If you chose **Stay in AP mode permanently** earlier and now want your WiFi back, use **Switch to Client Mode** in
 **Current Status** (the banner is gone by then).
@@ -153,7 +153,7 @@ On a Booster with a Droid WiFi role, the role sets this value and a note under t
 
 ### WiFi driver crashed
 
-If a banner says **WiFi driver crashed**, the Booster's WiFi hardware has stopped and cannot restart itself. Power-cycle
+If a banner says **WiFi driver crashed**, the Booster's WiFi driver has crashed and cannot recover by itself. Power-cycle
 the droid to restore its hotspot. The [[Droid-Tab]] shows a **WiFi crashed** badge on that Booster.
 
 ## Remembered networks
@@ -169,7 +169,7 @@ tries them in order, top first.
   range** (**Saved** while the Booster is in AP mode).
 - Use the **Try earlier** and **Try later** arrows to change the order. They appear when you have more than one network.
   A network you add later is tried after the ones you ordered.
-- **Connect** appears on a network that is in range and not already connected. It joins that network without asking
+- In client mode, **Connect** appears on a network that is in range and not already connected. It joins that network without asking
   for the password again.
 - **Forget** removes the network, after a confirmation that says you will need to enter the password again to reconnect.
 - **Scan** lists the networks in range under **Available Networks**. Click one to open the **Connect to Network** form.
@@ -191,7 +191,7 @@ explains how to set it up, what the lead and members wait for, and what each mem
 - **Can't find the Booster:** see [[Troubleshooting]], which covers a missing hotspot, a page that will not load, and
   losing access after switching modes.
 - **Tailscale says "Not connected" in AP mode:** see [[Remote Access|Remote-Access]].
-- **Several Boosters flapping or unreachable:** see [[Troubleshooting]] and [[Multi-Booster Droids|Multi-Booster-Droids]].
+- **Several Boosters unreachable or missing:** see [[Troubleshooting]] and [[Multi-Booster Droids|Multi-Booster-Droids]].
 
 ## Related pages
 
@@ -201,4 +201,4 @@ explains how to set it up, what the lead and members wait for, and what each mem
 - [[Multi-Booster Droids|Multi-Booster-Droids]]: one hotspot for the whole droid
 - [[Remote Access|Remote-Access]]: Tailscale
 - [[Troubleshooting]]: common connection problems
-- [[Updating]]: software updates, which need client mode and internet
+- [[Updating]]: software updates; checking for one needs client mode and internet

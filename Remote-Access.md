@@ -4,9 +4,9 @@ Tailscale lets you reach your Signal Booster securely over the internet from any
 WiFi network. You can also share access with someone else, such as a helper who is supporting you, and take it back at
 any time.
 
-> **Note:** Tailscale needs internet access, so use it in **client mode** (see [[Network-Modes]]). In AP mode the Status
-> badge shows **Not connected**, and the card warns that Tailscale usually only works there if Ethernet is connected.
-> That is expected, not a fault.
+> **Note:** Tailscale needs internet access, so use it in **client mode** (see [[Network-Modes]]). In AP mode Tailscale usually cannot
+> connect, and the card warns that it usually only works there if Ethernet is connected. That is expected, not a
+> fault.
 
 <!-- screenshot:config-remote-access-tailscale - Config Remote Access section showing the Status badge and Connect button (not connected) -->
 
@@ -22,7 +22,7 @@ Tailscale runs alongside the normal network. It does not change the Booster's Wi
 ## Connect your Booster
 
 1. Check the Booster is in client mode with internet access.
-2. Open **Config**, then the **Remote Access** section, to the **Tailscale** card.
+2. In **Config**, go to **Remote Access (Tailscale)** and find the **Tailscale** card.
 3. Click **Connect**. An **Approve this device** panel opens with a QR code, a copyable login link (**Copy**) and an
    **Open login page** link.
 
@@ -48,17 +48,15 @@ You can now open the Booster's web interface from any device on your tailnet, at
 
 | Badge                        | Meaning                                                 |
 | ---------------------------- | ------------------------------------------------------- |
-| **Not connected**            | Not signed in to Tailscale. Click **Connect** to start. |
-| **Connecting…**              | Waiting for you to approve the device.                  |
+| **Not connected**            | Not signed in, or waiting for you to approve the device. Click **Connect** to start. |
+| **Connecting…**              | Signed in and connecting to your tailnet. |
 | **Connected**                | On the tailnet. The Tailscale IP and name are shown.    |
 | **Disconnected (signed in)** | Signed in but not active. Only **Forget** is offered.   |
-| **Unavailable**              | Tailscale is not installed on this Booster.             |
+| **Unavailable**              | Tailscale is not installed, or its service is not answering. |
 
 ## Share with someone (optional)
 
-You can give someone, such as a helper, access to your Booster without sharing your account. In the Tailscale admin
-console or your Tailscale app, find this Booster and use **Share** to send an invite link. The person can reach the
-Booster only while the share is active, and you can stop sharing at any time.
+You can share this Booster with someone else, such as a helper, from your Tailscale app. Sharing is optional, and you can stop it at any time. Tailscale's own documentation explains how sharing works.
 
 ## Disconnect and Forget
 
@@ -93,8 +91,7 @@ client mode and that the WiFi network it joined is online, then click **Connect*
 
 **The Unavailable badge**
 
-Tailscale is not installed on this Booster. Update it from **Config → System** (see [[Updating]]). If it still says
-**Unavailable**, flash a fresh image (see [[Installation]]).
+If the card says *Tailscale is not installed on this device.*, update the Booster from **Config → System** (see [[Updating]]), which installs it. Otherwise Tailscale is installed but its service is not answering: click **Refresh**, and restart the Booster if it persists.
 
 **The card did not update after I approved the device**
 
@@ -103,8 +100,7 @@ After you click **Connect**, the card checks every few seconds for about 3 minut
 
 **Disconnect or Forget failed**
 
-The card says **Disconnect failed.** or **Sign-out failed.** Check the Booster is reachable and not in the middle of a
-mode switch, refresh the page and try again.
+The card shows the error, or *Disconnect failed.* or *Sign-out failed.* Refresh the page and try again.
 
 ## Related pages
 

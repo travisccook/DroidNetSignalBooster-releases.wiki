@@ -63,9 +63,9 @@ normal network to use it, and lets it get updates from the internet.
 
 The Booster switches to client mode and you lose the connection to its hotspot. Join your WiFi on your computer or
 phone, then open `http://droidnet.local`. If you gave the Booster another name, use that name in place of `droidnet`
-(see [Name your Booster](#name-your-booster)).
+(see [Step 5](#step-5-name-your-booster)).
 
-<!-- screenshot:config-wifi-flow - Wi-Fi Networks card showing Remembered and Available Networks sections -->
+<!-- screenshot:config-wifi-flow - Wi-Fi Networks card showing Remembered Networks in order with the arrow buttons, and Available Networks after a scan -->
 
 ![Wi-Fi Networks card with Remembered Networks and Available Networks lists](images/config-wifi-flow.png)
 
@@ -75,7 +75,7 @@ starts its own hotspot again at `192.168.4.1` and shows a **Temporary access-poi
 
 ---
 
-## Name your Booster
+## Step 5: Name your Booster
 
 A new Booster answers at `droidnet.local`. If your droid has more than one Booster, give each its own name in **Config →
 Network → Device Name**, so the addresses stay predictable. [[Installation]] and
@@ -83,7 +83,7 @@ Network → Device Name**, so the addresses stay predictable. [[Installation]] a
 
 ---
 
-## Step 5: Change the hotspot password
+## Step 6: Change the hotspot password
 
 Every new Booster has the same default hotspot password. In **Config → Network → Access Point Settings**, set your own
 password (8 to 63 characters) and, if you like, a name for the hotspot, then click **Save AP Settings**. Changes apply
@@ -92,9 +92,9 @@ down.
 
 ---
 
-## Step 6: Turn on the features you use
+## Step 7: Turn on the features you use
 
-Each feature is off until you switch it on, and a feature that is off hides its tab. Open **Config → Features** and use
+Each feature starts off, and a feature that is off hides its tab. The one exception is HCR Vocalizer: its switch turns itself on once, the first time the Booster sees an HCR on USB. Open **Config → Features** and use
 the **Optional Features** switches:
 
 <!-- screenshot:config-feature-management - Optional Features card with the feature switches -->
@@ -112,8 +112,7 @@ the **Optional Features** switches:
 | **SHADOW Button Map**        | [SHADOW](SHADOW-Tab)         | Remap the droid's controller buttons from this Booster                          |
 | **HoloFan**                  | [HoloFan](HoloFan-Tab)       | Keep the dome HoloFan's clips here, with previews and play commands             |
 
-Two tabs have no switch. The [WCB Wizard](WCB-Wizard) tab is always offered, because it sets up new boards. The
-[Display](Display-Tab) tab appears on its own on every supported Pi model.
+Two hardware tabs have no switch. The [[WCB Wizard|WCB-Wizard]] tab is always offered, because it sets up new boards. The [[Display|Display-Tab]] tab appears on its own on every supported Pi model.
 
 WCB Management and Comlink also show a setup card below the switches (**WCB Boards** and **Comlink Output**), and
 HoloFan shows one for the fan.
@@ -135,7 +134,7 @@ To reorder or hide tabs, click the gear in the header (**Settings**).
 
 ### Your droid's hardware
 
-Switch each one on in **Config → Features → Optional Features** (see Step 6).
+Most have a switch in **Config → Features → Optional Features** (see Step 7).
 
 - [[WCB-Tab]] and [[WCB-Wizard]]: Wireless Communication Boards
 - [[Maestro-Tab]] and [[Cantina-Studio]]: servos, and servo shows timed to music
