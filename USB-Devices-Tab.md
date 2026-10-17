@@ -29,7 +29,7 @@ Each device is a card with:
 | **Port**                 | The device's USB bus path, for example `/dev/bus/usb/001/002`                                                               |
 | **Vendor**               | The USB vendor name, for example "Silicon Labs"                                                                             |
 | **Product**              | The USB product name, for example "CP210x USB to UART Bridge"                                                               |
-| **Serial** | The device's own serial number, if its hardware has one. Without one, the card shows a **USB Port** line with the physical port, marked "(Physical port)". If the device has neither, it says "No serial number or USB port info (name may not survive unplugging)". A device the Booster can only list by a basic fallback has no rename button and says "No serial number or USB port info (this device can't be named)". |
+| **Serial** | The device's own serial number, if its hardware has one. Without one, the card shows a **USB Port** line with the physical port, marked "(Physical port)". If the device has neither, it says "No serial number or USB port info (name may not survive unplugging)". A device the Booster can list but cannot identify has no rename button and says "No serial number or USB port info (this device can't be named)". |
 | **Name will persist...** | How your name is remembered. See Naming a device below.                                                                     |
 
 ### In use remotely

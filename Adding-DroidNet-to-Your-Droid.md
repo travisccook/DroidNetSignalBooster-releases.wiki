@@ -40,7 +40,7 @@ Keep each WCB in the same Pi USB port. The always-on setting is tied to the port
 2. Switch on **Always-on** for each WCB and pick its baud rate. Changes save as you make them.
 3. Reboot the Booster. Listeners start at boot, and the card offers **Reboot now**.
 
-An always-on listener keeps the Booster's serial link to the WCB open in the background. Stream triggers, display triggers, flourishes, the Victron responder and the SHADOW button map need it. Once it runs, don't open that port yourself in the [[Serial tab|Serial-Tab]]: the listener and a direct connection would compete for the same data. Use the [[WCB-Tab]] instead.
+An always-on listener keeps the Booster's serial link to the WCB open in the background. Stream triggers, display triggers, flourishes, lockout tokens, the Victron responder, the SHADOW button map and the HoloFan link need it. Once it runs, don't open that port yourself in the [[Serial tab|Serial-Tab]]: the listener and a direct connection would compete for the same data. Use the [[WCB-Tab]] instead.
 
 The [[WCB Wizard|WCB-Wizard]] pauses a listener while it is connected to a board, so disconnect it when you are done.
 
