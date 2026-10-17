@@ -1,12 +1,14 @@
 # Display Tab
 
-The Display tab manages video and image playback on an HDMI-connected screen — useful for
-droid eyes, event signage, or visual effects.
+## What it does
+
+The Display tab shows videos and photos on a screen connected to your Booster's HDMI port: droid eyes, event signage, or
+visual effects. You upload files, play or show them from the tab, crop videos to fit the screen, and give each file a
+serial trigger so a WCB can start it.
 
 <!-- screenshot:display-overview - Display tab showing Display Status card and Video Library -->
-![Display tab showing Display Status card, Video Library, and Image Library](images/display-overview.png)
 
----
+![Display tab showing Display Status card, Video Library, and Image Library](images/display-overview.png)
 
 ## What you need
 
@@ -21,217 +23,156 @@ droid eyes, event signage, or visual effects.
 
 **Already have WCBs?** Showing videos needs no WCB. A WCB that carries serial commands can start a video; see [[Automating-with-WCB-Commands]].
 
-## Availability
+## Set it up
 
-> **Note:** The Display tab button is **hidden** until two conditions are both met:
->
-> 1. The Signal Booster is running on a **supported Pi model** (Pi Zero 2 W, Pi 3, or Pi 4).
-> 2. The page has loaded and confirmed hardware support via the `/api/display/status` check.
->
-> If you do not see a Display tab, your device is not running a supported model. The original
-> Pi Zero W is **not supported** in Signal Booster 2.0.
+1. Connect the screen to the Booster's HDMI port. The Display tab appears by itself when the Booster is a supported Pi
+   model. There is no switch for it in Config.
+2. Open the **Display** tab and check the **Display Status** card:
 
-**Supported models:**
+   | Field               | What it shows                                                   |
+   | ------------------- | --------------------------------------------------------------- |
+   | **Pi Model**        | The Pi model of this Booster                                    |
+   | **Video Player**    | **Available** or **Not Available** (the video player is ffmpeg) |
+   | **HDMI Power**      | Whether the HDMI output is on or off                            |
+   | **Videos**          | How many videos are in the library                              |
+   | **Images**          | How many images are in the library                              |
+   | **Current Display** | The image on screen, or **None**                                |
 
-| Pi Model | Display Support |
-|----------|----------------|
-| Pi Zero 2 W | Supported |
-| Pi 3 | Supported |
-| Pi 4 | Supported |
-| Pi Zero W | Not supported (v1.4 only) |
+3. Upload a video or an image (see below), then press **Play** or **Show**.
 
-Unlike most optional features, Display has **no enable/disable toggle** in Feature Management.
-The tab appears automatically when a supported Pi model is detected.
+### Upload a video
 
----
+Click **Choose video…** on the **Upload Video** card, or drag a video onto the card. Drop one video at a time. A progress
+bar tracks the upload.
 
-## Display Status
+- **Formats:** `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`.
+- **Best results:** encode to 720×576 H.264. Larger videos play slowly.
+- **Size limit:** 200 MB, or 64 MB on a Pi Zero 2 W. A file over the limit is refused with a message that names the
+  limit.
 
-The status card at the top of the tab shows:
+### Upload an image
 
-| Field | Description |
-|-------|-------------|
-| **Pi Model** | Raspberry Pi model detected on this device |
-| **Video Player** | Whether a compatible video player (ffmpeg) is available |
-| **HDMI Power** | Current HDMI output state (`on` or `off`) |
-| **Videos** | Count of videos in the library |
-| **Images** | Count of images in the library |
-| **Current Display** | Name of any image currently shown on screen (`None` if idle) |
+Click **Choose image…** on the **Upload Image** card, or drag an image onto the card.
 
----
+- **Formats:** `.jpg`, `.png`, `.gif`, `.bmp`, `.webp`.
+- **Size:** 720×576 fills the screen.
+- **Size limit:** the same as for videos.
 
-## How Playback Works
+## Everyday use
 
-Understanding the playback model avoids surprises:
+### How playback works
 
-- **Video plays once, then HDMI powers off.** When a video ends (or is stopped), the HDMI
-  output is turned off automatically. There is no loop mode. If you want the video to play
-  again, press **Play** a second time.
+- A video plays once and the HDMI output then switches off. There is no loop. Press **Play** again to repeat it.
+- An image stays on screen until you hide it.
+- Only one thing is on screen at a time. Playing a video replaces an image, and showing an image replaces a video.
+- **Play** always starts the video from the beginning.
 
-- **Images stay on screen until hidden.** When you show an image it stays on screen
-  indefinitely — across reboots of the web interface — until you click **Hide** for that
-  image.
+### The libraries
 
-- **Video and image display are mutually exclusive.** Showing an image stops any currently
-  playing video; playing a video stops any currently displayed image. Only one piece of
-  content can be on screen at a time.
+The **Video Library** and **Image Library** list each file with its size and date. **Refresh** reloads a list.
 
-- **Play resumes a paused video.** Clicking **Play** on a video that is already paused
-  resumes it from the paused position rather than restarting from the beginning.
+| Library       | Buttons                        |
+| ------------- | ------------------------------ |
+| Video Library | **Play**, **Crop**, **Delete** |
+| Image Library | **Show**, **Delete**           |
 
----
+Each row also has a **Trigger** and a **Time limit** field, covered under WCB commands below.
 
-## Video Management
+### Now showing
 
-### Uploading Videos
+The **Display Status** card has a **Now showing** line with the video or image last started from this page (or by a
+serial trigger), and buttons for it:
 
-1. Click **Choose File** under the **Upload Video** card.
-2. Select a video file from your computer.
-3. Click **Upload Video**.
-4. A progress bar tracks the upload. Large files take longer over Wi-Fi.
+- **Pause**, which becomes **Resume** while the video is paused
+- **Stop video**
+- **Hide image**
 
-**Recommended format:** 720p H.264 MP4 (`.mp4`). The player writes directly to the
-framebuffer at the display's native resolution (typically 720×576).
+The Booster cannot ask the player what it is showing, so the line is what was last started, not a live reading.
 
-**Accepted formats:** `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`
+### Crop a video
 
-### Video Library
+**Crop** opens the shared crop editor, where you can trim a video and frame it to fill the screen. See
+[[Media-Editor]] for everything it does. You cannot replace the video that is on screen right now: stop it first, or
+save the result as a new video.
 
-Each uploaded video appears in the **Video Library** with its file size and upload date.
-Available actions per video:
+## WCB commands
 
-| Button | Action |
-|--------|--------|
-| **Play** | Start playback (or resume if paused) |
-| **Pause** | Pause playback mid-video |
-| **Stop** | Stop playback and turn HDMI off |
-| **Delete** | Remove the video from the library |
+A WCB can show a file for you. Every file can carry a trigger, and a few fixed commands stop, pause and resume what is
+on screen. The prefix defaults to `@D`.
 
-Click **Refresh** to reload the library list.
+The **Serial Triggers** card has the **WCB commands** settings:
 
----
+- **Enable serial triggers** is the master switch.
+- **Prefix** defaults to `@D`.
+- A status line says which ports have an always-on listener, or links to the setup (**Set up always-on**) when none is
+  running. Triggers only fire while a listener is reading the WCB's USB stream.
 
-## Image Management
+In each library row:
 
-### Uploading Images
+- **Trigger:** the name that fires the file. Letters and digits only. **use name** fills it from the file name.
+- **Time limit:** seconds to show the file when a trigger starts it. For a video the field says **full** (it plays to
+  the end), for an image **none** (it stays up until stopped).
 
-1. Click **Choose File** under the **Upload Image** card.
-2. Select an image file from your computer.
-3. Click **Upload Image**.
+Edits save as soon as you leave the field.
 
-**Recommended size:** 720×576 pixels (matches the default framebuffer resolution for a
-clean, full-screen result).
+| Command      | What it does                                                            |
+| ------------ | ----------------------------------------------------------------------- |
+| `@DIntro`    | Show the file whose trigger is `Intro`                                  |
+| `@DIntro,30` | Show it, then stop after 30 seconds (`,0` removes the file's own limit) |
+| `@Dstop`     | Stop whatever is showing                                                |
+| `@Dpause`    | Pause the video; a running time limit waits too                         |
+| `@Dplay`     | Carry on (`@Dresume` does the same)                                     |
 
-**Accepted formats:** `.jpg` / `.jpeg`, `.png`, `.gif` (static), `.bmp`, `.webp`
+A video started by a command skips ahead to keep time with a song started by the same command. The full setup, rules
+and the path from a WCB to the Booster are in [[Automating-with-WCB-Commands]].
 
-### Image Library
-
-Each uploaded image appears in the **Image Library**.
-Available actions per image:
-
-| Button | Action |
-|--------|--------|
-| **Show** | Display the image on HDMI output |
-| **Hide** | Remove the image from the screen |
-| **Delete** | Remove the image from the library |
-
-Click **Refresh** to reload the library list.
-
----
+<!-- screenshot:display-serial-triggers - Display tab Serial Triggers card and a Video Library row with its Trigger and Time limit fields -->
 
 ## Diagnostics
 
-The **System Diagnostics** card at the bottom of the tab provides raw diagnostic output to
-help troubleshoot display issues.
-
-| Button | Output |
-|--------|--------|
-| **Video Diag** | Raw JSON: mpv/omxplayer/vcgencmd availability, HDMI state, supported Pi model flag, video directory paths, recent log entries |
-| **Image Diag** | Formatted report: Pi model, ffmpeg availability, HDMI state, image library path, script availability, free disk space |
-| **Clear** | Clear the diagnostics output area |
-
-> **Note:** Video Diag and Image Diag each produce different output formats. Video Diag
-> returns raw JSON; Image Diag returns a human-readable formatted report.
-
----
-
-## Use Cases
-
-### Droid Eyes
-
-Display animated eye visuals on a screen inside the dome:
-
-1. Upload eye animation videos or expression images.
-2. Use **Play** to run the eyes during a scene.
-3. Switch images (Show/Hide) for different expressions.
-4. Note: video plays once — re-click Play to loop manually, or use images for a held look.
-
-### Event Signage
-
-1. Upload an information or welcome image.
-2. Click **Show** — it stays on screen until you click **Hide**.
-3. Update content remotely from any device on the same network.
-
-### Visual Effects
-
-1. Upload an effects video (fire, sparks, patterns).
-2. Trigger playback from the web interface.
-3. Combine with [[Comlink-Tab]] for remote triggering from control software.
-
----
-
-## Performance Notes
-
-- **Pi Zero 2 W:** Video performance is limited; best for short clips, low-resolution videos,
-  and static images. Use 720p or lower; reduce frame rate if playback stutters.
-- **Pi 3 / Pi 4:** Good video performance; supports standard HD content.
-- Playback uses ffmpeg writing directly to the framebuffer — no desktop environment required.
-- Large files take longer to upload over Wi-Fi.
-
----
+The **System Diagnostics** card at the bottom of the tab has three buttons: **Check video**, **Check images** and
+**Clear**. Each prints a report of what the Booster found: the video player, the HDMI state, the media folders and free
+disk space. Read it when a video or image does not appear.
 
 ## Troubleshooting
 
-### Display Tab Not Visible
+### The Display tab is missing
 
-The tab is hidden until the device confirms hardware support. If you do not see it:
+- The tab shows on a Pi 3, Pi Zero 2 W or Pi 4. On any other Pi model the Booster hides it.
+- You may have hidden it. Open **Settings** (the gear in the header) and check the tab's switch.
+- Hard-refresh the page (Ctrl+Shift+R / Cmd+Shift+R) so it checks again.
 
-- Confirm you are on a Pi Zero 2 W, Pi 3, or Pi 4. The original Pi Zero W is unsupported.
-- Hard-refresh the page (Ctrl+Shift+R / Cmd+Shift+R) to force a status re-check.
-- Check the Dashboard → Service Status for the **Display (HDMI)** service indicator.
+### No picture on the screen
 
-### No Display Output
+- Check that the HDMI cable is seated at both ends and the screen is on the right input.
+- **HDMI Power** shows **off** when nothing is playing. Press **Play** or **Show** to switch it on.
+- A Pi Zero 2 W needs a mini-HDMI cable or adapter.
 
-- Verify the HDMI cable is seated at both ends.
-- Confirm the monitor or TV is set to the correct HDMI input.
-- Check **Display Status** → HDMI Power — if it shows `off`, click Play on a video or Show
-  on an image to power the display back on.
+### A video won't play
 
-### Video Won't Play
+- **Video Player** must show **Available**. If it shows **Not Available**, run **Check video**.
+- Encode the video to H.264 at 720×576. A Pi Zero 2 W handles short, small videos best.
 
-- Re-encode to H.264 MP4 at 720p or below.
-- Run **Image Diag** and look for `ffmpeg_available: false` — ffmpeg must be installed on
-  the device for both video and image display to work. (Video Diag shows `mpv_installed`
-  and `omxplayer_installed` fields; Image Diag is where `ffmpeg_available` appears.)
-- Smaller resolution and shorter duration videos perform better on Pi Zero 2 W.
+### An image does not show
 
-### Image Not Displaying
+- Check the format (`.jpg`, `.png`, `.gif`, `.bmp`, `.webp`) and run **Check images**.
+- Try a video first to see whether the HDMI output itself works.
 
-- Confirm the format is supported (`.jpg`, `.png`, `.gif`, `.bmp`, `.webp`).
-- Run **Image Diag** and check `image_display_script_exists` and `image_dir_writable`.
-- Try a video first to verify the HDMI output itself is working.
+### The screen goes dark after a video
 
-### HDMI Powers Off Unexpectedly
+That is expected: the HDMI output switches off when a video ends or you press **Stop video**, and when you hide an image.
 
-This is expected behavior: HDMI is powered off automatically when a video finishes or is
-stopped. It also powers off when you click **Hide** on an image. To keep the display on, keep
-an image shown or replay the video.
+### A serial trigger does nothing
 
----
+- Check the status line in the **Serial Triggers** card. Without an always-on listener, triggers cannot fire.
+- Check that **Enable serial triggers** is on and the file has a trigger. A trigger cannot be `stop`, `pause`,
+  `resume` or `play`.
+- Make sure the command arrives as a whole line. Setup is in [[Automating-with-WCB-Commands]].
 
-## Related Pages
+## Related pages
 
-- [[Config-Tab]] — Feature Management and device settings
-- [[Dashboard-Tab]] — Service status including the Display (HDMI) indicator
-- [[Comlink-Tab]] — Remote-trigger display playback from control software
-- [[Troubleshooting]] — General troubleshooting guidance
+- [[Automating-with-WCB-Commands]]: start a video or photo from a WCB command
+- [[Media-Editor]]: crop and frame Display videos
+- [[Config-Tab]]: the always-on listener setup and Storage
+- [[Dashboard-Tab]]: the Display (HDMI) service indicator
+- [[Troubleshooting]]: general troubleshooting

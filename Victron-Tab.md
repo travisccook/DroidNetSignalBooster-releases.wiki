@@ -1,8 +1,13 @@
 # Victron Tab
 
-The Victron tab provides real-time battery monitoring for a Victron Smart Shunt device via Bluetooth Low Energy (BLE). It is **disabled by default** — you must enable it before the tab appears.
+## What it does
+
+The Victron tab shows live battery readings from a Victron SmartShunt, read over Bluetooth Low Energy (BLE) by the
+Booster's own Bluetooth. It charts the history, puts the state of charge in the header on every tab, and can answer a
+serial request from your own board with the stats.
 
 <!-- screenshot:victron-overview - Victron tab in the Connected state showing telemetry grid and status badge -->
+
 ![Victron tab showing real-time battery telemetry and connection status](images/victron-overview.png)
 
 ## What you need
@@ -20,204 +25,164 @@ The Victron tab provides real-time battery monitoring for a Victron Smart Shunt 
 
 **Already have WCBs?** The tab needs none. If you want a board of yours to get the stats, use a serial port on the WCB plugged into this Booster.
 
-## Enabling Victron Monitoring
+## Set it up
+
+### Turn the feature on
 
 The Victron tab is hidden until you turn it on:
 
-1. Open the **Config** tab.
-2. Scroll to **Feature Management**.
-3. Toggle **Victron Smart Shunt** on.
+1. Open the **Config** tab and go to **Features**.
+2. In **Optional Features**, switch on **Victron Smart Shunt** ("Battery monitoring over Bluetooth").
 
-The Victron tab appears in the navigation bar immediately. If you visit the tab while it is disabled, you will see a "Victron Monitoring Disabled" overlay with a **Go to Config** button.
+The tab appears in the navigation bar. If you open it while the feature is off, it shows **Victron Monitoring
+Disabled** with a **Turn on in Config** button. Turning the feature on also starts the Pi's Bluetooth service; turning
+it off stops it again.
 
-> **Note:** Enabling Victron also starts the Pi's Bluetooth service. Disabling it stops Bluetooth again to save CPU resources.
+### Find the shunt's address and key
 
-Supported hardware: Pi Zero 2 W, Pi 3, Pi 4. (The original Pi Zero W is not supported in Signal Booster 2.0.)
+In the VictronConnect app, connect to the SmartShunt and open **Settings → Product Info**:
 
-## Prerequisites
+- The Bluetooth address is listed there (the MAC address).
+- Under **Instant Readout**, press **Show** to reveal the 32-character hexadecimal encryption key.
 
-- Victron Smart Shunt with Bluetooth enabled in VictronConnect
-- Smart Shunt encryption key (32-character hex string)
-- Raspberry Pi in a supported model with Bluetooth
-
-## First-Time Setup
-
-### Configure Your Smart Shunt
+### Add the shunt
 
 1. Click **Configure Device**.
 2. Fill in the form:
-   - **MAC Address** — Your Smart Shunt's Bluetooth address. Accepted formats: `AABBCCDDEEFF`, `AA:BB:CC:DD:EE:FF`, or hyphen-separated.
-   - **Encryption Key** — 32-character hex key from VictronConnect.
-   - **Device Name** — A friendly label, e.g. "House Battery Bank".
-   - **History Retention (hours)** — How many hours of chart history to keep (1–24).
+   - **MAC Address:** `AABBCCDDEEFF` or `AA:BB:CC:DD:EE:FF`.
+   - **Encryption Key:** the 32-character key. **Show** and **Hide** reveal or mask it.
+   - **Device Name:** a label such as "House Battery Bank".
+   - **History Retention (hours):** 1 to 24. It also decides which chart ranges are offered.
 3. Click **Save & Start**.
 
-### Finding Your Encryption Key
-
-1. Open the VictronConnect app.
-2. Connect to your Smart Shunt.
-3. Go to **Settings → Product Info → Instant Readout → Show**.
-4. Copy the 32-character hex encryption key.
-
-### Finding Your MAC Address
-
-In VictronConnect, the Bluetooth address is listed under **Settings → Product Info → Address**.
-
-## Real-Time Telemetry
-
-Once connected, the telemetry grid shows six live readings:
-
-| Metric | Description |
-|--------|-------------|
-| **Voltage** | Battery voltage in volts (V) |
-| **Current** | Current flow in amps (A) — positive = charging, negative = discharging |
-| **Power** | Calculated power in watts (W) |
-| **State of Charge** | Battery level as a percentage (%) |
-| **Consumed** | Energy consumed in amp-hours (Ah) |
-| **Time Remaining** | Estimated time until battery is depleted (minutes) |
-
-The telemetry refreshes automatically while you are on the Victron tab. The last known values stay on screen even if the connection is temporarily lost.
-
-## Connection Status
-
-The status badge and icon appear above the telemetry grid and update automatically.
-
-| Badge | Meaning |
-|-------|---------|
-| **Connecting** | Establishing initial BLE link |
-| **Connected** | Live data flowing from the Smart Shunt |
-| **Stale** | Last reading is older than expected — device was restarted or link was briefly lost; **Reconnect** and **View Logs** buttons appear |
-| **Disconnected** | BLE link lost; **Reconnect** and **View Logs** buttons appear |
-| **Recovering (N/3)** | Auto-recovery in progress (up to 3 attempts); tries an HCI reset first, then a full Bluetooth service restart |
-| **Connection Failed** | All 3 automatic recovery attempts exhausted; **Reconnect**, **Restart Bluetooth**, and **View Logs** buttons appear |
-| **Bluetooth Unavailable** | The Pi's Bluetooth hardware is not responding; **Restart Bluetooth** and **View Logs** buttons appear |
-| **No data** | Monitoring is running but no reading has arrived yet |
-| **Error** | Unexpected failure fetching status from the device |
-
-The RSSI value next to the badge shows Bluetooth signal strength. Closer to 0 dBm is a stronger signal (e.g. −50 dBm is better than −80 dBm).
-
-## Reconnection
-
-The Signal Booster monitors the BLE connection in the background and recovers automatically when the link drops:
-
-1. An HCI adapter reset is attempted first (faster and less disruptive).
-2. If that fails, the full Bluetooth service is restarted.
-3. The system retries up to 3 times before stopping and displaying **Connection Failed**.
-
-While recovery is in progress the badge shows **Recovering (N/3)**. The last known telemetry values remain visible.
-
-If all automatic attempts fail you can intervene manually:
-
-- **Reconnect** — Resets the recovery counter and starts a fresh connection attempt.
-- **Restart Bluetooth** — Restarts the Pi's Bluetooth service and initiates recovery.
-
-## Bluetooth Unavailable
-
-If the Pi's Bluetooth hardware becomes unresponsive (for example after a power event or OS-level error):
-
-- The badge shows **Bluetooth Unavailable** in red.
-- The header SoC indicator shows `!` instead of a percentage.
-- **Restart Bluetooth** and **View Logs** buttons appear.
-
-Click **Restart Bluetooth** to try to recover. If the problem persists, use **View Logs** to open the Victron/Bluetooth Logs modal and check for error messages.
-
-## View Logs
-
-Clicking **View Logs** opens the **Victron/Bluetooth Logs** modal. It shows the most recent log lines filtered for Victron, Bluetooth, BLE, and HCI entries. Use the **Refresh** button inside the modal to reload the logs; click **Close** to dismiss.
-
-## Historical Charts
-
-View battery trends over time with three interactive charts:
-
-- **Battery Voltage** — Voltage over time
-- **Battery Current** — Charge/discharge current over time
-- **State of Charge** — Battery percentage over time
-
-Click a chart to expand it to a full-screen detail view. Click anywhere outside the expanded chart to close it.
-
-### Chart Time Ranges
-
-Select how much history to display:
-
-- **5m** — Last 5 minutes
-- **15m** — Last 15 minutes
-- **30m** — Last 30 minutes
-- **1h** — Last hour (default)
-
-History is stored on the device for the retention period you set in Device Configuration. The charts show data from the current retention window; older data is pruned automatically.
-
-## Header SoC Indicator
-
-When Victron monitoring is active and receiving data, a battery icon and SoC percentage appear in the header bar. This is visible from every tab.
-
-The indicator is color-coded:
-
-| Color | Condition |
-|-------|-----------|
-| Normal (no highlight) | SoC ≥ 40% |
-| **Low** (amber) | SoC between 20% and 39% |
-| **Critical** (red) | SoC below 20% |
-| **!** (error marker) | Bluetooth is unavailable |
-
-The header indicator is hidden automatically when there is no current data (No data, Connection Failed, or Recovering states).
-
-## Managing Configuration
-
-### Change Settings
-
-Click **Configure Device** to open the form and edit the MAC address, encryption key, device name, or history retention. Click **Save & Start** to apply.
-
-### Stop Monitoring
-
-Click **Stop Monitoring** to disconnect from the Smart Shunt. Your configuration is preserved and you can restart manually or on next device boot.
-
-### Delete Configuration
-
-Click **Delete Configuration** to remove all settings and stored telemetry history. You will need to reconfigure the device from scratch to use Victron monitoring again.
-
-## Victron on the Dashboard
-
-When Victron is enabled, a **Victron BLE** row appears in the Dashboard service status grid. A green dot means the background monitoring service is running; a red dot means it has stopped.
-
 <!-- screenshot:victron-config-form - Configure Smart Shunt form with example MAC address, encryption key, and device name filled in -->
+
 ![Configure Smart Shunt form](images/victron-config-form.png)
+
+Once a shunt is saved, the Device Configuration card shows its name, address and retention, and its buttons become
+**Edit Configuration**, **Stop Monitoring** (it turns into **Start Monitoring**) and **Delete Configuration**. Stop
+keeps your settings; Delete removes the settings and the stored history.
+
+## Everyday use
+
+### Live readings
+
+The **Real-Time Telemetry** card shows:
+
+| Tile               | What it shows                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------- |
+| **Voltage**        | Battery voltage (V)                                                                                       |
+| **Current**        | Current (A); positive charges the battery, negative drains it                                             |
+| **Power**          | Power (W)                                                                                                 |
+| **SoC**            | State of charge (%)                                                                                       |
+| **Consumed**       | Amp-hours consumed (Ah)                                                                                   |
+| **Time Remaining** | Estimated time left (minutes, then hours and minutes, then days; an infinity sign when there is no limit) |
+| **Temperature**    | Degrees C. Only appears when the shunt reports it                                                         |
+| **Aux Voltage**    | Auxiliary input (V). Only appears when the shunt reports it                                               |
+
+If the shunt raises an alarm, a **Battery alarm** banner appears above the tiles. The last known readings stay on screen
+if the link drops.
+
+### Connection status
+
+A badge beside the title tells you the state, with the signal strength (RSSI) and the time of the last reading. A
+number closer to 0 dBm is a stronger signal.
+
+| Badge                      | Meaning                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Connected**              | A fresh reading is arriving                                                                    |
+| **Stale**                  | The last reading is old; **Reconnect** and **View Logs** appear                                |
+| **Disconnected**           | The link is lost; **Reconnect** and **View Logs** appear                                       |
+| **Recovering (attempt N)** | The Booster is reconnecting in the background                                                  |
+| **Connection Failed**      | Automatic attempts did not work; **Reconnect**, **Restart Bluetooth** and **View Logs** appear |
+| **Bluetooth Unavailable**  | The Pi's Bluetooth is not responding; **Restart Bluetooth** and **View Logs** appear           |
+| **No data**                | Monitoring is on but no reading has arrived yet                                                |
+| **Error**                  | The tab could not fetch the status                                                             |
+
+The Booster reconnects by itself and does not give up: it tries a quick Bluetooth adapter reset first, restarts the
+whole Bluetooth service on every third attempt, and waits longer between tries. **Reconnect** starts a fresh attempt at
+once and **Restart Bluetooth** restarts the service. **View Logs** opens the **Victron/Bluetooth Logs** window with the
+latest Victron and Bluetooth log lines and a **Refresh** button.
+
+After the Booster restarts it shows the last reading it saved, marked **Stale**, until a fresh one arrives.
+
+### Header battery chip
+
+When readings are arriving, a battery chip with the state of charge shows in the header of every tab. Click it to open
+the Victron tab.
+
+| Look       | Meaning                                           |
+| ---------- | ------------------------------------------------- |
+| Normal     | 40% or more                                       |
+| Amber      | Low: 20% to 39%                                   |
+| Red        | Critical: under 20%                               |
+| `!`        | Bluetooth is unavailable                          |
+| Greyed out | Readings stopped arriving; the last value is kept |
+
+The chip is hidden when there is no data, while recovering, and after **Connection Failed**.
+
+### Historical Data
+
+The **Historical Data** card draws **Battery Voltage**, **Battery Current** and **State of Charge**. Click a chart to
+enlarge it. The range buttons are **5m**, **15m**, **30m**, **1h**, **6h**, **12h** and **24h**; you only get the ones
+that fit inside your History Retention (1h is the default).
+
+## WCB commands
+
+The **Serial Telemetry Responder** card lets a board on the WCB serial bus ask for the stats. When it is on, the
+Booster answers a request token with one line of JSON, for example
+`{"ok":true,"t":"vstats","v":13.24,"soc":87.5,"stale":false}`.
+
+- **Answer requests on the WCB serial bus:** the switch. It stays off until a shunt is configured.
+- **Request token:** defaults to `?VSTATS`. Click **Save** to apply both.
+- A line under the description says whether an always-on WCB listener is running, with a **Set up always-on** link when
+  none is. The responder only hears requests while a listener is reading the WCB's stream.
+
+The wiring (how the request gets in and the reply gets out) is in [[Automating-with-WCB-Commands]].
 
 ## Troubleshooting
 
 ### The Victron tab is not visible
 
-Enable it in **Config → Feature Management → Victron Smart Shunt**. If the tab is visible but shows "Victron Monitoring Disabled", that toggle is still off — click **Go to Config**.
+Switch on **Victron Smart Shunt** in **Config → Features → Optional Features**. If you hid the tab yourself, show it
+again in **Settings**.
 
 ### Cannot connect
 
-- Verify the MAC address is correct (check VictronConnect under Settings → Product Info → Address).
-- Ensure the encryption key is exactly 32 hex characters.
-- Confirm Bluetooth is enabled on the Smart Shunt in VictronConnect.
-- Move the Raspberry Pi closer to the Smart Shunt (typical BLE range: 10–15 m in open air).
-- Make sure no other device is connected to the Smart Shunt at the same time (BLE allows only one connection).
+- Check the MAC address against VictronConnect (Settings → Product Info).
+- The encryption key must be exactly 32 hexadecimal characters.
+- Make sure Instant Readout via Bluetooth is on in VictronConnect.
+- Move the Booster closer to the shunt. Walls, metal enclosures and other Bluetooth devices cut the range.
+- Close VictronConnect on your phone: only one device can be connected to the shunt at a time.
 
-### Intermittent or dropped connection
+### The connection keeps dropping
 
-- Check RSSI — values weaker than −80 dBm indicate a marginal link; move the Pi closer.
-- Walls, metal enclosures, and other Bluetooth devices all reduce range.
-- If the connection drops and does not auto-recover, click **Reconnect** or **Restart Bluetooth**.
+- Check RSSI. A value weaker than about -80 dBm is a marginal link; move the Booster closer.
+- Click **Reconnect** or **Restart Bluetooth** if it does not recover.
 
-### Bluetooth Unavailable badge
+### Bluetooth Unavailable
 
-Use **Restart Bluetooth** first. If the badge persists after recovery, click **View Logs** to identify the error. A device reboot resolves most hardware-level Bluetooth failures.
+Click **Restart Bluetooth** first. If it stays, open **View Logs** to look for the error. A reboot clears most Bluetooth
+hardware faults.
 
-### Wrong readings
+### The readings look wrong
 
-- Ensure the Smart Shunt is properly calibrated in VictronConnect.
-- Verify the shunt is installed with the correct polarity and all loads pass through it.
-- Check that battery capacity is correctly configured in VictronConnect.
+- Check the shunt's calibration, battery capacity and wiring (polarity, and all loads passing through it) in
+  VictronConnect.
 
-### Status shows "Stale" after device restart
+### Status shows Stale after a restart
 
-After the Signal Booster restarts, it replays telemetry history from disk. Any reading saved before the restart is marked "Stale" until a fresh BLE reading arrives. This is expected and resolves automatically once a new data point comes in.
+That is expected: the last saved reading is shown as **Stale** until a fresh one arrives.
 
-## Related Pages
+### The responder does not answer
 
-- [[Config-Tab]] — Enable Victron monitoring under Feature Management
-- [[Dashboard-Tab]] — The Victron BLE service row in the service status grid
-- [[Network-Modes]] — AP vs Client mode (Bluetooth operates in both modes)
+- Check that **Answer requests on the WCB serial bus** is on and a shunt is configured.
+- Check the line under the description: with no always-on listener, requests are never heard.
+- See [[Automating-with-WCB-Commands]] for the wiring.
+
+## Related pages
+
+- [[Config-Tab]]: switch on **Victron Smart Shunt** under Features
+- [[Dashboard-Tab]]: the **Victron BLE** service row
+- [[Automating-with-WCB-Commands]]: the `?VSTATS` responder wiring
+- [[WCB-Tab]]: the WCBs your board connects to

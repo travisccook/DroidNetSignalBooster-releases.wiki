@@ -1,10 +1,18 @@
 # Comlink Tab
 
-The Comlink tab monitors incoming UDP remote commands and shows live statistics and command history. It is commonly used by R2-D2 droid builders running remote control applications on the Comlink app.
+## What it does
 
-> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management → **Comlink Remote Control**.
+Comlink is the droid's remote control. The Comlink phone app (and Comlink View, the same kind of remote in any browser)
+sends commands to your Booster over WiFi, and the Booster passes them to a WCB or another serial device. The Comlink
+tab, called **Comlink Stats** in the navigation bar, shows what the Booster has received. This page covers all of it:
+
+- **Comlink Stats**, the tab in the console
+- **Comlink View**, the remote in your browser
+- the **Droidnet Comlink** iPhone and iPad app
+- **command sync** between the app and the Booster's own command list
 
 <!-- screenshot:comlink-tab-overview - Comlink tab showing Connection Status, Statistics card, and Command History table with fabricated R2-style commands -->
+
 ![Comlink tab showing Connection Status card, Statistics card, and Command History table](images/comlink-tab-overview.png)
 
 ## What you need
@@ -21,142 +29,169 @@ The Comlink tab monitors incoming UDP remote commands and shows live statistics 
 
 **Already have WCBs?** Plug one into the Booster by USB and Comlink sends it the commands. It passes them on unchanged.
 
-## Overview
+## Set it up
 
-Comlink is a UDP-based remote command system. External applications discover your Signal Booster on the local network and send commands to it; the Signal Booster forwards those commands to a connected USB serial device (or a GPIO pin). Every command is logged so you can see exactly what your droid is receiving.
+1. Open **Config** and go to **Features**. In **Optional Features**, switch on **Comlink Remote Control** ("Take commands
+   from the Comlink phone app over Wi-Fi"). The **Comlink Stats** tab appears.
+2. In the **Comlink Output** card that appears below, choose where the commands go and click **Save Settings**.
+   Saving restarts the Comlink service.
 
-Common uses:
+   | Setting                                          | What it does                                                                                            |
+   | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+   | **Send Commands To**                             | **A USB serial device** or **A GPIO pin (software serial)**                                             |
+   | **USB Device**                                   | The device to use. Shown when you send to a USB serial device                                           |
+   | **GPIO Pin**                                     | The pin to use. GPIO 27 (Pin 13) is the recommended one. Shown when you send to a GPIO pin              |
+   | **Fallback Baud Rate**                           | Used only when the device has no always-on listener and no baud rate it last worked at (default 115200) |
+   | **End each command with a carriage return (CR)** | On by default. WCBs need it on                                                                          |
 
-- R2 builders running the Comlink remote control app
-- Receiving commands from custom control software
-- Integrating with automation systems
+3. Connect your phone to the Booster's WiFi. In AP mode that is the **DroidNet-XXXX** network. Open the Comlink app,
+   which finds the Booster by itself, or open Comlink View in a browser (below).
 
-> **UDP is fire-and-forget.** Commands are delivered once with a brief acknowledgement (no reply data). If you need to read back a response from the target device, use the HTTP API path instead — see [[WCB-Tab]] for the WCB command path.
+The **Sends To** line on the Comlink Stats tab shows the current output, with a **Change in Config** link.
 
-## Connection Status
+## Everyday use
 
-The Connection Status card shows the current state of the Comlink service:
+### Comlink Stats
 
-| Field | Description |
-|-------|-------------|
-| **Service status badge** | Running or Stopped |
-| **Command Port** | UDP port that receives commands (default: **8080**) |
-| **Discovery Port** | UDP port used for device discovery broadcasts (default: **8081**) |
-| **Device Name** | This device's hostname on the network |
-| **IP Address** | Current IP address |
-| **Commands Received** | Total commands logged in the history file |
+The tab has three cards.
 
-## Statistics
+**Connection Status** has a Running or Stopped badge, **Command Port** (8080), **Discovery Port** (8081), **Device
+Name**, **IP Address**, **Commands Received** and **Sends To**.
 
-The Statistics card provides a quick summary computed from the full command history (not just the filtered view):
+**Statistics** shows **Total**, **Today** and **Unique** command counts, the time of the **Last Command** and your
+**Top Commands**. The counts come from the full history, not just the filtered view.
 
-| Metric | Description |
-|--------|-------------|
-| **Total** | All commands ever logged |
-| **Today** | Commands received since midnight |
-| **Unique** | Distinct command strings seen |
-| **Last Command** | Timestamp of the most recent command |
-| **Top Commands** | The 10 most frequently received commands with counts |
+**Command History** lists the 100 most recent commands, newest first. The Booster keeps the last 1,000. Use the filter
+(**All**, **Last Hour**, **Last 24h**, **Last Week**), **Refresh** to reload, and **Clear** to delete the history for
+good. Columns:
 
-## Command History
+| Column      | What it shows                                                    |
+| ----------- | ---------------------------------------------------------------- |
+| **Time**    | When the command arrived                                         |
+| **Source**  | Where it came from (the phone app, Comlink View, or the console) |
+| **Command** | The command text                                                 |
+| **Target**  | Where the Booster sent it (`usb` or `gpio`)                      |
+| **Status**  | **success** or **error**                                         |
 
-The Command History table shows up to 100 of the most recent commands, newest first.
+Comlink commands also show in the [[Serial-Tab]] with a lightning bolt in front.
 
-### Time-Range Filter
+If the history file is damaged (for example by a power loss), the Booster keeps the damaged copy under a new name and
+starts a fresh history.
 
-Use the filter dropdown in the card header to narrow the view:
+### The announcement
 
-| Option | Shows |
-|--------|-------|
-| **All** | Every command in the history file |
-| **Last Hour** | Commands from the past 60 minutes |
-| **Last 24h** | Commands from the past 24 hours |
-| **Last Week** | Commands from the past 7 days |
+Every 5 seconds the Booster announces itself on the network so the app can find it. The announcement also carries
+what the app shows next to your droid: the Victron battery readings when a SmartShunt is connected and its reading is
+fresh (under 2 minutes old), the HCR volume, and the droid's controller batteries (SHADOW). The remote's battery chip
+reads from the same data.
 
-### Controls
+## Comlink View
 
-- **Refresh** — Reload the history from the device without changing the filter.
-- **Clear** — Permanently delete all stored command history. This cannot be undone.
+Comlink View is a phone-friendly remote that runs in any browser: open `http://<your Booster's name>.local/comlink`, or
+click **Open Comlink View** at the top of the Comlink Stats tab. It works even when the Comlink feature is switched off
+or the phone-app service is stopped, because it sends through the Booster's web page.
 
-### History Columns
+<!-- screenshot:comlink-view-control - Comlink View on a phone, Control tab with category chips, command buttons and the HCR Volume card -->
 
-| Column | Description |
-|--------|-------------|
-| **Time** | When the command arrived |
-| **Source** | Where the command originated (e.g., `comlink_service` for UDP commands, `web_interface` for commands sent from the web UI) |
-| **Command** | The command string that was received |
-| **Target** | Where it was forwarded (`usb` or `gpio`) |
-| **Status** | `success` or `error` |
+The header shows the Booster's name and address, a dot for the Comlink service (it turns amber when the last command
+sent from the page failed), the battery chip when a SmartShunt reports, and the controller batteries. Two buttons open
+the Signal Booster console and the command history. A bar at the bottom switches between three tabs.
 
-### History Self-Heal
+### Control
 
-If the history file is ever corrupt (for example, due to a power loss mid-write), the Signal Booster automatically detects this, renames the corrupt file to `comlink_history.json.corrupt.<timestamp>` for diagnostics, and starts a fresh history. The Comlink tab recovers without any manual intervention.
+Your commands are buttons. Tap one to send it: it shows a sending state, then flashes green on success or red on a
+failure, with a message saying why. Category chips at the top filter the buttons (**All**, or any mix). Each button has
+a small pencil that opens its editor. Two icons in the title bar sort the buttons and open a **full-screen** grid.
 
-## How Comlink Works
+When an HCR is on the droid, an **HCR Volume** card appears with **Vocalizer**, **WAV A** and **WAV B** sliders
+(0 to 99).
 
-1. The Signal Booster broadcasts a UDP discovery announcement to the local network every 5 seconds on the Discovery Port.
-2. Comlink clients listen for the `DROIDNET_ANNOUNCE` broadcast and record the device's name, IP, and capabilities.
-3. The client sends commands as UDP packets to the Command Port on the Signal Booster's IP.
-4. The Signal Booster forwards each command to the configured output (USB serial device or GPIO pin) and logs it to the Command History.
+### Commands
 
-### Discovery Announcement and Victron Telemetry
+The list of every command, with a search box and category filter.
 
-The discovery broadcast includes your device name, IP address, MAC address, and capabilities. If a Victron Smart Shunt is configured and actively connected, the broadcast also carries live battery telemetry — so Comlink clients can display battery state alongside droid status without any extra setup. Telemetry is only included when data is less than 120 seconds old; if the Victron monitor is disconnected or the reading is stale, the telemetry field is omitted and the broadcast reverts to the base format.
+- **+** adds a command. Give it a **Name**, pick its **Categories**, and build the command with the WCB Command Builder,
+  or type it in the **Raw command** field, which overrides the builder.
+- The **...** menu has **Import** and **Export**. Import reads a Comlink export file and offers **Add New Only**
+  (recommended), **Merge Intelligently** or **Replace Existing**.
 
-Battery fields carried in the broadcast:
+### Settings
 
-| Key | Description | Unit |
-|-----|-------------|------|
-| `V` | Battery voltage | Volts |
-| `I` | Current (negative = discharging) | Amps |
-| `SOC` | State of charge | % |
-| `AH` | Amp-hours consumed | Ah |
-| `TTG` | Estimated time to empty | Minutes (`null` if charging) |
+- **Grid layout:** portrait and landscape columns and button heights, with a preview.
+- **Sort defaults:** for Control and for Commands, group by category and sort A-Z, by created or by modified.
+- **Categories:** add, edit, delete and reorder. A command's first category colours its button.
+- **Appearance:** Light, Dark or System.
+- **History:** **Clear history**.
+- **About:** the version and a link back to the console.
 
-## Configuration
+<!-- screenshot:comlink-view-settings - Comlink View Settings tab with grid layout, sort defaults, categories and the Sync with Comlink section -->
 
-Comlink settings live in [[Config-Tab]] → Feature Management → **Comlink Settings** (visible only when Comlink is enabled):
+## Command sync with the Comlink app
 
-| Setting | Description |
-|---------|-------------|
-| **Output Target** | `USB Serial Device` or `GPIO Pin` |
-| **USB Serial Port** | Dropdown of connected USB devices; the selection is stored by stable device ID so it survives USB port renumbering |
-| **GPIO Pin** | GPIO pin number (shown only when Output Target is GPIO; default: GPIO 27 (physical pin 13)) |
-| **Default Baud Rate** | Serial speed for USB output (default: **115200**); set this to match the baud rate of your target device |
-| **Add CR termination** | Append a carriage return (`\r`) to each command before sending — required for WCB compatibility |
+The Comlink app and Comlink View each keep their own command list. Command sync makes one list a copy of the other, in one
+direction, so you can build your buttons in one place. Only commands and categories are copied: grid layout, sort
+settings and history are not.
 
-After saving settings, the Comlink service restarts automatically to apply the new configuration. If the service fails to start, the feature toggle reverts to off.
+- **This iPhone → Web** replaces the Booster's list with the phone's.
+- **Web → This iPhone** replaces the phone's list with one Booster's list, and iCloud carries it to your other
+  devices.
 
-> **Tip:** If you are not seeing any serial output on your target device, the most common cause is a baud-rate mismatch. Verify that the **Default Baud Rate** in Comlink Settings matches the baud rate your device expects.
+You set sync up on the phone, because the Booster cannot reach the phone. In the app open **Settings → Web Sync**,
+choose the direction and the Booster (or Boosters, for phone to web), give the phone a name, and tap **Sync Now**.
+**Keep in Sync** repeats the copy about every 30 seconds while the app is open on the droid's WiFi. The name you give
+the phone shows on the Booster's page.
+
+On Comlink View, the **Settings** tab shows the state:
+
+- While a sync keeps running, a **Sync with Comlink** section says where the list comes from and has a **Stop
+  syncing** button.
+- When it is not running, a line under **Categories** says when the list was last synced.
+
+If you edit a list that a phone keeps replacing, Comlink View first asks **Synced from your phone**, because the next
+sync replaces your change. Choose **Edit anyway**, **Stop syncing** or **Cancel**. It asks once per visit.
+
+The list refreshes by itself about every 30 seconds, so a push from the phone shows up without a reload. If someone
+else changed the list while you were editing, your save is refused with a message and nothing is lost: make the change
+again.
 
 ## Troubleshooting
 
-### No Commands Appearing in History
+### No commands appear in the history
 
-- Verify Comlink is enabled in [[Config-Tab]] → Feature Management.
-- Confirm the sending device is on the same network as the Signal Booster.
-- Check that nothing is blocking UDP ports 8080 and 8081 (router firewall, VLAN isolation, etc.).
-- In AP mode the Signal Booster is the network gateway; Comlink clients must be connected to **DroidNet-XXXX** (not another network).
+- Check that **Comlink Remote Control** is on in **Config → Features → Optional Features**.
+- Check that the phone is on the Booster's network, and that nothing blocks UDP ports 8080 and 8081 (a router firewall
+  or a VLAN, for example). In AP mode the phone must be on **DroidNet-XXXX**.
 
-### Commands Received But Not Forwarded
+### Commands arrive but go nowhere
 
-- Open [[Config-Tab]] → Comlink Settings and confirm the Output Target and USB device are correctly set.
-- Check that the target device is plugged in and visible on the [[USB-Devices-Tab]].
-- Verify the **Default Baud Rate** matches the target device.
-- If an always-on WCB listener is active on the same port, the two will compete — use the [[WCB-Tab]] to manage listeners, or configure Comlink to target a different port.
+- Open the **Comlink Output** card in Config and check **Send Commands To** and the device. The device must be plugged
+  in and visible in the [[USB-Devices-Tab]].
+- Check the baud rate. If the WCB has an always-on listener, Comlink uses its settings; the **Fallback Baud Rate**
+  matters only without one.
+- If you get no serial output at all, a baud-rate mismatch is the most common cause.
 
-### Commands Run Twice
+### Comlink View says it cannot reach the Booster
 
-If you suspect a command ran more than once, check the Command History before retrying. The Signal Booster does not auto-retry after a timeout — a command that timed out may still have executed. Sending again would run it a second time.
+Check that you are on the droid's WiFi, then tap **Retry**.
 
-### History Shows Nothing After a Reset
+### The dot in Comlink View is amber
 
-If the history was cleared by the self-heal mechanism (see above), the corrupt file is preserved as `comlink_history.json.corrupt.<timestamp>` on the device. The tab will show an empty history and resume logging normally from that point.
+The last command sent from that page failed. It clears after the next command that works.
 
-## Related Pages
+### A command ran twice
 
-- [[Config-Tab]] — Enable Comlink and configure output settings
-- [[Serial-Tab]] — Monitor serial output; Comlink commands appear with a ⚡ indicator
-- [[WCB-Tab]] — WCB device management and always-on listener configuration
-- [[Victron-Tab]] — Victron Smart Shunt setup (required for telemetry in discovery)
-- [[USB-Devices-Tab]] — View and name connected USB serial devices
+Check the history before you send it again. The Booster does not retry after a timeout, so a command that timed out
+may still have run.
+
+### My edits in Comlink View keep disappearing
+
+A phone is syncing its list to this Booster. Open **Settings** in Comlink View and tap **Stop syncing**, or turn off
+**Keep in Sync** in the app.
+
+## Related pages
+
+- [[Config-Tab]]: switch Comlink on and set the output
+- [[Serial-Tab]]: Comlink commands show with a lightning bolt
+- [[WCB-Tab]]: boards and the always-on listener
+- [[Victron-Tab]]: the battery readings in the announcement
+- [[USB-Devices-Tab]]: see and name connected serial devices
