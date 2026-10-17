@@ -81,7 +81,7 @@ Tailscale lets you reach the Booster securely over the internet. It needs an int
 
 <!-- screenshot:config-remote-access-tailscale - Config Remote Access section, Tailscale card not connected: the Status badge and the Connect button -->
 
-![Remote Access Tailscale card showing disconnected state with Connect button](images/config-remote-access-tailscale.png)
+![Remote Access Tailscale card, not connected, with the Connect button](images/config-remote-access-tailscale.png)
 
 1. Click **Connect**. A QR code and a login link appear under **Approve this device**.
 2. On a phone or computer signed in to Tailscale, open the link (or scan the code) and approve the device.
@@ -166,9 +166,9 @@ Shown while **HoloFan** is on. It sets the **WCB that reaches the fan**, the **F
 
 ### System Update
 
-The card shows the installed version. Click **Check for Updates**; if a newer version exists, an **Update Available** banner shows its version, size and release date, a **What's new** list, and a link to update every Booster in the droid from the Droid tab. **Update Now** downloads and installs it (after a confirmation) with a progress bar and an **Update Output** log you can **Copy** or **Clear**; the Booster restarts when it finishes. **Dismiss** hides the notice for that version. An amber badge in the page header also appears when an update is waiting.
+The card shows the installed version. Click **Check for Updates**; if a newer version exists, an **Update Available** banner shows its version, size and release date, a **What's new** list, and a link to update every Booster in the droid from the Droid tab. **Update Now** downloads and installs it (after a confirmation) with a progress bar and an **Update Output** log you can **Copy** or **Clear**; the Booster restarts when it finishes. **Dismiss** hides the notice for that version until the next check. An amber badge in the page header also appears when an update is waiting.
 
-**Check automatically** sets how often the Booster looks for updates: **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) or **Weekly**. It saves when you change it. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
+**Check automatically** offers **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**, and saves when you change it. The Booster's own checks don't follow it: whatever it is set to, the Booster checks about once a day and each time the web interface is opened in a new browser tab, and those checks bring back a notice you dismissed. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
 
 **Manual Update** (expand it) takes an update `.zip` that you downloaded from the [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases): choose it under **Upload Package** and click **Upload Update**. Use it when the Booster has no internet.
 

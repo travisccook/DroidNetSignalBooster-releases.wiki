@@ -35,8 +35,9 @@ A droid with several Boosters can update them all from one place: see [[Droid-Ta
 
 ## Automatic Update Checks
 
-By default, the Booster silently checks for updates **daily** in the background (requires Client
-Mode with internet access). When a new version is found:
+The Booster checks for updates by itself, silently: about once a day in the background (within about an hour of
+starting up, then every 24 hours), and each time you open the web interface in a new browser tab. Both need Client
+Mode with internet access. When a new version is found:
 
 1. An amber badge with the new version number (for example, **Update v3.0.0**) appears in the page header. Clicking it
    jumps directly to the System Update card.
@@ -45,6 +46,9 @@ Mode with internet access). When a new version is found:
    changelog pulled from the published release.
 3. Two buttons appear: **Update Now** and **Dismiss**. A link in the banner takes you to the Droid tab to update
    every Booster in the droid.
+
+When the check that runs as you open the page finds the update, a message also appears for a few seconds (for
+example, **Update available: v3.0.0**).
 
 > **Note:** The device must be in Client Mode with an active internet connection for automatic or
 > manual checks to reach the update server. In AP Mode the check will report that the update server
@@ -96,25 +100,22 @@ The same progress bar and Update Output console appear during a manual upload.
 
 ## Dismissing an Update Notification
 
-The **Dismiss** button in the update banner hides the notification for the specific version that
-was offered. Dismissal is passive: the header badge clears and the banner disappears, but the
-update is still available. The dismissed state is saved on the device, so background checks after
-a restart will continue to respect it and will not re-show the banner. If you later click
-**Check for Updates** manually, the banner reappears because an explicit check always bypasses
-the dismissed state.
+The **Dismiss** button in the update banner hides the notification for the version that was offered: the header
+badge clears and the banner disappears, but the update is still available.
+
+Dismissing lasts only until the next check. The daily check, the check when you open the web interface in a new
+browser tab, and **Check for Updates** all bring the badge and the banner back while that version is still the newest.
+Nothing is installed until you click **Update Now**.
 
 ## Update Settings
 
-Next to **Check for Updates** on the System Update card, the **Check automatically** menu sets how often the Booster
-checks by itself. It is saved as soon as you change it.
+Next to **Check for Updates** on the System Update card is the **Check automatically** menu, with the choices
+**Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**. It is saved as soon as you
+change it.
 
-| Option         | Meaning                                          |
-| -------------- | ------------------------------------------------ |
-| Never          | No automatic checks. Check by hand when you like |
-| Every 6 hours  | Check four times a day                           |
-| Every 12 hours | Check twice a day                                |
-| Daily          | The default                                      |
-| Weekly         | Check once a week                                |
+The Booster's own checks don't follow this menu. Whatever it is set to, the Booster checks about once a day and each
+time you open the web interface in a new browser tab (see [Automatic Update Checks](#automatic-update-checks)).
+**Never** does not stop those checks, and the other choices don't make them more or less frequent.
 
 Checking needs an internet connection (Client mode). An update is only installed when you choose to install it.
 
@@ -138,13 +139,13 @@ version is actually running. See [[Troubleshooting]] for further guidance.
 
 ## Troubleshooting Updates
 
-| Symptom | Likely cause | What to do |
-|---------|-------------|------------|
-| Check says "Couldn't reach the update server" and opens **Manual Update** | Device is in AP Mode or has no internet | Switch to Client Mode and connect to WiFi before checking, or install a package under Manual Update. See [[Network-Modes]]. |
-| "You are running the latest version" shown | You are on the latest release | No action needed. |
-| Download fails partway | Insufficient disk space or intermittent connection | Check available disk on the Dashboard, then retry. |
-| Update Output shows "Services unhealthy after update" | A required service did not start | The backup is retained. Check the full Update Output log for the failing service name, then contact support. |
-| Banner reappears after Dismiss | You clicked **Check for Updates** manually — explicit checks always bypass the dismissed state | Either install the update or leave it dismissed; it will not install without your confirmation. |
+| Symptom                                                                   | Likely cause                                                                                   | What to do                                                                                                                  |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Check says "Couldn't reach the update server" and opens **Manual Update** | Device is in AP Mode or has no internet                                                        | Switch to Client Mode and connect to WiFi before checking, or install a package under Manual Update. See [[Network-Modes]]. |
+| "You are running the latest version" shown                                | You are on the latest release                                                                  | No action needed.                                                                                                           |
+| Download fails partway                                                    | Insufficient disk space or intermittent connection                                             | Check available disk on the Dashboard, then retry.                                                                          |
+| Update Output shows "Services unhealthy after update"                     | A required service did not start                                                               | The backup is retained. Check the full Update Output log for the failing service name, then contact support.                |
+| Banner reappears after Dismiss | Dismiss lasts only until the next check: the daily check, opening the web interface in a new browser tab, or **Check for Updates** | Install the update, or dismiss it again; it will not install without your confirmation. |
 
 ## Related Pages
 
