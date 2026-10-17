@@ -52,7 +52,7 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 
 **All combos** shows both controllers as two tables, which is also the printed cheat sheet.
 
-**Change a combo.** Click a combo, then in **Change to** search the WCB's stored commands and click one. The card shows **Sending**, then **Applied**, and a message offers **Undo**. **Clear** makes the combo free. **Use default** returns a custom combo to SHADOW's built-in default. **Test** runs the combo's command on the WCB without pressing anything. **Unused only** hides every stored command a button already uses. **New stored command…** in the picker builds a command with the [[WCB tab|WCB-Tab]]'s command builder and assigns it in one step.
+**Change a combo.** Click a combo, then in **Change to** search the WCB's stored commands and click one. The card shows **Sending**, then **Applied**, and a message offers **Undo**. **Clear** makes the combo free. **Use default** returns a custom combo to SHADOW's built-in default. **Test** runs the combo's command on the WCB without pressing anything. **Unused only** hides every stored command a button already uses. **New stored command on WCB 1…** in the picker builds a command with the [[WCB tab|WCB-Tab]]'s command builder and assigns it in one step.
 
 <!-- screenshot:shadow-combo-editor - Combo inspector with Single tap, Double tap and Long press and the stored-command search -->
 
@@ -88,7 +88,7 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 | **This Booster's WCB isn't connected** | The WCB's always-on listener isn't running. Plug the WCB in, or check **Config → Features → WCB Boards**. |
 | **Paused while the WCB Wizard has WCB 1** | Close the WCB Wizard session. Editing resumes by itself (see [[WCB-Wizard]]). |
 | **This SHADOW can't be remapped live from here** | SHADOW speaks a newer version of the button-map protocol. Update DroidNet. |
-| **Not on WCB 1** on a combo | Create the stored command (the combo's inspector has a **Create … on WCB 1…** button), or pick another command. |
+| **Not on WCB 1** on a combo | Create the stored command (the combo's inspector has a **Create `<key>` on WCB 1…** button), or pick another command. |
 | **Raw command** is greyed out | SHADOW runs firmware from before raw commands. Flash a current DroidNet-SHADOW-C2B5; your map survives. |
 | **N differ from saved copy** | Open **Review** and choose which map to keep. |
 | No double taps, long presses or battery icons | SHADOW runs older firmware. Flash a current DroidNet-SHADOW-C2B5 from the [Firmware tab](Firmware-Tab); your custom combos survive. |
