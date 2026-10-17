@@ -66,7 +66,7 @@ The WCB only passes lines to the Booster when something tells it to. The broadca
 ?BCAST,OUT,S0,ON
 ```
 
-The WCB saves the setting. `?BCAST,RESET` turns it back off. You can also turn it on without typing the command: in the [[Maestro tab|Maestro-Tab]], the Flourish triggers group has a **Turn on broadcast echo** button.
+The WCB saves the setting. `?BCAST,OUT,S0,OFF` turns it back off. (`?BCAST,RESET` does too, but it also puts every port's broadcast settings back to the defaults, so a port you had kept out of broadcasts takes part in them again.) You can also turn it on without typing the command: in the [[Maestro tab|Maestro-Tab]], the Flourish triggers group has a **Turn on broadcast echo** button.
 
 The echo has a price: every broadcast on the mesh now reaches the Booster. If you cannot use it, a trigger sent as `;S0@A<name>` makes the WCB print the token to the Booster. Details on these tokens are on [[Automating with WCB Commands|Automating-with-WCB-Commands]].
 
@@ -78,9 +78,9 @@ DroidNet checks your WCBs for you. When a feature you turned on needs a setting 
 
 WCB 7.0.1 is Greg Hulette's current release, and DroidNet flashes his firmware unmodified. The [[WCB-Wizard]] installs it from the Booster, with no internet needed.
 
-On a board's first boot with 7.0.1, the board moves its stored sequences out of its NVS storage into a larger store of its own, and deletes them from NVS. Firmware older than 7.0.1 reads only NVS, so a board sent back to 6.2.1 shows no stored sequences.
+On a board's first boot with 7.0.1, the board moves its stored commands out of its NVS storage into a larger store of its own, and deletes them from NVS. Firmware older than 7.0.1 reads only NVS, so a board sent back to 6.2.1 shows no stored commands.
 
-The Wizard asks before it does that. If you flash older firmware onto such a board, it warns that the board's stored sequences will disappear, tells you when the Booster last backed the board up, and gives you the chance to cancel.
+If the Booster put 7.0.1 on a board and you then flash older firmware onto it, the Wizard asks first: it warns that the board's stored sequences (its stored commands) will disappear, tells you when the Booster last backed the board up, and gives you the chance to cancel. It cannot tell for a board that got 7.0.1 some other way, so it does not ask about that one.
 
 Before you move a board:
 

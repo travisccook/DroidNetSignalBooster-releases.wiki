@@ -21,7 +21,7 @@ Every command below is read from the WCB plugged into the Booster, so every comm
    ?BCAST,OUT,S0,ON
    ```
 
-   The WCB saves it, and `?BCAST,RESET` turns it off. It makes the WCB print every broadcast it handles to its USB port, including broadcasts that arrived over the mesh. A trigger then fires from a stored command on any WCB, a controller button, the Serial tab or Comlink. The [[Maestro tab|Maestro-Tab]]'s Flourish triggers group also has a **Turn on broadcast echo** button, and the WCB setup check (the banner at the top of every tab) offers it when a trigger is in use and the echo is off.
+   The WCB saves it. It makes the WCB print every broadcast it handles to its USB port, including broadcasts that arrived over the mesh. A trigger then fires from a stored command on any WCB, a controller button, the Serial tab or Comlink. `?BCAST,OUT,S0,OFF` turns the echo off again. (`?BCAST,RESET` does too, but it also puts every port's broadcast settings back to the defaults.) The [[Maestro tab|Maestro-Tab]]'s Flourish triggers group also has a **Turn on broadcast echo** button, and the WCB setup check (the banner at the top of every tab) offers it when a trigger is in use and the echo is off.
 
 3. **The right WCB firmware.** The echo needs WCB firmware 6.2.1 or later. WCB 7.0.1, the version the [[WCB-Wizard]] installs, covers everything on this page.
 
