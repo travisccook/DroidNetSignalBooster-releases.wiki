@@ -1,78 +1,104 @@
 # WCB Wizard
 
-The WCB Wizard is an embedded copy of [Greg Hulette's WCB Wizard](https://github.com/greghulette/Wireless_Communication_Board-WCB) (branch HCR_Integration), included in DroidNet for convenience and offline flashing. Greg's project is the authoritative source for WCB configuration documentation.
+The WCB Wizard configures a Wireless Communication Board (WCB) and updates its firmware, from the Signal Booster.
 
-> **Note:** Greg's upstream repository is the primary reference for WCB setup, port mapping, ESP-NOW configuration, and general wizard workflow. This page covers only the DroidNet-specific differences.
+## What it does
+
+The WCB Wizard is an embedded copy of [Greg Hulette's WCB Wizard](https://github.com/greghulette/Wireless_Communication_Board-WCB), the release for WCB firmware 7.0.1, with DroidNet's changes so it works from the Booster. Greg's repository is the authoritative source for WCB configuration, port mapping, ESP-NOW settings and the Wizard's workflow. This page covers only what is different on the Booster.
 
 <!-- screenshot:wcb-wizard-overview - WCB Wizard tab open showing a board card with Hardware Version dropdown, Software Version, and Connect control -->
 ![WCB Wizard tab showing a connected board with Hardware Version dropdown and flash controls](images/wcb-wizard-overview.png)
 
-## Opening the WCB Wizard
+What the Wizard does differently here:
 
-The WCB Wizard tab appears automatically in the navigation bar as long as the device responds to the WCB configuration endpoint (which it always does on a standard DroidNet image). The WCB Wizard is independent of the **WCB Management** feature toggle in [[Config-Tab]] > Feature Management — that toggle controls the WCB commands and monitoring tab, not the Wizard. Click **WCB Wizard** in the navigation bar to open it.
+- **The Booster is the serial port.** You plug the WCB into the Booster, not into your computer. The Wizard connects to the board through the Booster, and **Connect** offers a list of the Booster's serial devices (likely WCBs first).
+- **It works from any browser.** The Wizard does not need Chrome or Edge, because it does not use your browser's own serial support. Sharing one board's port across browser tabs is not offered.
+- **Firmware comes from the Booster.** The firmware is Greg's own, unmodified, from a store on the Booster, and the Booster does the flashing, so it needs no internet connection.
 
-The wizard loads inside an embedded panel at `/wizard/`. The first time you open the tab in a session, the wizard initialises its serial bridge — this takes a moment.
+The **WCB Wizard** tab is always offered, whether or not **WCB Management** is switched on in [[Config-Tab]]. That switch controls the [[WCB-Tab]], not the Wizard. You can hide the tab in **Settings**.
 
-> **Note:** The WCB Wizard requires **Chrome or Edge**. Safari and Firefox do not support the Web Serial API that the wizard uses to communicate with connected boards.
+## What you need
 
-## Offline Firmware Store
+- A Signal Booster (see [[What-You-Need]]).
+- A WCB, hardware version 1.0, 2.1, 2.3, 2.4, 3.1 or 3.2, connected to the Booster by USB. A WCB that is on the ESP-NOW mesh but not plugged into the Booster can be reached wirelessly through one that is (see [Boards you reach wirelessly](#boards-you-reach-wirelessly)).
+- The WCB firmware store on the Booster. Booster images and update packages include it.
 
-DroidNet ships with a local copy of Greg's WCB firmware (currently built from the HCR_Integration branch). When you flash a board, the firmware is loaded from this on-device store — no internet connection is required.
+## Set it up
 
-If firmware is not yet installed on your device (for example, after a manual OS install rather than a standard image flash), a banner appears at the top of the WCB Wizard tab:
+1. Click **WCB Wizard** in the navigation bar. The first time you open it in a visit, it loads its serial connection, which takes a moment.
+2. Click **Connect** on a board's card and pick the WCB from the list.
+3. Check **Hardware Version** (see below), then use the Wizard as Greg describes.
+
+If the Booster has no WCB firmware, an amber banner above the Wizard says **WCB firmware not installed on this device**. Configuration and serial features still work, but **flashing is unavailable** until firmware is added. Installing a DroidNet update package fixes it: see [[Updating]]. A banner can also say firmware is installed for only some board types, and that flashing the others will fail.
 
 <!-- screenshot:wcb-wizard-fw-not-installed-banner - Amber banner above the wizard iframe reading "WCB firmware not installed on this device" -->
 ![Amber warning banner: WCB firmware not installed on this device — flashing is unavailable](images/wcb-wizard-fw-not-installed-banner.png)
 
-> **WCB firmware not installed on this device.** Configuration and serial features still work, but **flashing is unavailable** until firmware is added. This is resolved automatically when you install a DroidNet update package from the [[Updating]] page.
+### Hardware version
 
-## Hardware Version
-
-> **Note:** Select the hardware version that matches your board before flashing.
-
-Every WCB has a version number silkscreened on the PCB, marked **VER:** (for example, `VER:2.4`). Use that number to pick the correct entry from the **Hardware Version** dropdown on the board's card.
+Every WCB has a version number silkscreened on the PCB, marked **VER:** (for example, `VER:2.4`). Pick the matching entry from the **Hardware Version** dropdown on the board's card. The Wizard will not flash until you have picked one.
 
 <!-- screenshot:wcb-wizard-hw-version-select - Hardware Version dropdown expanded showing all six revisions and the LED Pin selector for 3.1/3.2 -->
 ![Hardware Version dropdown showing 1.0, 2.1, 2.3, 2.4, 3.1, 3.2 options with LED Pin selector visible for 3.1/3.2](images/wcb-wizard-hw-version-select.png)
 
-The available hardware versions are:
+| Version | Board | Chip |
+| --- | --- | --- |
+| 1.0 | LilyGo T7 V1.5 | ESP32 (classic) |
+| 2.1 | Custom board | ESP32 (classic) |
+| 2.3 | Custom board | ESP32 (classic) |
+| 2.4 | Custom board | ESP32 (classic) |
+| 3.1 | Custom board | ESP32-S3 |
+| 3.2 | Custom board | ESP32-S3 |
 
-| Version | Chip |
-|---------|------|
-| 1.0 | ESP32 (classic) |
-| 2.1 | ESP32 (classic) |
-| 2.3 | ESP32 (classic) |
-| 2.4 | ESP32 (classic) |
-| 3.1 | ESP32-S3 |
-| 3.2 | ESP32-S3 |
+Versions 3.1 and 3.2 also show an **LED Pin** choice (the NeoPixel pin). The default is 38, with 48 and 47 as common alternatives, or **Other…** for a pin number.
 
-Versions 3.1 and 3.2 also expose a **LED Pin** selector (NeoPixel GPIO, default 38).
+## Everyday use
 
-DroidNet's flasher only proceeds once a recognised hardware version is selected, so matching the dropdown to your board's **VER:** number is all that is needed.
+### Updating firmware
 
-## Flash Operations
+The **Software Version** shows what the board runs. When the firmware on the Booster is newer, a **⬆ Update FW** button appears. The **↻** button next to the version checks again.
 
-Two flash buttons are available once a board is connected via USB:
+| Button | What it does | Notes |
+| --- | --- | --- |
+| **⬆ Update FW** | Writes the new app and keeps the board's settings. If the board's partition layout is out of date, it updates that too, still keeping the settings. | Needs a direct USB connection |
+| **⬆ OTA** | Writes the new app without the BOOT button, reset or download mode. Over USB if the board is connected directly, wirelessly over ESP-NOW if you reached it through another board. | Works for both |
+| **🏭 Factory Reset** | Opens a window with two choices (below). | Needs a direct USB connection |
 
-| Operation | What it does | When to use |
-|-----------|-------------|-------------|
-| **⬆ Update FW** | Flashes the app partition only — bootloader and settings (NVS) are preserved | Recommended for normal firmware updates |
-| **🏭 Factory Reset** | Opens a modal with two choices (see below) | Clean slate / troubleshooting |
+**Factory Reset** offers:
 
-> **Note:** Both operations require a **direct USB connection**. Boards reached over the wireless relay cannot be flashed remotely — you will see a toast notification if you attempt it.
+- **Erase NVS + Load Fresh Firmware** erases every stored setting (baud rates, MAC octets, ESP-NOW password, WCB number, hardware version, sequences and Kyber config) and flashes the firmware again. It is a true clean slate.
+- **Erase NVS Only** erases the settings and keeps the firmware. The board restarts with factory defaults.
 
-### Factory Reset Options
+The checkbox **Push current configuration after flashing** applies the Wizard's current configuration to the board once a firmware flash finishes. It applies to the firmware choice only.
 
-The Factory Reset modal offers:
+### Stored commands and older firmware
 
-- **Erase NVS + Load Fresh Firmware** — wipes all stored settings and re-flashes the latest firmware. Use this for a true clean slate.
-- **Erase NVS Only** — wipes all stored settings but keeps the existing firmware. The board reboots with factory defaults.
+WCB 7.0.1 keeps stored commands in a new store that older firmware cannot read. If a write would put older firmware on a board that has already moved its stored commands, the Wizard asks you to confirm first, because the board would then show none of them. A factory reset is never asked about, since it erases them anyway. [[Adding-DroidNet-to-Your-Droid]] explains the move to 7.0.1.
 
-An optional checkbox, **Push current configuration after flashing**, re-applies the wizard's current config to the board automatically after a firmware flash completes.
+### Boards you reach wirelessly
 
-## Related Pages
+Boards on the mesh that are not plugged into the Booster can be reached through one that is. **Connect** on a free board slot offers **Remote via WCB n**, which pulls and pushes configuration wirelessly. Such a board cannot use **⬆ Update FW** or **🏭 Factory Reset**; a message tells you to connect it by USB. **⬆ OTA** does work for it.
 
-- [[WCB-Tab]] — Sending commands, stored commands, backups, and the always-on listener
-- [[Firmware-Tab]] — Flashing Arduino and ESP32 firmware via file upload
-- [[Config-Tab]] — Enabling the WCB feature and configuring the always-on listener
-- [[Troubleshooting]] — Common WCB and firmware flashing issues
+### While the Wizard is connected
+
+While the Wizard is connected to a board, that board's always-on features pause: Live Output, stream triggers, the Victron responder and Comlink. The [[WCB-Tab]] says **Paused (WCB Wizard)** for the board. Disconnect in the Wizard when you finish, and they resume.
+
+Use the Wizard's **Stored Sequences** for the same stored commands the [[WCB-Tab]] edits.
+
+## Troubleshooting
+
+**Flashing does nothing, or the Wizard says to select the hardware version.** Pick the **Hardware Version** that matches the **VER:** on your board. See [[Troubleshooting]] for chip mismatch warnings.
+
+**Flashing is unavailable.** The firmware store is empty or partial. See the amber banner above.
+
+**Update FW and Factory Reset refuse.** The board is connected wirelessly. Connect it to the Booster by USB.
+
+**Live Output on the WCB tab is silent.** The Wizard may still be connected to the board. Disconnect in the Wizard.
+
+## Related pages
+
+- [[WCB-Tab]]: sending commands, stored commands, backups and the setup check
+- [[Firmware-Tab]]: flashing Arduino and ESP32 firmware by file upload
+- [[Config-Tab]]: switching the WCB feature on and setting up always-on
+- [[Adding-DroidNet-to-Your-Droid]]: moving a board to WCB 7.0.1
+- [[Troubleshooting]]: WCB and firmware flashing problems

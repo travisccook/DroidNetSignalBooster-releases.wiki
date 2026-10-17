@@ -1,13 +1,22 @@
 # WCB Tab
 
-The WCB tab provides tools for sending commands, managing stored configurations, and
-monitoring Wireless Communication Board (WCB) devices.
+The WCB tab is where you watch a Wireless Communication Board (WCB), send it commands, edit its stored commands and keep backups of its configuration.
 
-> **Note:** This tab is an optional feature. Enable it in [[Config-Tab]] → Feature Management
-> → **WCB Management**.
+## What it does
 
-<!-- screenshot:wcb-overview - Connected WCB showing preset buttons, always-on status, live output with data, command input -->
+The WCB tab works with the WCBs plugged into the Signal Booster by USB. For the board you pick, it lets you:
+
+- Watch the board's serial output live and type commands to it.
+- Send a command with one click from a row of preset buttons.
+- Edit the board's **stored commands**, the named command lists that live on the board.
+- Back up the board's whole configuration, and restore a backup to the board.
+
+To change a board's settings (ports, baud rates, ESP-NOW, hardware version) or to update its firmware, use the **[[WCB-Wizard]]**. The Wizard calls stored commands **Stored Sequences**.
+
+<!-- screenshot:wcb-overview - Connected WCB showing preset buttons, the connection summary line, live output with data, command input -->
 ![WCB tab with connected device, preset command buttons, and live output showing WCB data](images/wcb-overview.png)
+
+The tab is **off until you switch it on**. Turn on **WCB Management** in **Config → Features → Optional Features**. Until then the tab shows a **Turn on in Config** button. See [[Config-Tab]].
 
 ## What you need
 
@@ -22,342 +31,175 @@ monitoring Wireless Communication Board (WCB) devices.
 - **WCB** and **More WCBs:** this page and the [[WCB-Wizard]].
 - **Your droid's serial boards:** see [[What-You-Need]].
 
-**Already have WCBs?** Keep them. Plug one into the Booster with USB; the others stay on the mesh. See [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]].
+**Already have WCBs?** Keep them. Plug one into the Booster with USB; the others stay on the mesh. See [[Adding DroidNet to Your Droid|Adding-DroidNet-to-Your-Droid]]. That page also covers moving a board to WCB 7.0.1, which moves its stored commands to a new store that older firmware cannot read.
 
-## Overview
+## Set it up
 
-The WCB tab lets you:
+1. Turn on **WCB Management** in **Config → Features → Optional Features**.
+2. On the **WCB Boards** card in **Config → Features**, tick each USB device that is a WCB. Only ticked devices appear in this tab's **WCB Device** list. If none is ticked, the tab shows **Mark a board in Config**.
+3. For a board that other DroidNet features use (stream triggers, Victron answers, Comlink), switch on **Always-on** for it on the same card. Always-on keeps the board's serial link open in the background, so the tab, the triggers and Comlink can share it. The card, its status and its Forget button are described on [[Config-Tab]], and what each feature asks of your WCBs is on [[Adding-DroidNet-to-Your-Droid]].
+4. In the tab, pick the board in the **WCB Device** list. The tab connects to it.
 
-- Send commands to a connected WCB device
-- Use per-device editable preset buttons for common operations
-- Manage stored key-value command pairs and send them to the device
-- Create and restore configuration backups with delta detection and scheduling
-- Monitor real-time output in the Live Output window
+Always-on is tied to the USB port the board is plugged into. Keep each WCB in the same port; if you move one, turn always-on on again for its new port.
 
-To flash WCB firmware or configure a new board, use the **[[WCB-Wizard]]** tab instead.
+## Everyday use
 
----
+### The connection
 
-## Selecting a Device
+The **Device Connection** card shows a badge, and one summary line under the list with the board, its firmware version and how the tab is connected.
 
-The **Device Connection** card contains the **WCB Device** dropdown. Select the device you
-want to work with. The connection status badge in the card header updates when a connection is
-established. An inline status row below the dropdown shows the device state once connected.
+| Badge | Meaning |
+| --- | --- |
+| **Connected (always-on)** | The tab shares the board's always-on connection. There is no Disconnect button. |
+| **Connected (temporary)** | The tab opened its own connection. It ends when you click **Disconnect** or close the page. A **Set up always-on in Config** link appears. |
+| **Paused (WCB Wizard)** | The WCB Wizard is connected to this board. Live output, stream triggers, the Victron responder and Comlink pause for it until you disconnect in the Wizard. The banner has an **Open WCB Wizard** button. |
+| **Disconnected** | Not connected. |
 
-Click **DISCONNECT** to release the active connection.
+If you switch boards while the stored-command table holds edits that are not on the board yet, the tab asks before it throws them away.
 
-> **Tip:** Keep each WCB on the same USB port across reboots. WCB always-on listeners are
-> identified by USB port path, so moving a device to a different port breaks the binding.
-> See [Always-On Monitoring](#always-on-monitoring) below.
+### Live output and commands
 
----
+The **Live Output** card shows everything the board sends.
 
-## Sending Commands
+- **Auto-scroll** keeps the newest line in view (on by default).
+- **Timestamps** adds a time to each line. The times come from the Booster. A badge appears when the Booster's clock and your browser's clock disagree noticeably, and says by how much.
+- **Copy** copies the output, and **Clear** empties it.
+- Drag the handle under the output to change its height.
 
-### Manual Commands
+To send a command, type it in the box under the output and press **Enter** or click **Send**. Let a command finish before you send the next: a **BACKUP** can take 10 to 30 seconds.
 
-1. Type a WCB command in the input field at the bottom of the **Live Output** card.
-2. Press **Enter** or click the **Send** button.
-3. The response appears in the Live Output window.
+### Preset buttons
 
-### Command Builder
+Buttons next to the **WCB Device** list send a command with one click. Each board has its own set. Click **Edit presets** to rename a button (up to 20 characters), change its command (up to 100), add one with **+ Add Command**, remove one, or **Reset to Defaults**. A reset only takes effect when you click **Save**.
 
-For commands with structured parameters, switch a command row to **Builder** (the Builder /
-Text toggle) to compose it from a guided, fielded form instead of typing raw serial syntax.
-The WCB tab includes a bundled library of command templates for common boards, so you can pick
-the command and fill in its parameters without memorising the format. Toggle back to **Text**
-at any time to view or edit the raw command before sending.
+### Stored commands
 
-### Preset Commands
+The **Stored Commands** card lists the board's stored commands, loaded from the board when you connect. Each row has a **KEY** (up to 15 letters and digits) and a **VALUE**. A command such as `;C<key>` runs a stored command by its key. [[Automating-with-WCB-Commands]] shows how DroidNet's triggers use them.
 
-Preset buttons appear next to the device dropdown once a device is selected. The defaults are:
+Each row has these buttons:
 
-| Button | Command | Description |
-|--------|---------|-------------|
-| **BACKUP** | `?BACKUP` | Trigger a full configuration backup |
-| **CONFIG** | `?CONFIG` | Show current configuration summary |
-| **STATS** | `?STATS` | Device statistics |
-| **MAESTRO LIST** | `?MAESTRO,LIST` | List registered Maestro routings |
-| **KYBER LIST** | `?KYBER,LIST` | List Kyber crystal mappings |
-| **IDENTIFY** | `?IDENTIFY` | Identify the board |
-| **DON** | `?DON` | Enable debug output |
-| **DOFF** | `?DOFF` | Disable debug output |
+| Button | What it does |
+| --- | --- |
+| **Test** | Sends the value to the board now, one command at a time, without storing it. |
+| **Update** | Stores this row on the board. The row stays highlighted until the board answers that it stored it. |
+| **Remove** | Deletes the key from the board, after you confirm. |
+| **Builder** | Opens a guided form for the value, in place of typing raw text. The form comes from the board command library. |
 
-> **Note:** Presets are saved **per device**. Each WCB in your project can have its own
-> customised set.
+At the top and bottom of the card:
 
-### Editing Presets
+- **Add** adds an empty row. Start a value with `***` to make it a comment; comments are coloured.
+- **Update All** stores every row, one after another. A message at the end says how many the board saved, which it refused and why, and which got no answer. Rows the board did not save stay highlighted.
+- **Clear All** deletes every stored command from the board, after you confirm. Export first to keep a copy.
+- **Delimiter parsing** shows the board's command delimiter (`^` unless you changed it on the board) as line breaks. The stored value is unchanged.
+- **Delay between commands (Update All)** is a slider from 100 to 1000 ms, 250 by default. Raise it if some commands do not stick.
+- **Export** saves the rows as a `.json` file. **Import** loads one and replaces the table; imported rows are unsaved until you click **Update All**.
+- **KEY** and **VALUE** have filter boxes.
+- **Update Library**, with the library version beside it, downloads a newer board command library for **Builder** from the community catalog, without a system update.
 
-Click the pencil icon (✏) next to the preset buttons to open the **Preset Editor** modal.
-From there you can rename, reorder, add, remove, and reset presets to defaults. Changes are
-saved per device and load automatically when you select that device in future.
-
----
-
-## Live Output
-
-The **Live Output** card displays all incoming serial data from the connected WCB in real
-time.
-
-- **Auto-scroll** checkbox keeps the newest data visible (checked by default).
-- **Copy** copies the current output to the clipboard.
-- **Clear** empties the output window.
-- Drag the **resize handle** at the bottom of the card to adjust the output area height.
-
-> **Note:** Lines starting with `***` are displayed as colour-coded comments.
-
----
-
-## Stored Commands
+A value counter turns amber above 250 characters and red above 500. A value that contains the board's command start text (`^?` by default) cannot be stored, because the firmware reads it as the start of a new command. The tab keeps that row highlighted, does not send it, and says why.
 
 <!-- screenshot:wcb-stored-commands - Stored Commands table with filters, Update Delay slider, Export/Import, and Configuration Backups history -->
 ![Stored Commands interface with backup history and restore options](images/wcb-stored-commands.png)
 
-The **Stored Commands** card manages a key-value table of commands that can be sent to the
-device.
+## Configuration backups
 
-### Managing Commands
+The **Configuration Backups** card keeps backups of the whole board configuration on the Booster, not in your browser. Each board has its own list.
 
-| Action | Description |
-|--------|-------------|
-| **Add** | Create a new key-value row |
-| **Update All** | Send all commands to the device sequentially |
-| **Clear All** | Remove all stored commands (export first to save a local copy) |
+- **Backup Now** asks the selected board for its configuration and adds an entry (10 to 30 seconds).
+- The **Auto** badge shows whether scheduled backups are on and how often. The gear opens **Backup Settings**.
+- **Delete Board's Backups** deletes every backup of the selected board and keeps other boards' backups.
 
-Values are editable inline. Click a value cell to edit it directly.
+**Backup Settings**:
 
-> **Tip:** Add a row with key `***` to insert a comment line. Comments are shown with
-> distinctive colour coding and are not sent to the device.
+| Setting | Range | Default |
+| --- | --- | --- |
+| Enable automatic backups | On or off | On |
+| Backup Interval (hours) | 0.5 to 24 | 1 |
+| Max Backups to Keep (for each WCB) | 5 to 500 | 50 |
+| Save all backups | On or off | Off: only a changed configuration is saved |
 
-### Filtering
+The **Danger zone** in the same dialog has **Delete all backups (every board)**. After deleting backups, Comlink's stored-command list for a board stays empty until that board's next backup.
 
-Filter the table by **KEY** or **VALUE** using the column-header filter fields. A clear (×)
-button appears when a filter is active.
+Each backup row shows the date and time, the board's WCB number and MAC, a checksum and a summary of what changed since the backup before. Page through a long list with **Prev** and **Next**.
 
-### Delimiter Parsing
+- **Details** shows the backup information, the changes from the previous backup, a summary and the raw backup text, with a **Copy** button to restore on another device.
+- **Delete** removes one backup.
+- A failed backup shows **ERROR** with the reason and a **Retry** button.
 
-When **Delimiter parsing (^ ↔ newline)** is checked, `^` characters in values are displayed
-as line breaks. This makes multi-line stored command values readable. The `^` is preserved
-when sent to the device.
+### Restoring a backup
 
-### Update Delay
+1. Click **Restore** on a backup row. The dialog says which board it restores **To**.
+2. Choose the mode:
+   - **Board is already set up** restores the exact backed-up state. Use it when the board still uses this backup's command delimiter.
+   - **Board was just factory-reset** starts from the default `^` delimiter and applies the backed-up settings, including a custom delimiter.
+3. Optionally click **Preview** to read the commands first.
+4. Click **Restore**.
 
-The **Update Delay** slider (100–1000 ms, default 250 ms) sets the pause between commands
-when **Update All** sends multiple entries. Increase this if your WCB drops responses from
-rapid commands.
+Restoring overwrites the board's current configuration. If the backup came from a different board, the dialog says so and asks you to tick **I understand. Restore this backup onto this board.** The restore replaces that board's settings, including its WCB number and MAC octets.
 
-### Export and Import
+## WCB setup check
 
-- **Export** saves the current stored commands as a `.json` file.
-- **Import** loads a previously exported `.json` file into the table.
+DroidNet checks each WCB that has an always-on listener for the settings its features need. When something is missing, a **WCB setup needs attention** banner shows on every tab with a **Review and fix** button.
 
-Use Export/Import to back up your command set or share it with another device.
+The **WCB setup check** dialog lists each finding as a **Problem**, **Warning** or **Note**, with the board and the features it affects. A finding can offer fix buttons. A fix shows the commands it will send, asks you to confirm, sends them, then reads the board's configuration again to check the change took. **Ignore** hides a setting you set that way on purpose, and **Stop ignoring** brings it back. **Check again** runs the check again.
 
----
+<!-- screenshot:wcb-health-dialog - WCB setup check dialog with a Warning finding, its fix button and the Ignore button -->
 
-## Configuration Backups
+## WCB commands
 
-The **Configuration Backups** card saves and restores the full WCB device configuration
-server-side on the Signal Booster — backups are **not** stored in your browser.
+Send commands from the **Live Output** box or the preset buttons. These are the default presets:
 
-### Creating a Backup
+| Button | Command |
+| --- | --- |
+| **BACKUP** | `?BACKUP` |
+| **CONFIG** | `?CONFIG` |
+| **STATS** | `?STATS` |
+| **MAESTRO LIST** | `?MAESTRO,LIST` |
+| **KYBER LIST** | `?KYBER,LIST` |
+| **IDENTIFY** | `?IDENTIFY` |
+| **WDP** | `?WDP` |
+| **WDP DUMP** | `?WDP,DUMP` |
+| **WDP POLL** | `?WDP,POLL` |
+| **DON** | `?DON` |
+| **DOFF** | `?DOFF` |
 
-Click **Backup Now** (enabled once a device is selected). The device sends its configuration;
-a backup entry appears in the table when complete. This may take 10–30 seconds.
+**BACKUP** reads the whole configuration and **CONFIG** a summary. **MAESTRO LIST** shows the Maestro routing stored on the board. The **WDP** presets show the boards the WCB has heard on the mesh, give that list in machine-readable form, and make the board announce itself and ask for the others' announcements now. **DON** and **DOFF** turn the board's debug output on and off. For the rest, send `?HELP` to the board, or see the command reference in [Greg Hulette's WCB repository](https://github.com/greghulette/Wireless_Communication_Board-WCB).
 
-### Backup Settings
+DroidNet's own triggers (`@A`, `@D`, `@F`, `@LOCK`, the Victron answer and `;M`) are covered on [[Automating-with-WCB-Commands]].
 
-Click the gear icon in the card header to open **Backup Settings**:
+### Wiring a Maestro for `;M`
 
-| Setting | Range | Default | Description |
-|---------|-------|---------|-------------|
-| Enable automatic backups | On/Off | Off | Triggers periodic backups automatically |
-| Backup Interval (hours) | 0.5–24 | 1 | How often to check for changes |
-| Max Backups to Keep | 5–500 | 50 | Count-based retention limit |
-| Save all backups | On/Off | Off | When off, only saves when configuration changes (delta mode) |
+A WCB runs a Maestro through the Booster with a `;M` command. That command is explained only on [[Automating-with-WCB-Commands]]. The WCB side is set up like this:
 
-The **Auto: On / Auto: Off** badge in the card header reflects the current scheduled-backup
-state.
+1. Wire the WCB S-port's TX to the Maestro's RX pin, and set the Maestro to **USB Dual Port** mode in the Maestro Control Center.
+2. Register the wiring on the WCB: `?MAESTRO,M<id>:W<wcb>S<port>:<baud>`. For example, `?MAESTRO,M1:W2S1:57600` puts Maestro 1 on WCB 2, S-port 1. The `<id>` is a slot from 1 to 8, and S3 to S5 do not accept more than 57600.
+3. Use the **MAESTRO LIST** preset to confirm the routing is stored.
 
-### Backup Table
+The baud you register must be the **WCB link baud** of that Maestro in the [[Maestro-Tab]], or every command arrives garbled and nothing happens. The default is 57600, and you can change it for each Maestro. Do not give the Maestro's TTL port an always-on listener; the Booster reserves that port.
 
-Each backup row shows:
+## Troubleshooting
 
-| Column | Description |
-|--------|-------------|
-| Date/Time | Timestamp of when the backup was captured |
-| WCB # | The WCB board number stored on the device |
-| MAC | Device MAC address (used to identify the board) |
-| Checksum | Configuration checksum for change detection |
-| Changes | Summary of what changed since the previous backup (or "Initial backup") |
+**The WCB Device list is empty.** No device is marked as a WCB. Tick yours on the **WCB Boards** card in Config.
 
-Use the **Prev / Next** buttons to page through a long backup history.
-Click **Delete History** to remove all stored backups for the selected device.
+**The badge says Paused (WCB Wizard).** The Wizard is connected to this board. Disconnect in the [[WCB-Wizard]].
 
-### Backup Details
+**The tab lost the board after I moved the cable.** Always-on is tied to the USB port. Plug the board back where it was, or turn always-on on again for the new port in Config.
 
-Click the **Details** button on a row to open the **Backup Details** modal, which shows
-the full backup information and lets you copy the raw backup data.
+**Rows stay highlighted after Update All.** The board refused them, did not answer, or the value cannot be stored (see Stored commands above). The message at the end of Update All names the keys and the reason. Raise the delay slider if the board did not answer.
 
-### Restoring a Backup
+**A backup shows ERROR.** Click **Retry**. If it keeps failing, check that the board answers `?BACKUP` in the Live Output box.
 
-1. Click **Restore** on a backup row.
-2. Choose a restore mode:
+**A `;M` command does nothing.** The most common cause is a baud mismatch between the WCB S-port and the Maestro's **WCB link baud**. See Wiring a Maestro for `;M` above and [[Troubleshooting]].
 
-| Mode | What it does |
-|------|-------------|
-| **Configured Board** | Sends only the commands needed for a board with its existing bootloader and settings intact. Use for most restores. |
-| **Factory Reset Board** | Sends a full command set suitable for a freshly erased board with factory defaults. Use after a factory reset. |
+**Garbled or missing output.** Never open a separate serial connection (for example in the [[Serial-Tab]]) to a port that has an always-on listener. Both fight for the data. Use this tab, which shares the connection.
 
-3. Optionally click **Preview** to inspect the commands that will be sent before committing.
-4. Click **Restore** to send the commands to the device.
+## Related pages
 
-> **Warning:** Restoring overwrites the current WCB configuration. Back up first if you are
-> unsure.
-
-### Firmware Compatibility
-
-DroidNet's backup parser supports both the v5.6 (concatenated-token) and v6.1
-(HCR_Integration comma-grammar) backup formats. Backups captured from boards running either
-firmware version are read and restored correctly.
-
----
-
-## Always-On Monitoring
-
-WCB devices can be configured for continuous background monitoring that persists when you
-navigate to other tabs. This is configured in [[Config-Tab]] → WCB Always-On Monitoring.
-
-### What It Does
-
-An always-on listener opens the serial port on startup and keeps it open indefinitely,
-automatically reconnecting if the device is unplugged and re-plugged. Incoming data is
-captured even when you are not viewing the WCB tab.
-
-### Identity and Port Binding
-
-Listeners are bound to a **USB port path** (the physical socket on the Signal Booster). If
-you move a WCB to a different USB port, the listener can no longer find it.
-
-- Each listener entry has a **baud-rate selector** and an **enable toggle**.
-- Click **Save Configuration** to apply changes.
-- Changes require a **device restart** to take effect.
-
-### The "Attention Needed" Warning Banner
-
-If a configured listener cannot bind its device, a yellow **WCB Always-On Attention Needed**
-banner appears at the top of every page. The banner shows how many listeners are affected and
-explains the likely cause (unplugged, moved to a different USB port, or the port is now
-reserved by the Maestro mediator).
-
-<!-- screenshot:wcb-alwayson-warning-banner - DEFERRED: needs console dev-server WCB always-on mocks (not yet implemented). -->
-
-Click **Open WCB Settings** in the banner to jump to the WCB tab.
-
-### Per-Entry Status and the Forget Button
-
-Each always-on entry in the Config tab shows a live status:
-
-| Status | Meaning |
-|--------|---------|
-| `ok` | Listener is active and the device is found |
-| `device_missing` | The configured USB device is not currently connected |
-| `wrong_device` | A different device is on the expected port |
-| `maestro_reserved` | The port is reserved by the Maestro TTL mediator; both cannot share it |
-| `port_conflict` | Another process holds the port |
-
-For entries in a non-`ok` state, a **Forget** button appears. Clicking **Forget** removes the
-stale entry from the always-on configuration. Re-add the device once it is reconnected and
-on its expected port.
-
-<!-- screenshot:wcb-alwayson-config - DEFERRED: needs console dev-server WCB always-on mocks (not yet implemented). -->
-
-> **Important:** Opening a separate serial connection to a port that already has an always-on
-> listener will cause both to compete for data, resulting in garbled or dropped output. Use
-> the WCB tab's built-in command interface instead — it is aware of active listeners and
-> enqueues writes safely.
-
----
-
-## Triggering Maestro Subroutines over WCB (`;M` commands)
-
-A WCB can trigger subroutines on a Pololu Maestro connected to the Signal Booster via a
-dedicated TTL wire and the **USB Dual-Port** serial mode. The Signal Booster acts as a
-mediator: it reads the WCB's 4-byte trigger frames arriving on the Maestro's TTL port and
-re-issues them on the Maestro's command port.
-
-### Wiring
-
-Connect the WCB's designated S-port TX line to the Maestro's RX pin. Set the Maestro to
-**USB Dual Port** mode in the Maestro Control Center so the TTL port forwards bytes to the
-host without executing them.
-
-### Critical: S-Port Baud Must Be 57600
-
-> **Warning:** The WCB S-port baud rate for the Maestro connection **must be set to 57600**.
-> The Signal Booster mediator uses `WCB_LINK_BAUD = 57600` to frame the incoming bytes. If
-> the WCB's S-port baud differs from 57600, every trigger frame is mis-sampled as garbage and
-> `;M` commands silently do nothing.
-
-Register the routing on the WCB using:
-
-```
-?MAESTRO,M<id>:W<wcb>S<port>:57600
-```
-
-For example, to register Maestro #1 on WCB #2, S-port 1 at 57600:
-
-```
-?MAESTRO,M1:W2S1:57600
-```
-
-Use the **MAESTRO LIST** preset button to confirm the routing is stored.
-
-### Sending a Trigger
-
-From any WCB command source (Comlink, serial, stored command), send:
-
-```
-;M<id><subroutine>
-```
-
-where `<id>` is the Maestro device number (1–12) and `<subroutine>` is the 0-based subroutine
-index to run.
-
-For example, to run subroutine 1 on Maestro #1:
-
-```
-;M11
-```
-
-> **Note:** Subroutine numbers are 0-based and match the index shown in the Maestro Sequence
-> Library. `;M10` runs subroutine 0, `;M11` runs subroutine 1, and so on.
-
-### Always-On Listener Requirement
-
-The Maestro TTL port must **not** have an always-on WCB listener configured on it. The
-mediator exclusively owns that port. If an always-on entry exists for the Maestro's TTL port,
-it will appear with `maestro_reserved` status and must be removed with **Forget**.
-
----
-
-## Tips
-
-- Wait for a command to complete before sending the next one.
-- Large WCB responses (such as `?BACKUP`) can take 10–30 seconds.
-- Use **DON** (`?DON`) to enable verbose debug output for troubleshooting; use **DOFF**
-  (`?DOFF`) to turn it off again.
-- Export your stored commands regularly so you have a recoverable copy.
-- The **Update Delay** slider prevents command collisions when sending multiple commands
-  in sequence.
-
----
-
-## Related Pages
-
-- [[Config-Tab]] — Enable WCB feature and configure always-on monitoring
-- [[WCB-Wizard]] — Flash WCB firmware and configure a new board
-- [[USB-Devices-Tab]] — View connected USB devices and port assignments
-- [[Serial-Tab]] — General-purpose serial monitor
-- [[Comlink-Tab]] — Send WCB commands remotely via UDP
-- [[Troubleshooting]] — WCB connection errors and `;M` trigger failures
+- [[Config-Tab]]: switch the WCB tab on, mark your WCBs and set up always-on
+- [[WCB-Wizard]]: change a board's settings and update its firmware
+- [[Automating-with-WCB-Commands]]: `;M`, `@A`, `@D`, `@F`, `@LOCK` and the Victron answer
+- [[Adding-DroidNet-to-Your-Droid]]: what each feature asks of your WCBs
+- [[USB-Devices-Tab]]: see connected USB devices
+- [[Serial-Tab]]: the general serial monitor
+- [[Comlink-Tab]]: send WCB commands from the phone app
+- [[Troubleshooting]]: WCB connection errors and `;M` failures
