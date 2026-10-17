@@ -14,7 +14,7 @@ flowchart LR
 
 Every command below is read from the WCB plugged into the Booster, so every command needs the same setup. [[Adding-DroidNet-to-Your-Droid]] walks through it. In short:
 
-1. **An always-on listener on that WCB.** Open [[Config-Tab]], go to **Features**, and under **WCB Boards** tick the board as a WCB, switch on **Always-on** and pick its baud rate. Reboot the Booster so the listener starts. The row then reads **Running**. Without a listener the Booster never sees the line and nothing happens. Once it runs, don't open that port yourself in the [[Serial tab|Serial-Tab]]: the two would compete for the same data.
+1. **An always-on listener on that WCB.** Open [[Config-Tab]], go to **Features**, switch on **WCB Management**, and under **WCB Boards** tick the board as a WCB, switch on **Always-on** and pick its baud rate. Reboot the Booster so the listener starts. The row then reads **Running**. Without a listener the Booster never sees the line and nothing happens. Once it runs, don't open that port yourself in the [[Serial tab|Serial-Tab]]: the two would compete for the same data.
 2. **The broadcast echo**, so a line sent from anywhere reaches the Booster. Send this once to the WCB the Booster is plugged into (the [[WCB-Tab]] can send it):
 
    ```text
@@ -104,7 +104,7 @@ The codes follow the HCR's stimulus: `H` happy, `S` sad, `M` angry and `C` scare
 
 **What it does.** A lockout keeps a Maestro channel still against everything the Booster sends: flourishes, library sequences, `@A` triggers, [[Cantina Studio|Cantina-Studio]] shows, the Maestro tab, and servo commands that pass through the Booster. Use it for a door with a gadget deployed through it. Lockouts are saved per Maestro and survive a reboot.
 
-**Syntax.** The id is the Maestro's own Pololu serial device number (0 to 127), not the `?MAESTRO` slot a `;M<id>` command uses. Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
+**Syntax.** The id is the serial device number stored on the Maestro itself (0 to 127). It is a separate setting from the `?MAESTRO` slot a `;M<id>` command uses, and the two can differ. Channels are 0-based, CH0 to CH23. The token is broadcast, and only the Booster that has that Maestro acts on it.
 
 | Line                         | Result                                |
 | ---------------------------- | ------------------------------------- |
@@ -119,7 +119,7 @@ The codes follow the HCR's stimulus: `H` happy, `S` sad, `M` angry and `C` scare
 @UNLOCK3,0,2
 ```
 
-**Good to know.** A synced sequence that a WCB starts with `;M` ignores lockouts, whatever sends it. To keep a lockout, give the sequence a trigger and start it with `@A` instead. Scripts from the Script Editor or Maestro Control Center, and servo commands sent straight to a Maestro in UART mode, also ignore lockouts.
+**Good to know.** A synced sequence that a WCB starts with a `;M` subroutine trigger ignores lockouts, whatever sends it. To keep a lockout, give the sequence a trigger and start it with `@A` instead. Scripts from the Script Editor or Maestro Control Center, and servo commands sent straight to a Maestro in UART mode, also ignore lockouts.
 
 **Configure it.** In the [[Maestro-Tab]], click the lock button in a channel's Actions to lock or unlock it by hand. A library sequence's **Guard** box keeps flourishes off its Maestro while it plays.
 
@@ -173,7 +173,7 @@ The reply reaches the WCB's own S-ports as a line ending in CR, not LF, so a boa
 
 **What it does.** Lets a WCB run a subroutine on a Pololu Maestro, or move its servos, even though the Booster is using that Maestro. The Maestro is set to USB Dual Port mode. The WCB writes its commands to the Maestro's RX pin, the Maestro hands them to the Booster over USB, and the Booster re-sends each one to the Maestro. The newest command wins: a `;M` command stops a Booster-played sequence or a running script on that Maestro.
 
-**Syntax.** `;M<id><subroutine>` runs a subroutine, with the id and the subroutine number written together. `;M<id>,<subroutine>` is the same command with a comma between them. Subroutine numbers are 0-based: the number badge on each synced sequence in the Maestro tab's library shows it, and only sequences ticked to sync get one. Servo commands take the form:
+**Syntax.** `;M<id><subroutine>` runs a subroutine, with the id and the subroutine number written together. `;M<id>,<subroutine>` is the same command with a comma between them. Subroutine numbers are 0-based: the number badge on each synced sequence in the Maestro tab's library shows it, and only sequences ticked to sync get one. `<id>` is the Maestro's `?MAESTRO` slot on the WCB, 1 to 8, set up on the [[WCB-Tab]]. `;M0…` goes to every Maestro, and `;M9…` to every Maestro on that WCB. Servo commands take the form:
 
 | Line                                                                   | Result                                        |
 | ---------------------------------------------------------------------- | --------------------------------------------- |
@@ -195,7 +195,7 @@ A subroutine trigger in the `;M<id><subroutine>` form works on WCB firmware 6.1 
 
 **Wiring and baud rate.** The WCB wiring, the `?MAESTRO` routing and the baud rate that must match on both ends are set up from the [[WCB-Tab]] (Wiring a Maestro for `;M`), and the Maestro's serial mode and link baud in the [[Maestro-Tab]]. A baud mismatch garbles every command and nothing happens.
 
-**Good to know.** `;M` frames ignore channel lockouts. To keep a lockout, start the sequence with `@A` instead.
+**Good to know.** A `;M` subroutine trigger starts the Maestro's own copy of a synced sequence, which ignores channel lockouts: to keep a lockout, start the sequence with `@A` instead. `;M` servo commands and `goHome` pass through the Booster, which leaves locked channels still.
 
 ## Related pages
 

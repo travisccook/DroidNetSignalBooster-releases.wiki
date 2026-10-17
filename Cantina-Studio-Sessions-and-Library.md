@@ -108,7 +108,7 @@ Going the other way, **✂ Crop** opens the crop editor, which can send a croppe
 
 **Crop is missing.** It appears only for a saved session whose song is on the Booster. Save first.
 
-**"Audio file missing" when opening a session.** The session opens without its song. Load the song again.
+**"Audio file missing" when opening a session.** The session opens without its song, and its beats and animation are kept but can't play. Don't load a song into it: Cantina Studio builds a new animation in place of the saved one, and auto-save stores that over the session within 30 seconds.
 
 **Opening a session warns that servo settings changed.** The animation still holds the old travel and groups. Press **🎲 Re-roll…** or use a section tool to rebuild it with the Maestro's current settings.
 

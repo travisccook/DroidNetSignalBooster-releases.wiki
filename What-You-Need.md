@@ -7,7 +7,7 @@ Already have a working droid? See [Already have a droid?](#already-have-a-droid)
 ## The base kit
 
 - **A Raspberry Pi 3, 3B or 3B+, a Pi Zero 2 W, or a Pi 4.** It becomes your Signal Booster. The original Pi Zero W and the Pi 5 are not supported.
-- **A microSD card, 8 GB or larger.** HCR backups, HoloFan clips and Display videos are all kept on the card, so a bigger card gives you more room.
+- **A microSD card: 8 GB minimum, 16 GB or larger recommended.** HCR backups, HoloFan clips and Display videos are all kept on the card.
 - **One or more WCBs** (Greg Hulette's Wireless Communication Boards), hardware version 1.0, 2.1, 2.3, 2.4, 3.1 or 3.2, running Greg's WCB firmware 7.0.1. The Booster's [[WCB Wizard|WCB-Wizard]] installs that firmware.
 - **A USB cable from the Pi to each WCB the Booster talks to directly.** A Booster listens to up to 4 WCBs on a Pi Zero 2 W, and up to 8 on a Pi 3 or Pi 4. If you run out of USB ports, add a USB hub, and use a powered hub if a device isn't detected.
 
@@ -37,7 +37,7 @@ Already have a working droid? See [Already have a droid?](#already-have-a-droid)
 | Several Boosters in one droid                                                           | A Pi for each extra Booster                                                                                                              | —                                                                             | WiFi, all on one network                                                                                                                                                                                                                                             | [[Multi-Booster-Droids]], [[Droid-Tab]] |
 | Remote access (Tailscale)                                                               | Internet access                                                                                                                          | —                                                                             | WiFi, in client mode                                                                                                                                                                                                                                                 | [[Remote-Access]]                       |
 
-These need nothing beyond the base kit: the Dashboard and Config tabs, the [[media editor|Media-Editor]] (Crop on the Display, CHiRP and HCR tabs and in Cantina Studio), the [[HoloFan Create|HoloFan-Create]] studio, and updates (online, or from an update package you upload).
+These need nothing beyond the base kit: the Dashboard and Config tabs, the [[media editor|Media-Editor]] (Crop on the Display, CHiRP and HCR tabs and in Cantina Studio), the [[HoloFan Create|HoloFan-Create]] studio, and updates (online, which needs internet access, or from an update package you upload).
 
 ## Droid map
 

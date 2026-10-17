@@ -24,7 +24,7 @@ A Booster that was seen before but is not reachable now stays in the list as an 
 
 ### Names
 
-Give each Booster its own name. A Booster still called `droidnet` that finds another device using that name takes the next free one (`droidnet-02`, `droidnet-03`, and so on). A name you type in **Config → Network → Device Name** that is already taken becomes `<name>-02` when you rename. A Booster with a name of its own is never renumbered later: if another device then answers to its name, its Droid tab card shows **Name in use** instead. If a Booster's network software renames it to `<name>-2.local`, DroidNet puts the name back by itself. [[Installation]] has the details.
+Give each Booster its own name. A Booster still called `droidnet` that finds another device using that name takes the next free one (`droidnet-02`, `droidnet-03`, and so on). A name you type in **Config → Network → Device Name** that is already taken becomes `<name>-02` when you rename. A Booster with a name of its own is never renumbered later: if another device then answers to its name, the Booster answers at `<name>-2.local` instead, and its Droid tab card shows **Name in use**. Rename one of the two to clear it. If the Booster is renamed to `<name>-2.local` while nothing else uses the name, DroidNet puts the name back by itself. [[Installation]] has the details.
 
 ## The Droid WiFi role
 
