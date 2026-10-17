@@ -173,7 +173,7 @@ DroidNet's own triggers (`@A`, `@D`, `@F`, `@LOCK`, the Victron answer and `;M`)
 A WCB runs a Maestro through the Booster with a `;M` command. That command is explained only on [[Automating-with-WCB-Commands]]. The WCB side is set up like this:
 
 1. Wire the WCB S-port's TX to the Maestro's RX pin. To read a reply from the Maestro (the get-queries in [[Automating-with-WCB-Commands]]), also wire the Maestro's TX to the same S-port's RX. The Maestro must be in USB Dual Port mode; if it isn't, the [[Maestro-Tab]] shows a **Serial Mode Issue** with a **Fix Now** button.
-2. Register the wiring on the WCB: `?MAESTRO,M<id>:W<wcb>S<port>:<baud>`. For example, `?MAESTRO,M1:W2S1:57600` puts Maestro 1 on WCB 2, S-port 1. The `<id>` is a slot from 1 to 8, and S3 to S5 do not accept more than 57600. Register one slot per S-port. On S1, give the slot the WCB's own number.
+2. Register the wiring on the WCB: `?MAESTRO,M<id>:W<wcb>S<port>:<baud>`. For example, `?MAESTRO,M2:W2S1:57600` puts Maestro 2 on WCB 2, S-port 1. The `<id>` is a slot from 1 to 8, and S3 to S5 do not accept more than 57600. Register one slot per S-port. On S1, give the slot the WCB's own number.
 3. Use the **MAESTRO LIST** preset to confirm the routing is stored.
 
 The baud you register must be the **WCB link baud** of that Maestro in the [[Maestro-Tab]], or every command arrives garbled and nothing happens. The default is 57600, and you can change it for each Maestro. Do not give the Maestro's TTL port an always-on listener; the Booster reserves that port.
