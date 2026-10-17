@@ -10,7 +10,7 @@ Every page has the same layout: a **header** across the top, a row of **warning 
 
 ![DroidNet Signal Booster web interface showing the header and navigation tabs](images/home-hero-overview.png)
 
-The tab you are on is kept in the address (`?tab=`), so you can bookmark a tab, reload it, and use the browser's Back and Forward buttons to move between tabs. The header and navigation bar stay at the top of the screen as you scroll.
+The tab you are on is kept in the address (`?tab=`), so you can bookmark a tab, reload it, and use the browser's Back and Forward buttons to move between tabs. The navigation bar stays at the top of the screen as you scroll.
 
 ## Header
 
@@ -23,7 +23,7 @@ From left to right the header holds:
 - **Online or Unreachable:** shows whether your browser can reach the Booster. It checks every 15 seconds. After two missed answers in a row it turns red and reads **Unreachable**; hover over it to see when the Booster stopped answering. A Booster that is simply restarting recovers on its own.
 - **Network mode:** **Access Point** when the Booster hosts its own WiFi, **Access Point (fallback)** when it fell back to a hotspot after failing to join your WiFi, or **WiFi: [network name]** when it has joined a network. While the Booster is unreachable it reads **Mode unknown**.
 - **Comlink View:** a link to the phone remote page. See [[Comlink-Tab]].
-- **Logs** and **Console:** developer pages that appear only on debug builds of the Booster. Normal images do not show them.
+- **Logs** and **Console:** developer pages that appear only when the Booster is in debug mode.
 - **Settings** (the gear): see below.
 
 ## Warning banners
@@ -35,14 +35,15 @@ A banner appears below the header when something needs attention, and goes away 
 | **Temporary access-point mode**    | The Booster could not join a saved WiFi network and is running its own hotspot instead.                                         | **Stay in AP mode permanently**, or **Retry WiFi**. See [[Network-Modes]]. |
 | **WiFi driver crashed**            | The Booster's WiFi hardware has stopped and cannot restart itself.                                                              | Power-cycle the droid to restore the hotspot.                              |
 | **WCB always-on attention needed** | A WCB's always-on listener cannot open its device: it may be unplugged, moved to another USB port, or now owned by the Maestro. | **Fix always-on settings** opens them in Config. See [[WCB-Tab]].          |
-| **HCR in File Access mode**        | An HCR maintenance session is running, so the HCR is silent while DroidNet works on its SD card.                                | **Open HCR tab**. See [[HCR-Tab]].                                         |
+| **HCR in File Access mode** | An HCR maintenance session is running, so the HCR is silent while DroidNet works on its SD card. | **Open HCR tab**. See [[HCR-Tab]]. |
+| **Do not power off the droid** (red) | The same banner, turned red, while DroidNet is flashing, restarting or writing to the HCR. It may read "Writing to the HCR card: do not power off the droid". | Keep the droid powered until it finishes. See [[HCR-Tab]]. |
 | **WCB setup needs attention**      | A WCB lacks a setting that one of the features you use needs.                                                                   | **Review and fix** opens the WCB setup check. See [[WCB-Tab]].             |
 
 A bar at the bottom of the screen, **This page is out of date**, appears when the Booster has been updated since the page loaded, for example in a tab you left open. Press **Reload now** to load the new version. DroidNet never reloads by itself, because the page may hold something you have not saved. See [[Updating]].
 
 ## Navigation tabs
 
-The navigation bar has 16 tabs. Seven are always there; nine appear only when the feature behind them is on. Switch a feature on under **Config → Features → Optional Features** (see [[Config-Tab]]). A feature that is switched off has no tab.
+The navigation bar has 16 tabs. Seven are always there. Eight appear when their switch under **Config → Features → Optional Features** is on (see [[Config-Tab]]), and Display appears on Pi models that support it. A feature that is switched off has no tab.
 
 | Tab               | When it appears                                                                    | What it is for                                                           |
 | ----------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -75,11 +76,11 @@ Press the **gear** in the header to open **Settings**.
 
 ![Settings window with the theme switch, the preserve tab switch and the tab list with visibility checkboxes](images/tab-settings-modal.png)
 
-- **Theme:** switch between light and dark. Your choice is saved in your browser. Until you choose, the interface follows your device's light or dark setting. It carries over when you switch to another Booster from the header.
-- **Preserve tab on device switch:** on by default. When on, choosing another Booster in the header keeps you on the same tab. When off, you land on the Dashboard.
+- **Theme:** switch between light and dark. It changes at once and is saved in your browser. Until you choose, the interface follows your device's light or dark setting. It carries over when you switch to another Booster from the header.
+- **Preserve tab on device switch:** on by default. When on, choosing another Booster in the header keeps you on the same tab. When off, you land on the Dashboard. It applies when you press **Save Changes**.
 - **Tab list:** every tab, in the order they appear. Drag a row, or use the up and down arrows beside it, to reorder. Untick a tab to hide it. Each row is marked **Core** or **Feature**, and a feature whose switch is off says "Off – turn on in Config → Optional Features". Display says "Not supported on this booster" on a Pi that cannot use it. Config says "Always shown".
-- **Reset to Default** asks you to confirm, then restores the default order and shows every tab again at once.
-- **Save Changes** applies the new order and what is hidden. Closing the window without saving discards them.
+- **Reset to Default** asks you to confirm, then restores the default order, shows every tab again and turns Preserve tab back on, at once.
+- **Save Changes** applies the new order, what is hidden and the preserve-tab switch. Closing the window without saving discards them.
 
 The tab order, what is hidden and the preserve-tab choice are saved on the Booster, so they apply in any browser you use with it. The theme is saved per browser.
 
@@ -91,10 +92,10 @@ The tab order, what is hidden and the preserve-tab choice are saved on the Boost
 
 | Shortcut  | Action                                                    |
 | --------- | --------------------------------------------------------- |
-| `Enter`   | Send the command in the box                               |
+| `Enter` | Send the command in the Serial tab's or the WCB tab's command box |
 | `↑` / `↓` | Step back and forward through the last 50 serial commands |
 
-There is no Ctrl+L shortcut. Use the **Clear** button in the Serial tab to clear the output.
+Use the **Clear** button in the Serial tab to clear the output.
 
 ## Phones and tablets
 

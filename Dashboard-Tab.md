@@ -46,7 +46,7 @@ The badge in the card header summarises the Booster:
 
 ### History charts
 
-Each of the four rows has a small chart button. Hover over a row, or press its chart button, to see a mini chart of the Booster's recent history for that metric. Click the mini chart or the button to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it.
+Each of the four rows has a small chart button. Hover over a metric's bar to see a mini chart of the Booster's recent history for that metric. Click the mini chart, or press the row's chart button, to open a larger chart in a window. In the larger chart, hover over the line to read the exact value at a point in time. Close it with the **×** button or by clicking outside it. On a phone the mini chart is hidden and only the chart button is shown.
 
 ### Busiest processes
 
@@ -126,7 +126,7 @@ A service has one of three looks:
 
 ## Features
 
-The Features card has one row for each optional feature that is switched on, with its current state. Press a row to open that feature's tab. A row for the [[Droid-Tab]] is there too, unless you have hidden that tab in Settings.
+The Features card has one row for each optional feature that is switched on, with its current state (SHADOW is the one feature with no row). Press a row to open that feature's tab. A row for the [[Droid-Tab]] is there too, unless you have hidden that tab in Settings.
 
 | Row                                          | What the state tells you                                                                                                                                       |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -134,7 +134,7 @@ The Features card has one row for each optional feature that is switched on, wit
 | **Maestro**                                  | **Connected** or **Not connected**                                                                                                                             |
 | **Comlink**                                  | **Enabled** or **Disabled**                                                                                                                                    |
 | **Victron**                                  | The battery level, for example "Battery 82%", marked **(stale)** when readings have stopped; **No reading yet** before the first one                           |
-| **CHiRP**, **Display**, **HCR**, **HoloFan** | Whether the feature is available                                                                                                                               |
+| **CHiRP**, **Display**, **HoloFan**, **HCR** | **Enabled** (HCR: **Available**). The row only tells you the feature is on. |
 | **Droid**                                    | **See all boosters**                                                                                                                                           |
 
 When no optional feature is on, the card says "No optional features enabled — turn them on in Config."
@@ -145,12 +145,10 @@ When no optional feature is on, the card says "No optional features enabled — 
 
 The USB Devices card lists what is plugged in, with a count badge ("2 Connected") and a **Refresh** button. Each device shows:
 
-- its name, with a pencil button to rename it
+- its automatic name, with a pencil button to rename it
 - its port, vendor and product
-- the baud rate last used with it
-- a **VH Shared** badge when VirtualHere is sharing it
 
-Press the pencil, type a new name in the box that opens and press **OK**. The name is saved at once and used on the Serial and Firmware tabs too. For everything else about USB devices, including how two identical boards are told apart, see [[USB-Devices-Tab]].
+Press the pencil, type a new name in the box that opens and press **OK**. The new name is saved and shows on the USB Devices, Serial and Firmware tabs. This Dashboard card keeps showing the automatic name. For everything else about USB devices, including how two identical boards are told apart, see [[USB-Devices-Tab]].
 
 ## Refresh rate
 

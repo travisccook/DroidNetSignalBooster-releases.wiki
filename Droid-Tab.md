@@ -30,7 +30,7 @@ A Booster that has started its own hotspot with no other Booster joined to it is
 
 You switch Boosters with the **device selector** at the top left of the header, on every tab. It is not part of the Droid tab.
 
-1. Open the selector under the DroidNet title. It lists the Boosters found on the network by name. The **↻** button next to it scans again.
+1. Open the selector next to the DroidNet title. It lists the Boosters found on the network by name. The **↻** button next to it scans again.
 2. Choose a Booster. The browser opens that Booster's web interface.
 
 With **Preserve tab on device switch** on (the default), you land on the same tab you were using. With it off, you land on the Dashboard. The switch is in **Settings** (the gear in the header); see [[Web-Interface]]. Your light or dark theme choice is carried over to the other Booster.
@@ -54,7 +54,7 @@ The Devices card has one row for each Booster. Its header has:
 | **CPU**      | A bar and percentage. It is an estimate worked out from the Booster's load, not a direct reading. The bar turns yellow at 50% and red at 80%. |
 | **Uptime**   | How long the Booster has been running                                                                                                         |
 | **USB**      | How many USB devices are plugged into it                                                                                                      |
-| **Features** | A badge for each feature running on it: Comlink, VH (VirtualHere), Maestro, WCB, Victron                                                      |
+| **Features** | A badge for each feature that is on: Comlink, VH (VirtualHere running), Maestro (a Maestro connected), WCB (an always-on listener running), Victron |
 
 The badges beside a Booster's name:
 
@@ -84,11 +84,11 @@ An offline row has a trash button. **Remove** asks first, then deletes the entry
 
 ## Software updates
 
-**Check for Updates** asks every online Booster for its version and compares it with the latest public release. The Version column then shows a check or an up-arrow for each. If a Booster cannot be reached during the check, its earlier answer is kept rather than cleared. The tab also runs this check by itself when you open it, at most once every ten minutes.
+**Check for Updates** asks every online Booster for its version and compares it with the latest public release. The Version column then shows a check or an up-arrow for each. If a Booster cannot be reached during the check, its earlier answer is kept rather than cleared. The tab also runs this check by itself when you open it, at most once every ten minutes. Each Booster checks for and downloads the release itself, so do this while the Boosters are on a WiFi network with internet, not on the lead's hotspot. See [[Updating]].
 
 ### Update one Booster
 
-Press the up-arrow in that Booster's Version column. It asks you to confirm, because the Booster restarts; if it is the Booster serving this page, the page reconnects when it is back. A progress bar appears under the row. If an update fails, **Retry** replaces the bar; other Boosters carry on independently.
+Press the up-arrow in that Booster's Version column. It asks you to confirm, because the Booster restarts; if it is the Booster serving this page, the page reconnects when it is back. A progress bar appears under the row. If an update fails, the row shows the error and a **Retry** button; other Boosters carry on independently.
 
 ### Update all Boosters
 
@@ -111,7 +111,7 @@ It reads one WCB that is plugged into this Booster, only when you open the Droid
 What it needs:
 
 - a WCB plugged into this Booster with **always-on** turned on for it, in **Config → Features → WCB Boards** (see [[WCB-Tab]]). A Booster with no WCB asks another Booster in the droid instead.
-- WCB firmware that has WDP, which is 6.2 or later. DroidNet's WCB firmware is Greg Hulette's 7.0.1. Older firmware says it does not know the command.
+- WCB firmware that has WDP, which is 6.2 or later. The WCB firmware DroidNet ships is Greg Hulette's 7.0.1. Older firmware says it does not know the command.
 - WDP switched on in the WCB. If it is off, the card says so and names the command that turns it on (`?WDP,ON`).
 
 Each WCB gets a card of its own:
@@ -120,7 +120,7 @@ Each WCB gets a card of its own:
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Title**          | The WCB's number, its alias if it has one, and the Booster it is plugged into                                                                                                                                  |
 | **Details**        | Its firmware, its hardware version, and **live**, **not heard for** a time, or **this board** for the WCB that answered                                                                                        |
-| **Ports S1 to S5** | The device announced on each serial port: its type, firmware and when it was last heard, or "not heard lately" if it is remembered but quiet. A port with nothing announced is grouped as "nothing announced". |
+| **Ports S1 to S5** | The device announced on each serial port: its type, firmware and when it was last heard, or "not heard lately" if it is remembered but quiet. A port with nothing announced is grouped as "nothing announced". A label set on the WCB for a port is shown too, so a labelled port appears even when nothing announces on it. |
 | **Maestro**        | Any Maestro on that WCB, with its ID and baud rate                                                                                                                                                             |
 
 Below the WCB cards a **Mesh clients** strip lists boards that are on the mesh without being a WCB, for example a HoloLifter, with their firmware and whether they are live.
@@ -142,7 +142,7 @@ This card flashes the same firmware file to matching boards plugged into several
 3. **Tick the boards** you want.
 4. **Press Flash Selected.** It asks you to confirm, listing the boards, and warns you not to unplug them until it finishes. Flashing then runs on all ticked boards at once, each with its own elapsed time. A failed board shows its error and a **Retry** button without affecting the others.
 
-Boards that are Greg's WCBs are listed like any other ESP32 on a CP210x adapter, so look at the Booster and port before you tick one. A WCB is normally updated from the WCB Wizard, which keeps its configuration; see [[WCB-Wizard]].
+Don't flash a WCB from this card: it does not keep the WCB's settings or firmware channel, and a WCB on a CP210x adapter is listed here like any other ESP32. Update a WCB from the [[WCB-Wizard]].
 
 ## Related pages
 

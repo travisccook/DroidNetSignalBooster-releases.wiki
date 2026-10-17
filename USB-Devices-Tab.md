@@ -14,7 +14,7 @@ The tab has three cards:
 
 ![USB Devices tab showing connected devices, including two identical boards with port-based suffixes](images/usb-devices.png)
 
-The names you set here are used everywhere else a board is chosen: the Serial and Firmware tabs, the Dashboard and the Droid tab's flash card.
+The names you set here are used on the Serial and Firmware tabs. The Dashboard's USB card and the Droid tab's flash card show each board's automatic name.
 
 ## Connected Devices
 
@@ -29,7 +29,7 @@ Each device is a card with:
 | **Port**                 | The device's USB bus path, for example `/dev/bus/usb/001/002`                                                               |
 | **Vendor**               | The USB vendor name, for example "Silicon Labs"                                                                             |
 | **Product**              | The USB product name, for example "CP210x USB to UART Bridge"                                                               |
-| **Serial**               | The device's own serial number, if its hardware has one. Otherwise the card says "No serial number (name may not persist)". |
+| **Serial** | The device's own serial number, if its hardware has one. Otherwise the card says "No serial number (name may not persist)"; the ✓ line below it is the one to go by. |
 | **Name will persist...** | How your name is remembered. See Naming a device below.                                                                     |
 
 ### In use remotely
@@ -38,10 +38,10 @@ When a computer running the VirtualHere client has taken a device over the netwo
 
 ### Telling identical boards apart
 
-If you plug in two or more boards of the same model, for example two Arduino Nanos, DroidNet adds a suffix to each name so they show up as different entries in every list:
+Every automatic name ends with the device's position on the Pi, so identical boards, for example two Arduino Nanos, always show up as different entries in every list:
 
 - **`(port 1-1.3)`** and **`(port 1-1.4)`** for two boards on different physical USB ports. The suffix is the port's position on the Pi.
-- **`(SN A1B2C3)`** for a board that has a serial number but no port position.
+- **`(SN A1B2C3)`** for a board that has a serial number but whose port position cannot be read.
 
 The Firmware and Serial tabs therefore always act on the board you chose. Because the suffix describes the physical socket, it changes if you move a board to another port. Plug it back into the original socket and the name returns.
 
@@ -53,7 +53,7 @@ The HCR vocalizer is left out of this list on a Booster that has an HCR set up, 
 2. Type the new name (up to 64 characters).
 3. Press **Enter**, or click away, to save. **Esc** cancels. Clearing the box and saving puts the automatic name back.
 
-The new name appears at once on the Serial and Firmware tabs. (On the Dashboard's USB Devices card the pencil opens a small prompt instead of a text box. It saves the same name.)
+The new name appears at once on the USB Devices, Serial and Firmware tabs. (The Dashboard's USB Devices card has its own pencil, which opens a small prompt instead of a text box and saves the same name; that card keeps showing the automatic name.)
 
 ### How the name is remembered
 
@@ -61,7 +61,7 @@ A line under the device says how DroidNet will recognise it again:
 
 | Line                                               | Meaning                                                                                                                                                               |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **✓ Name will persist for this physical USB port** | The name belongs to the USB socket. If you move the device to another port, name it again. Most boards, including CH340 and CP210x adapters, are remembered this way. |
+| **✓ Name will persist for this physical USB port** | The name belongs to the USB socket. If you move the device to another port, name it again. Any device whose port position can be read is remembered this way, which is almost every device. |
 | **✓ Name will persist by serial number**           | The name follows the device's own serial number. DroidNet uses this when a port position is not available.                                                            |
 | _(no line)_                                        | Neither could be read, so the name may not survive a restart or a re-plug.                                                                                            |
 
@@ -98,13 +98,13 @@ The card shows:
 | **Status**            | Running or Stopped                                               |
 | **Build Type**        | Which VirtualHere program build is installed, chosen for your Pi |
 | **Version**           | The server version, once it is running                           |
-| **Port**              | 7575, shown while it is running                                  |
-| **Connected Clients** | How many computers are connected                                 |
-| **Shared Devices**    | How many USB devices it is sharing                               |
+| **Port**              | 7575, shown while it is running |
+| **Connected Clients** | How many computers are connected; shown while it is running and not zero |
+| **Shared Devices**    | How many USB devices it is sharing; shown while it is running and not zero |
 
 Press **Start VirtualHere** to start the server, or **Stop VirtualHere** to stop it. Stopping disconnects any computer using shared devices. The card updates a couple of seconds after you press the button.
 
-If the Booster cannot read the VirtualHere status, the card says **Couldn't read VirtualHere status** with a **Retry** button.
+If the page cannot get the VirtualHere status from the Booster, the card says **Couldn't read VirtualHere status** with a **Retry** button.
 
 VirtualHere will not start while the HCR is in File Access maintenance: it stays off until the HCR is back in HCR mode. See [[HCR-Tab]].
 
