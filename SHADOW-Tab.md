@@ -88,7 +88,7 @@ Once SHADOW answers, the link line at the top reads, for example, `DroidNet → 
 | **This Booster's WCB isn't connected** | The WCB's always-on listener isn't running. Plug the WCB in, or check **Config → Features → WCB Boards**. |
 | **Paused while the WCB Wizard has WCB 1** | Close the WCB Wizard session. Editing resumes by itself (see [[WCB-Wizard]]). |
 | **This SHADOW can't be remapped live from here** | SHADOW speaks a newer version of the button-map protocol. Update DroidNet. |
-| **Not on WCB 1** on a combo | Create the stored command (the combo's inspector has a **Create** button), or pick another command. |
+| **Not on WCB 1** on a combo | Create the stored command (the combo's inspector has a **Create … on WCB 1…** button), or pick another command. |
 | **Raw command** is greyed out | SHADOW runs firmware from before raw commands. Flash a current DroidNet-SHADOW-C2B5; your map survives. |
 | **N differ from saved copy** | Open **Review** and choose which map to keep. |
 | No double taps, long presses or battery icons | SHADOW runs older firmware. Flash a current DroidNet-SHADOW-C2B5 from the [Firmware tab](Firmware-Tab); your custom combos survive. |
