@@ -1,8 +1,12 @@
 # What's New in 3.0
 
-DroidNet 3.0 turns the Signal Booster into the hub for the whole droid. It adds tabs for the HCR vocalizer, CHiRP, the SHADOW controller and the HoloFan, a WDP card on the Droid tab that shows every board in the droid, a media editor for your videos and sounds, and a rebuilt interface that works on a phone.
+DroidNet 3.0 turns the Signal Booster into the hub for the whole droid. Its headline features are HCR management, which backs up and edits your HCR's SD card from the browser without opening the droid, and flourishes, which move the dome and pie panels along with HCR sounds. It also adds tabs for CHiRP, the SHADOW controller and the HoloFan, a WDP card on the Droid tab that shows every board in the droid, a media editor for your videos and sounds, and a rebuilt interface that works on a phone.
 
 If your Booster already runs DroidNet 2.x, you update in place from the web interface: see [[Updating]]. For a fresh SD card, see [[Installation]].
+
+**Update your WCBs to 7.0.1.** 3.0 ships Greg Hulette's WCB firmware 7.0.1, which covers every DroidNet feature. Back each board up on the [[WCB tab|WCB-Tab]], then update it in the [[WCB Wizard|WCB-Wizard]]. On its first boot, 7.0.1 moves the board's stored commands into a new store that older firmware can't read: see [Moving a board to WCB 7.0.1](Adding-DroidNet-to-Your-Droid#moving-a-board-to-wcb-701).
+
+**Some features need extra hardware or DroidNet firmware**, among them the HCR tab, flourishes, SHADOW, the HoloFan, and R-Series, PSI Pro and FlthyHPs boards announcing themselves on the WDP card. See [[What-You-Need]].
 
 ## All tabs
 
