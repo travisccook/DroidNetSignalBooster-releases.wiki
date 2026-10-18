@@ -21,7 +21,7 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 - The Droid tab gains a **WDP: the droid's boards** card with one card per WCB: its Booster, its firmware, whether it is live and what each serial port has, followed by the other devices on the mesh. See [[Droid|Droid-Tab]].
 - Boosters show their own names, and a **Name in use** badge appears when another device answers to a Booster's name. See [[Installation]].
 - Actions that change other Boosters ask for confirmation first, and **Stop tracking** hides update progress without stopping an update that already started.
-- The Droid tab checks for updates itself and updates every Booster in the droid. See [[Droid|Droid-Tab]].
+- The Droid tab checks for updates itself and updates every Booster in the droid. Its Version marks compare each Booster with the newest release, so an older Booster no longer shows as up to date. See [[Droid|Droid-Tab]].
 
 ## Firmware
 

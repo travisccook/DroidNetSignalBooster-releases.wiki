@@ -46,15 +46,15 @@ The Devices card has one row for each Booster. Its header has:
 
 ### Online Boosters
 
-| Column       | What you see                                                                                                                                  |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Device**   | The Booster's name, a status dot, and badges (below)                                                                                          |
-| **Model**    | The Pi model, for example Pi 4, Zero 2 or Pi 3                                                                                                |
-| **Version**  | The installed version. A green check means up to date. An up-arrow button means an update is available (a version you dismissed on that Booster counts); press it to update that one Booster. No mark means the Booster has not checked recently enough to say.  |
-| **CPU**      | A bar and percentage. It is an estimate worked out from the Booster's load, not a direct reading. The bar turns yellow at 50% and red at 80%. |
-| **Uptime**   | How long the Booster has been running                                                                                                         |
-| **USB**      | How many USB devices are plugged into it                                                                                                      |
-| **Features** | A badge for each feature that is on: Comlink, VH (VirtualHere running), Maestro (a Maestro connected), WCB (an always-on listener running), Victron |
+| Column       | What you see                                                                                                                                                                                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Device**   | The Booster's name, a status dot, and badges (below)                                                                                                                                                                                                            |
+| **Model**    | The Pi model, for example Pi 4, Zero 2 or Pi 3                                                                                                                                                                                                                  |
+| **Version**  | The installed version. A green check means up to date. An up-arrow button means an update is available (a version you dismissed on that Booster counts); press it to update that one Booster. No mark means the Booster has not checked recently enough to say. |
+| **CPU**      | A bar and percentage. It is an estimate worked out from the Booster's load, not a direct reading. The bar turns yellow at 50% and red at 80%.                                                                                                                   |
+| **Uptime**   | How long the Booster has been running                                                                                                                                                                                                                           |
+| **USB**      | How many USB devices are plugged into it                                                                                                                                                                                                                        |
+| **Features** | A badge for each feature that is on: Comlink, VH (VirtualHere running), Maestro (a Maestro connected), WCB (an always-on listener running), Victron                                                                                                             |
 
 The badges beside a Booster's name:
 

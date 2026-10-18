@@ -178,7 +178,7 @@ See [[Updating]] for the full process.
 
 Shows how much space is free and a bar of what is using it: **Revert copies**, **Waiting for a card**, **Display videos and photos**, **Cantina songs**, **HCR backups** and **Everything else**. After any delete here, a message says how much space it freed ("Freed …").
 
-- **Revert copies**: when you replace a file with a cropped version in the crop editor, the original is kept here until you delete it. DroidNet never deletes one by itself, except that deleting a Cantina Studio session removes the revert copy of its saved song. Each row has **Revert** and **Delete**; **Delete all revert copies** clears them (see [[Media-Editor]]).
+- **Revert copies**: when you replace a file with a cropped version in the crop editor, the original is kept here until you delete it. DroidNet never deletes one by itself, except for a Cantina Studio song: deleting the session, or saving it with a different song, removes the revert copy of the old song. Each row has **Revert** and **Delete**; **Delete all revert copies** clears them (see [[Media-Editor]]).
 - **Waiting for a card**: sounds sent to CHiRP outside SD Mode, and sounds in the HCR tab's Sounds list, wait here until they go on the card. Put them on from the CHiRP tab or, in File Access mode, the HCR tab. Each row has a **Delete**. A sound's size is everything stored for it, so the row shows what deleting it frees.
 
 ### System Reboot

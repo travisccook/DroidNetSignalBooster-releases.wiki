@@ -39,8 +39,8 @@ The Booster checks for updates by itself, silently, as the **Check automatically
 **Every 12 hours**, **Daily** or **Weekly**; see [Update Settings](#update-settings)). It looks in the background
 every hour, starting 5 to 10 minutes after it starts up, and checks only when one is due. Opening the web interface in
 a new browser tab also checks only when one is due. **Never** means no automatic checks at all. Checking needs Client
-Mode with internet access. After the in-place 3.0 install, the first automatic check runs within about 5 minutes and
-follows your setting. When a new version is found:
+Mode with internet access. After the in-place 3.0 install, the first automatic check is due within about 5 minutes and,
+like every later one, follows your setting. When a new version is found:
 
 1. An amber badge with the new version number (for example, **Update v3.0.0**) appears in the page header. Clicking it
    jumps directly to the System Update card.
@@ -51,8 +51,9 @@ follows your setting. When a new version is found:
    every Booster in the droid.
 
 When you open the web interface while an update is waiting, a message also appears for a few seconds (for example,
-**Update available: v3.0.0**), once per browser session, whichever check found the update. It does not appear for a
-version you dismissed, and under **Never** it appears only if an update was already known.
+**Update available: v3.0.0**), once per browser session, whichever check found the update. It does not appear
+for a version you dismissed, or when **Check automatically** is set to **Never**. The banner and the header badge are
+not affected.
 
 > **Note:** The device must be in Client Mode with an active internet connection for automatic or
 > manual checks to reach the update server. In AP Mode the check will report that the update server
