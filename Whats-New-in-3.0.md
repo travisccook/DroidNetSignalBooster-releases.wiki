@@ -1,6 +1,6 @@
 # What's New in 3.0
 
-DroidNet 3.0 turns the Signal Booster into the hub for the whole droid. Its headline features are HCR management, which backs up and edits your HCR's SD card from the browser without opening the droid, and flourishes, which move the dome and pie panels along with HCR sounds. It also adds tabs for CHiRP, the SHADOW controller and the HoloFan, a WDP card on the Droid tab that shows every board in the droid, a media editor for your videos and sounds, and a rebuilt interface that works on a phone.
+DroidNet 3.0 turns the Signal Booster into the hub for the whole droid. Its headline features are HCR management, which backs up and edits your HCR's SD card from the browser without opening the droid; flourishes, which move the dome and pie panels along with HCR sounds; and DroidNet forks of community firmware for SHADOW, R-Series logic engines, PSI Pro and FlthyHPs. The forks are what tie those boards into DroidNet: the SHADOW tab edits the button map only on DroidNet-SHADOW-C2B5, and the logic engines, PSI Pro and holoprojectors appear on the Droid tab only with DroidNet's builds. It also adds tabs for CHiRP, the SHADOW controller and the HoloFan (with DroidNet's firmware on the fan), a WDP card on the Droid tab that maps the droid's WCBs, a media editor for your videos and sounds, and a rebuilt interface that works on a phone.
 
 If your Booster already runs DroidNet 2.x, you update in place from the web interface: see [[Updating]]. For a fresh SD card, see [[Installation]].
 
@@ -83,8 +83,8 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 
 - **HCR**: manage the HCR vocalizer's card, sounds and settings. See [[HCR Vocalizer|HCR-Tab]].
 - **CHiRP**: find your CHiRP board and manage its sounds and settings. See [[CHiRP|CHiRP-Tab]].
-- **SHADOW**: edit the droid controller's button map. See [[SHADOW Controller|SHADOW-Tab]].
-- **HoloFan**: a clip library, previews, sync to the fan, and a Create studio. See [[HoloFan|HoloFan-Tab]] and [[HoloFan Create|HoloFan-Create]].
+- **SHADOW**: edit the droid controller's button map. It needs DroidNet-SHADOW-C2B5 on SHADOW. See [[SHADOW Controller|SHADOW-Tab]].
+- **HoloFan**: a clip library, previews, sync to the fan, and a Create studio. It needs DroidNet-HoloFan on the fan. See [[HoloFan|HoloFan-Tab]] and [[HoloFan Create|HoloFan-Create]].
 
 ## Media Editor
 
