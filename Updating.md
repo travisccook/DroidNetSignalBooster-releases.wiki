@@ -35,9 +35,12 @@ A droid with several Boosters can update them all from one place: see [[Droid-Ta
 
 ## Automatic Update Checks
 
-The Booster checks for updates by itself, silently: about once a day in the background (within about an hour of
-starting up, then every 24 hours), and each time you open the web interface in a new browser tab. Both need Client
-Mode with internet access. When a new version is found:
+The Booster checks for updates by itself, silently, as the **Check automatically** menu says (**Every 6 hours**,
+**Every 12 hours**, **Daily** or **Weekly**; see [Update Settings](#update-settings)). It looks in the background
+every hour, starting 5 to 10 minutes after it starts up, and checks only when one is due. Opening the web interface in
+a new browser tab also checks only when one is due. **Never** means no automatic checks at all. Checking needs Client
+Mode with internet access. After the in-place 3.0 install, the first automatic check runs within about 5 minutes and
+follows your setting. When a new version is found:
 
 1. An amber badge with the new version number (for example, **Update v3.0.0**) appears in the page header. Clicking it
    jumps directly to the System Update card.
@@ -47,8 +50,9 @@ Mode with internet access. When a new version is found:
 3. Two buttons appear: **Update Now** and **Dismiss**. A link in the banner takes you to the Droid tab to update
    every Booster in the droid.
 
-When the check that runs as you open the page finds the update, a message also appears for a few seconds (for
-example, **Update available: v3.0.0**).
+When you open the web interface while an update is waiting, a message also appears for a few seconds (for example,
+**Update available: v3.0.0**), once per browser session, whichever check found the update. It does not appear for a
+version you dismissed, and under **Never** it appears only if an update was already known.
 
 > **Note:** The device must be in Client Mode with an active internet connection for automatic or
 > manual checks to reach the update server. In AP Mode the check will report that the update server
@@ -103,9 +107,10 @@ The same progress bar and Update Output console appear during a manual upload.
 The **Dismiss** button in the update banner hides the notification for the version that was offered: the header
 badge clears and the banner disappears, but the update is still available.
 
-Dismissing lasts only until the next check. The daily check, the check when you open the web interface in a new
-browser tab, **Check for Updates**, and the Droid tab's check of every Booster (when you open the tab or press its **Check for Updates**) all bring the badge and the banner back while that version is still the newest.
-Nothing is installed until you click **Update Now**.
+A dismissed version stays dismissed for automatic checks: the badge and the banner stay away. They come back only
+when you press **Check for Updates** or when a newer version comes out. Opening the Droid tab does not bring them back;
+it still marks that Booster with the up-arrow, and **Update All** includes it. Nothing is installed until you click
+**Update Now**.
 
 ## Update Settings
 
@@ -113,9 +118,9 @@ Next to **Check for Updates** on the System Update card is the **Check automatic
 **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**. It is saved as soon as you
 change it.
 
-The Booster's own checks don't follow this menu. Whatever it is set to, the Booster checks about once a day and each
-time you open the web interface in a new browser tab (see [Automatic Update Checks](#automatic-update-checks)).
-**Never** does not stop those checks, and the other choices don't make them more or less frequent.
+This menu sets how often the Booster checks by itself: the background check, and the check when the web interface or
+the Droid tab opens (see [Automatic Update Checks](#automatic-update-checks)). **Never** turns those off. **Check for
+Updates** on this card, and the Droid tab's **Check for Updates** button, always check.
 
 Checking needs an internet connection (Client mode). An update is only installed when you choose to install it.
 
@@ -145,7 +150,7 @@ version is actually running. See [[Troubleshooting]] for further guidance.
 | "You are running the latest version" shown                                | You are on the latest release                                                                  | No action needed.                                                                                                           |
 | Download fails partway                                                    | Insufficient disk space or intermittent connection                                             | Check available disk on the Dashboard, then retry.                                                                          |
 | Update Output shows "Services unhealthy after update"                     | A required service did not start                                                               | The backup is retained. Check the full Update Output log for the failing service name, then contact support.                |
-| Banner reappears after Dismiss | Dismiss lasts only until the next check: the daily check, opening the web interface in a new browser tab, **Check for Updates**, or the Droid tab checking the droid's Boosters | Install the update, or dismiss it again; it will not install without your confirmation. |
+| Banner reappears after Dismiss | Dismiss holds for automatic checks. The banner comes back only after **Check for Updates**, or when a version newer than the one you dismissed comes out | Install the update, or dismiss it again; it will not install without your confirmation. |
 
 ## Related Pages
 

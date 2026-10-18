@@ -50,7 +50,7 @@ The Devices card has one row for each Booster. Its header has:
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Device**   | The Booster's name, a status dot, and badges (below)                                                                                          |
 | **Model**    | The Pi model, for example Pi 4, Zero 2 or Pi 3                                                                                                |
-| **Version**  | The installed version. A green check means up to date. An up-arrow button means an update is available; press it to update that one Booster.  |
+| **Version**  | The installed version. A green check means up to date. An up-arrow button means an update is available (a version you dismissed on that Booster counts); press it to update that one Booster. No mark means the Booster has not checked recently enough to say.  |
 | **CPU**      | A bar and percentage. It is an estimate worked out from the Booster's load, not a direct reading. The bar turns yellow at 50% and red at 80%. |
 | **Uptime**   | How long the Booster has been running                                                                                                         |
 | **USB**      | How many USB devices are plugged into it                                                                                                      |
@@ -84,7 +84,15 @@ An offline row has a trash button (**Remove from list**). It asks first, with a 
 
 ## Software updates
 
-**Check for Updates** asks every online Booster for its version and compares it with the latest public release. The Version column then shows a check or an up-arrow for each. If a Booster cannot be reached during the check, its earlier answer is kept rather than cleared. The tab also runs this check by itself when you open it, at most once every ten minutes. Each Booster checks for and downloads the release itself, so do this while the Boosters are on a WiFi network with internet, not on the lead's hotspot. See [[Updating]].
+**Check for Updates** asks every online Booster for its version and compares it with the latest public release. The Version column then shows a check or an up-arrow for each. If a Booster cannot be reached during the check, its earlier answer is kept rather than cleared, and the message names the Boosters that could not check ("A Booster needs internet (Client Mode) to reach the update server"); Update All stays when a kept mark is an up-arrow. When you open the tab, it also asks each Booster for an automatic check, at most once every ten minutes, and a Booster checks only when its own **Check automatically** setting says one is due; otherwise it answers with what it already knows.
+
+The marks follow these rules:
+
+- An up-arrow when the Booster knows a newer version (a dismissed one too), or when the release list this Booster read when the tab opened or refreshed has one.
+- A green check when that release list shows it current. Without a list, a green check when the Booster's last check found nothing newer and was within its interval.
+- Otherwise no mark, and the earlier mark is kept while the version is unchanged.
+
+There is no release list when this Booster is offline or set to **Never**. Under Never it does not read the list at all, so the marks come only from each Booster's own answer and from **Check for Updates**. Each Booster checks for and downloads the release itself, so do this while the Boosters are on a WiFi network with internet, not on the lead's hotspot. See [[Updating]].
 
 ### Update one Booster
 

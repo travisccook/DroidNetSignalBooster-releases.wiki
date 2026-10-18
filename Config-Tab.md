@@ -166,9 +166,9 @@ Shown while **HoloFan** is on. It sets the **WCB that reaches the fan**, the **F
 
 ### System Update
 
-The card shows the installed version. Click **Check for Updates**; if a newer version exists, an **Update Available** banner shows its version, size and release date, a **What's new** list, and a link to update every Booster in the droid from the Droid tab. **Update Now** downloads and installs it (after a confirmation) with a progress bar and an **Update Output** log you can **Copy** or **Clear**; the Booster restarts when it finishes. **Dismiss** hides the notice for that version until the next check. An amber badge in the page header also appears when an update is waiting.
+The card shows the installed version. Click **Check for Updates**; if a newer version exists, an **Update Available** banner shows its version, size and release date, a **What's new** list, and a link to update every Booster in the droid from the Droid tab. **Update Now** downloads and installs it (after a confirmation) with a progress bar and an **Update Output** log you can **Copy** or **Clear**; the Booster restarts when it finishes. **Dismiss** hides the notice for that version until you press **Check for Updates** or a newer version comes out. An amber badge in the page header also appears when an update is waiting.
 
-**Check automatically** offers **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**, and saves when you change it. The Booster's own checks don't follow it: whatever it is set to, the Booster checks about once a day and each time the web interface is opened in a new browser tab, and those checks, and the Droid tab's check of the droid's Boosters, bring back a notice you dismissed. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
+**Check automatically** offers **Never**, **Every 6 hours**, **Every 12 hours**, **Daily** (the default) and **Weekly**, and saves when you change it. The Booster checks by itself as the menu says, and **Never** means it does not; a notice you dismissed stays dismissed. **Check for Updates** always checks. Checking needs an internet connection (Client mode), and nothing is installed unless you choose to.
 
 **Manual Update** (expand it) takes an update `.zip` that you downloaded from the [Releases page](https://github.com/travisccook/DroidNetSignalBooster-releases/releases): choose it under **Upload Package** and click **Upload Update**. Use it when the Booster has no internet.
 
@@ -178,7 +178,7 @@ See [[Updating]] for the full process.
 
 Shows how much space is free and a bar of what is using it: **Revert copies**, **Waiting for a card**, **Display videos and photos**, **Cantina songs**, **HCR backups** and **Everything else**. After any delete here, a message says how much space it freed ("Freed …").
 
-- **Revert copies**: when you replace a file with a cropped version in the crop editor, the original is kept here until you delete it. DroidNet never deletes one by itself. Each row has **Revert** and **Delete**; **Delete all revert copies** clears them (see [[Media-Editor]]).
+- **Revert copies**: when you replace a file with a cropped version in the crop editor, the original is kept here until you delete it. DroidNet never deletes one by itself, except that deleting a Cantina Studio session removes the revert copy of its saved song. Each row has **Revert** and **Delete**; **Delete all revert copies** clears them (see [[Media-Editor]]).
 - **Waiting for a card**: sounds sent to CHiRP outside SD Mode, and sounds in the HCR tab's Sounds list, wait here until they go on the card. Put them on from the CHiRP tab or, in File Access mode, the HCR tab. Each row has a **Delete**. A sound's size is everything stored for it, so the row shows what deleting it frees.
 
 ### System Reboot

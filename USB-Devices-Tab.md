@@ -24,7 +24,7 @@ Each device is a card with:
 
 | Part                     | What it shows                                                                                                               |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| **Name**                 | The name you gave it, or the one DroidNet works out from the vendor and product. A pencil button renames it.                |
+| **Name**                 | The name you gave it, or the one DroidNet works out from the vendor and product (for example "QinHeng Electronics CH340 serial converter"). Vendor and product are split at the real vendor name, so a two-word vendor is not cut in half. A pencil button renames it.                |
 | **Status**               | **available** normally, or **In use remotely** (see below)                                                                  |
 | **Port**                 | The device's USB bus path, for example `/dev/bus/usb/001/002`                                                               |
 | **Vendor**               | The USB vendor name, for example "Silicon Labs"                                                                             |

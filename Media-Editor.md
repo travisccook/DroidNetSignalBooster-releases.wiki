@@ -210,7 +210,7 @@ mode.
 
 ![Storage card in Config with the space bar, two revert copies and one sound waiting for a card](images/config-storage.png)
 
-DroidNet never deletes a revert copy by itself. Replacing the same file again keeps the first original, so it costs no
+DroidNet never deletes a revert copy by itself, except that deleting a Cantina Studio session also removes the revert copy of its saved song. Replacing the same file again keeps the first original, so it costs no
 extra space.
 
 ## Troubleshooting

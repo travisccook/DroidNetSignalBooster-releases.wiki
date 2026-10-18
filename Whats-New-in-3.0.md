@@ -36,7 +36,7 @@ If your Booster already runs DroidNet 2.x, you update in place from the web inte
 - The **Droid WiFi role** card lets one lead Booster save its hotspot on the other Boosters in the droid, and keeps them in sync. When its WiFi network disappears (for example the lead's hotspot is switched off), a Booster rejoins another saved network or starts its own hotspot instead of staying offline. See [[Multi-Booster Droids|Multi-Booster-Droids]] and [[Network Modes|Network-Modes]].
 - Remembered networks are an ordered list, the hotspot works with iPhones, and a banner tells you if the WiFi driver crashes. **Stay in AP mode permanently** and **Retry WiFi** replace the old banner buttons.
 - A **Storage** card shows space use, the revert copies the media editor keeps, and files waiting for a card, with each folder's size matching its bar.
-- **System Update** has one **Check automatically** menu. See [[Updating]].
+- **System Update** has one **Check automatically** menu, and automatic update checks now follow it: **Never** turns them off, the interval is honoured, and a version you dismissed stays dismissed. See [[Updating]].
 
 ## WCB
 

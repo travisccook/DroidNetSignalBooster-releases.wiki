@@ -50,7 +50,7 @@ Cantina Studio also saves an already-saved session by itself about every 30 seco
 **Open…** shows your saved sessions. Each row gives the name, the length, the BPM, the number of sections and when it was saved. The session you are in carries an **Open now** badge.
 
 - Type in the filter box to narrow the list by name.
-- Click a row to select it, then **Open**, **Rename** or **Delete**. Double-click a row, or press `Enter`, to open it. **Delete** asks you to confirm, then permanently removes the session and its saved song. There is no undo.
+- Click a row to select it, then **Open**, **Rename** or **Delete**. Double-click a row, or press `Enter`, to open it. **Delete** asks you to confirm, then permanently removes the session, its saved song and that song's revert copy. There is no undo.
 
 If the Maestro's servo settings have changed since the song was generated, opening a session tells you which channels differ and suggests regenerating.
 
