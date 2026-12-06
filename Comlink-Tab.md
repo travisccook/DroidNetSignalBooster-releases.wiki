@@ -159,6 +159,19 @@ The list refreshes by itself about every 30 seconds, so a push from the phone sh
 else changed the list while you were editing, your save is refused with a message and nothing is lost: make the change
 again.
 
+## Comlink on Apple Watch
+
+By default Apple Watch goes back to the watch face 2 minutes after you lower your wrist, so you have to open Comlink
+again (for example from its complication) before your buttons are back. Consider letting Comlink stay up longer:
+
+1. On the Watch, open **Settings** → **General** → **Wake Screen** → **Return to Clock**.
+2. Scroll down to the list of apps and choose **Droidnet Comlink**.
+3. Choose **After 1 hour**.
+
+Raise your wrist within the hour and Comlink is still there, buttons ready. One hour is the longest watchOS allows, and
+only this setting can change it: the app cannot. On a Watch with Always On, Comlink also stays on screen, dimmed, while
+your wrist is down.
+
 ## Troubleshooting
 
 ### No commands appear in the history
