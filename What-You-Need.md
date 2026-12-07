@@ -7,9 +7,14 @@ Already have a working droid? See [Already have a droid?](#already-have-a-droid)
 ## The base kit
 
 - **A Raspberry Pi 3, 3B or 3B+, a Pi Zero 2 W, or a Pi 4.** It becomes your Signal Booster. The original Pi Zero W and the Pi 5 are not supported.
-- **A microSD card: 8 GB minimum, 16 GB or larger recommended.** HCR backups, HoloFan clips and Display videos are all kept on the card.
+- **A high-endurance microSD card: 8 GB minimum, 16 GB or larger recommended.** HCR backups, HoloFan clips and Display videos are all kept on the card. See the note below the list.
 - **One or more WCBs** (Greg Hulette's Wireless Communication Boards), hardware version 1.0, 2.1, 2.3, 2.4, 3.1 or 3.2, running Greg's WCB firmware 7.0.1. The Booster's [[WCB Wizard|WCB-Wizard]] installs that firmware.
 - **A USB cable from the Pi to each WCB the Booster talks to directly.** A Booster listens to up to 4 WCBs on a Pi Zero 2 W, and up to 8 on a Pi 3 or Pi 4. If you run out of USB ports, add a USB hub, and use a powered hub if a device isn't detected.
+
+> **Use a high-endurance microSD card.** A Booster writes to its card all the time, for logs, settings, backups and
+> media, and it runs for hours whenever the droid is on. Ordinary cards are made for cameras and phones and can wear out
+> or fail in a Booster, which takes the Booster down with them. Choose a card sold as **High Endurance** or
+> **Endurance**, such as SanDisk High Endurance or Samsung PRO Endurance.
 
 [[Installation]] covers putting DroidNet on the card.
 

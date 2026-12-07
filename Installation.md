@@ -24,6 +24,11 @@
 
 ## Step 2 — Flash the Image
 
+> **Use a high-endurance microSD card.** A Booster writes to its card all the time, for logs, settings, backups and
+> media, and it runs for hours whenever the droid is on. Ordinary cards are made for cameras and phones and can wear out
+> or fail in a Booster, which takes the Booster down with them. Choose a card sold as **High Endurance** or
+> **Endurance**, such as SanDisk High Endurance or Samsung PRO Endurance.
+
 ### Using Raspberry Pi Imager (Recommended)
 
 Raspberry Pi Imager opens `.img.zip` files directly — no manual unzip required.

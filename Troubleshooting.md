@@ -279,6 +279,21 @@ See [[Updating]].
 2. Add a heatsink if it lives in a warm enclosure.
 3. Check the [[Dashboard-Tab]] for CPU or memory use that stays high.
 
+### The Booster is dark and its SD card slot is hot
+
+**Symptoms:** the Pi's LED is off (a Pi Zero 2 W has only a green one), the SD card slot is hot to the touch, and the
+Booster can't be reached. Boards on the Booster's USB hub may still show their power lights.
+
+A hot card slot on a dark Pi usually means the SD card has failed and is shorting the Pi's power.
+
+**Solutions:**
+
+1. Unplug the Booster's power straight away.
+2. Once it has cooled, put the card in a computer's card reader. A failed card often doesn't show up at all.
+3. Power the Pi with no card in it. If it stays cool and its LED lights or blinks, the Pi survived.
+4. Flash a new high-endurance card ([[Installation]]) and set the Booster up again. Settings kept on the boards
+   themselves, such as a WCB's stored commands and the sequences saved on a Maestro, are still there.
+
 ### A USB device isn't detected
 
 **Solutions:**

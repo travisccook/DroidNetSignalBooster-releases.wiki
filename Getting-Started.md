@@ -14,7 +14,7 @@ System**, and click **Check for Updates**. See [[Updating]].
 
 ## What you need
 
-A Raspberry Pi (Pi Zero 2 W, Pi 3 or Pi 4), a microSD card, a power supply, and a computer with an SD card reader.
+A Raspberry Pi (Pi Zero 2 W, Pi 3 or Pi 4), a high-endurance microSD card, a power supply, and a computer with an SD card reader.
 [[What You Need|What-You-Need]] lists the full kit, including the boards each feature adds, and [[Installation]] has
 the image downloads and flashing instructions.
 
