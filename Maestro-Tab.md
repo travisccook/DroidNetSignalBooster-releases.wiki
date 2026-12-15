@@ -91,6 +91,36 @@ The card header holds **Expand All**, **Collapse All**, **Go Home** (all servos 
 - **Active Only** shows channels whose servo is on (a non-zero position), Output channels driven HIGH, and channels with unsaved changes.
 - **Named Only** shows channels you have given a name.
 
+### Maestro Numbers
+
+We recommend giving every Maestro in your droid its own number: the number your WCBs use for it. If your WCB
+config says `?MAESTRO,M2:W2S1:57600`, set that Maestro's number to 2, and then `;M2`, `@LOCK2` and `@MOVE2` all
+mean the same Maestro. This is a recommendation, not a requirement: every command keeps working whatever the
+numbers are.
+
+A Maestro wired straight to a WCB (no Signal Booster in between) already needs this: the WCB addresses it by that
+number. A Maestro plugged into a Signal Booster by USB only has no `;M` address, so give it a number that no WCB
+slot and no other Maestro uses. Its Booster's WCB number is a good choice when it is free.
+
+Pololu ships every Maestro as 12, so two Maestros you haven't renumbered answer the same tokens.
+
+Under Servo Control, **Maestro number** shows the current number. **Change** sets it (0 to 127).
+
+- **A suggestion.** With one Maestro and one WCB on the Booster, the tab may suggest a number from your WCB
+  setup, with a button such as **Use 2** that fills it in. Otherwise a short line repeats the recommendation
+  above.
+- **A shared number.** The tab points out another Maestro, on this Booster or another one, that has the same
+  number: commands for that number reach both. It also points out a WCB `?MAESTRO` slot with the number, unless
+  the slot is this Maestro's own (on a WCB plugged into this Booster). Then `;M2` reaches that other Maestro while
+  `@MOVE2` reaches this one.
+- **Import.** Importing a Maestro settings file sets the number saved in it. When that changes the number, the
+  tab warns you which commands stop reaching this Maestro.
+
+Setting the number does not move anything, and DroidNet's commands use the new number straight away.
+
+When you renumber a Maestro, update the stored commands and buttons that name its old number (`@LOCK`,
+`@UNLOCK`, `@MOVE`, `@POS`) in the same sitting.
+
 ### Channel settings
 
 Press a channel's number, or **Expand All**, to open its settings:
@@ -350,9 +380,77 @@ The status indicator shows whether a script is running, stopped or in error. See
 - **Disable All** stops the pulses to every servo at once.
 - Test movements at low speed first, make sure linkages can handle the full range, and keep clear of moving parts.
 
+## Move by Percent with @MOVE and @POS
+
+Two commands name a Maestro by its number (see [Maestro Numbers](#maestro-numbers)). Send them from a WCB stored
+command or a Comlink button:
+
+| Command | What it does |
+|---------|--------------|
+| `@MOVE<n>,<ch>,<pct>` | Moves channel `<ch>` of Maestro `<n>` to `<pct>` percent (0 to 100) of its travel. 0 is the channel's Min and 100 its Max. `@MOVE2,10,100` moves channel 10 to its Max (open). |
+| `@POS<n>,<ch>,W<board>,<var>` | Puts the channel's position, as a percent, into the variable `<var>` on WCB `<board>`, the WCB that gets the answer. `@POS2,10,W1,pie3` sets `pie3` on WCB1. |
+
+Channels count from 0, as in the channel list (CH0, CH1, ...).
+
+### Before you start
+
+These commands travel as WCB broadcasts. The Booster with the Maestro acts on one only when it hears it from the
+WCB plugged into it, which needs two settings on that Booster:
+
+- **An always-on WCB listener** on that WCB (see [[WCB-Tab]], Always-On Monitoring).
+- **Broadcast echo to USB** on that WCB: `?BCAST,OUT,S0,ON` (WCB firmware 6.2.1 or later; the WCB saves it). The
+  **Turn on broadcast echo** button under **WCB Control → Flourish triggers** on this tab sends it for you.
+
+Without the echo, a command sent from a Comlink button or another WCB does nothing, and nothing is logged.
+
+### What to know
+
+- **Set your Min and Max first:** percent is only as good as your limits.
+- `@MOVE` uses the channel's own speed and acceleration, and stops a running sequence on that Maestro.
+- Only servo channels move. An **Output** channel (a relay, a solenoid) is never driven.
+- A locked channel (`@LOCK`) does not move, and nothing else on that Maestro is stopped.
+- **STOP does not stop a move already sent.** To halt a panel mid-travel, add `@LOCK<n>,<ch>` to your stop
+  command, which freezes the channel where it is. The channel stays locked: start each command that moves it
+  again with `@UNLOCK<n>,<ch>`, or its `@MOVE` is refused.
+- `@POS` reports the position the Maestro is commanding, not a sensor reading. A channel that is off, or is not a
+  servo, gives no answer. The Booster drops an answer it could not send within three quarters of a second, but
+  the mesh can still deliver a sent answer late, so clear the variable before each `@POS` (below).
+- If two Maestros share a number, both act.
+
+### Checking a position from a stored command
+
+A WCB `IF` guards only the command right after it, and it is checked when its chain starts. So a check that
+fails safe takes five steps:
+
+1. **Let the panel finish moving, then lock it** with `@LOCK`. Nothing else (a panels-closed sequence, a
+   flourish, another button) can move it after that, so the position you check is still true when you act on it.
+2. **Clear the variable** to a value that fails your test: 0 for "is it open", 100 for "is it closed". If no
+   answer comes, the test then fails.
+3. **Send `@POS`,** and wait at least one second (`;t1000`) for the answer. A locked channel is answered.
+4. **Test in a separately recalled stored command,** with `;C<key>,L` (WCB 6.2 or later; `,L` keeps the recall
+   on this board).
+5. **Clear the variable again** right after the test.
+
+Example: WCB1 opens Pie 3 (Maestro 2, channel 10) and raises a HoloFan only once the panel is open. Two stored
+commands on WCB1:
+
+| Key | Value |
+|-----|-------|
+| `holodeploy` | `@UNLOCK2,10^;t300^@MOVE2,10,100^;t1500^@LOCK2,10^;t100^;V,pie3,0^@POS2,10,W1,pie3^;t1000^;Choloraise,L` |
+| `holoraise` | `IF,pie3>=90^#HLU^;V,pie3,0` |
+
+- `holodeploy` unlocks Pie 3 (a lock left from an earlier run would refuse the open), opens it, waits 1.5 s for
+  it to travel (use your panel's own travel time), locks it, clears `pie3`, asks for the position, waits a second,
+  then runs `holoraise`.
+- `holoraise` puts an `IF` before `#HLU`, which stands for your lift's raise command. Its last step clears `pie3`.
+- If no answer comes, `pie3` stays 0 and nothing rises. Pie 3 stays open and locked until your retract command
+  unlocks it.
+- The mesh resends a lost message after half a second, so before a close leave at least `;t800` between the
+  `@UNLOCK` and the `@MOVE`, or a lost unlock can leave the close refused and the panel open.
+
 ## WCB commands
 
-A WCB can drive the Maestro with `;M`, `@A`, `@F`, `@LOCK` and `@UNLOCK`. They are explained, with examples, on [[Automating-with-WCB-Commands]].
+A WCB can drive the Maestro with `;M`, `@A`, `@F`, `@LOCK` and `@UNLOCK`. They are explained, with examples, on [[Automating-with-WCB-Commands]]. `@MOVE` and `@POS` are covered above, in [Move by Percent with @MOVE and @POS](#move-by-percent-with-move-and-pos).
 
 ## Troubleshooting
 
