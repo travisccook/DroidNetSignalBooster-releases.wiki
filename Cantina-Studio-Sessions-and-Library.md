@@ -76,6 +76,8 @@ If the song was cropped and the beats are out of date, it warns you first but do
 
 Find the sequence on the Maestro tab, where you can run it, give it a **Trigger** name for the WCB, tick **Sync** and press **Sync to Device** to put it on the Maestro for standalone playback, or open its version history to restore an earlier version. Syncing overwrites the Maestro's onboard memory with the library's synced sequences. All of that is covered in [[Maestro-Tab]]. The sequence's **Studio** button there opens it back in Cantina Studio.
 
+> **In DroidNet 3.0.0, deleting the sequence on the Maestro tab also deletes this session with its song.** Use **Export session file…** first if you want to keep it. The next version keeps the song. <!-- wiki-lint: ok -->
+
 Saving to the library and syncing are separate steps, and a Maestro must be connected for both.
 
 ### Export

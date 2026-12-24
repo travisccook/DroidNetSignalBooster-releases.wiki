@@ -60,6 +60,10 @@ When a Maestro is connected, a row of buttons lets you save and restore its setu
 
 Use **Back up library**, not **Export for MCC**, when you want to keep your triggers and serial commands.
 
+<a id="cantina-songs"></a>
+
+> **In DroidNet 3.0.0, deleting a sequence also deletes its Cantina Studio song.** A sequence made in Cantina Studio is linked to its session there. Deleting it (**✕** or **🗑 Delete**), **Reset to Defaults** and an **Import** that replaces the library also delete that session with its song and beats, and the confirmation doesn't say so. To keep them, open the session in Cantina Studio first and use **Export session file…** (see [[Cantina-Studio-Sessions-and-Library]]). The next version keeps the songs. <!-- wiki-lint: ok -->
+
 ## Everyday use
 
 ### Servo Control
@@ -311,7 +315,7 @@ Each row shows the sequence's name, its frame count, duration and size, and thes
 - **▶ Load & play** loads it into the Animation Editor and plays it on the servos; while it plays the button is **■ Stop**.
 - **♫ Studio** opens it in Cantina Studio.
 - **✎ Edit** opens it in the Animation Editor and the Script Editor.
-- The clock button opens its **version history**, and **✕** deletes it.
+- The clock button opens its **version history**, and **✕** deletes it. In DroidNet 3.0.0 its Cantina Studio song goes with it: see [Back up and restore](#cantina-songs). <!-- wiki-lint: ok -->
 
 The card header has **+ New Sequence**, **{ } View All as Script** (the compiled script for the whole library) and **Sync to Device**.
 
